@@ -1,0 +1,349 @@
+/* ------------------------------------------------------------------ */
+/* Work — the Instrument feature grid.                                 */
+/* Six projects as large rounded media cards: the image fills the card */
+/* edge to edge, the caption sits underneath. Spans alternate 8/4,     */
+/* 4/8, 8/4 on wide screens, halve on tablets and stack on phones.     */
+/* Logical properties keep the Arabic mirror free.                     */
+/* ------------------------------------------------------------------ */
+
+.work {
+  position: relative;
+  padding-block: var(--bm-section-y);
+  color: var(--bm-ink);
+  font-family: var(--bm-body);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2 * var(--bm-gutter), var(--bm-container));
+  margin-inline: auto;
+}
+
+/* Intro ------------------------------------------------------------ */
+
+.title {
+  margin: var(--bm-section-head-gap) 0 0;
+  font-family: var(--bm-display);
+  font-size: var(--bm-h2);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: var(--bm-ink);
+  text-wrap: balance;
+}
+
+html[lang='ar'] .title {
+  font-size: var(--bm-h2-ar);
+  line-height: 1.34;
+  letter-spacing: 0;
+}
+
+.accent {
+  color: var(--bm-yellow);
+}
+
+/* Grid ------------------------------------------------------------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(40px, 10vw, 52px);
+  margin: clamp(36px, 8vw, 44px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cell {
+  min-inline-size: 0;
+}
+
+/* Card ------------------------------------------------------------- */
+
+.card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 18px;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--bm-yellow);
+  outline-offset: 5px;
+}
+
+/* The media is the card: no padding, no mat, no inset frame. The image
+   is cropped to fill, so every card keeps the same clean rounded edge. */
+.media {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--bm-bg-2);
+  isolation: isolate;
+}
+
+.image {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.9s var(--bm-ease);
+}
+
+/* Instrument's hover pill: a small light label over the media. Hidden
+   on touch, where the whole card is already the tap target. */
+.badge {
+  position: absolute;
+  inset-block-start: clamp(14px, 1.3vw, 20px);
+  inset-inline-start: clamp(14px, 1.3vw, 20px);
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: var(--bm-ink);
+  color: var(--bm-on-yellow);
+  font-family: var(--bm-body);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.45s var(--bm-ease);
+  pointer-events: none;
+}
+
+html[lang='ar'] .badge {
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.card:focus-visible .badge {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .image {
+    transform: scale(1.035);
+  }
+
+  .card:hover .badge {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (hover: none) {
+  .badge {
+    display: none;
+  }
+}
+
+/* Caption ---------------------------------------------------------- */
+
+.caption {
+  padding-block-start: clamp(16px, 1.5vw, 22px);
+}
+
+.client {
+  margin: 0;
+  font-family: var(--bm-body);
+  font-size: clamp(16px, 1.3vw, 19px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.002em;
+  color: var(--bm-ink);
+}
+
+.description {
+  margin: clamp(6px, 0.6vw, 9px) 0 0;
+  font-family: var(--bm-body);
+  font-size: clamp(19px, 1.65vw, 24px);
+  font-weight: 400;
+  line-height: 1.32;
+  letter-spacing: -0.012em;
+  color: var(--bm-ink);
+  text-wrap: pretty;
+}
+
+html[lang='ar'] .description {
+  font-size: clamp(19px, 1.7vw, 24px);
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  margin: clamp(14px, 1.3vw, 18px) 0 0;
+  font-size: clamp(11px, 0.82vw, 12px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bm-muted-2);
+}
+
+.meta::before {
+  content: '';
+  flex: none;
+  inline-size: 6px;
+  block-size: 6px;
+  margin-inline-end: 8px;
+  background: var(--bm-yellow);
+}
+
+html[lang='ar'] .meta {
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Archive CTA ------------------------------------------------------ */
+
+.all {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-block-start: clamp(52px, 6vw, 92px);
+  padding-block-start: clamp(26px, 3.2vw, 42px);
+  border-block-start: 1px solid var(--bm-line);
+  color: var(--bm-ink);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.all span {
+  font-family: var(--bm-display);
+  font-size: clamp(25px, 2.7vw, 40px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+html[lang='ar'] .all span {
+  font-size: clamp(22px, 2.4vw, 34px);
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+.allArrow {
+  flex: none;
+  inline-size: clamp(26px, 3vw, 38px);
+  block-size: auto;
+  color: var(--bm-yellow);
+  transition: transform 0.45s var(--bm-ease);
+}
+
+.all:hover {
+  color: var(--bm-yellow);
+}
+
+.all:focus-visible {
+  outline: 2px solid var(--bm-yellow);
+  outline-offset: 6px;
+}
+
+.all:hover .allArrow,
+.all:focus-visible .allArrow {
+  transform: translateX(7px);
+}
+
+/* Tablet — two equal halves, still wide cards ---------------------- */
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(18px, 1.8vw, 25px);
+    row-gap: clamp(56px, 6vw, 76px);
+    margin-block-start: clamp(42px, 4.4vw, 56px);
+  }
+
+  .media {
+    aspect-ratio: 16 / 9;
+    border-radius: 24px;
+  }
+
+  .card {
+    border-radius: 24px;
+  }
+}
+
+/* Wide — the reference rhythm: 8 + 4, 4 + 8, 8 + 4 ---------------- */
+
+@media (min-width: 1200px) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(20px, 1.75vw, 25px);
+    row-gap: clamp(64px, 5.6vw, 80px);
+  }
+
+  .cell[data-span='wide'] {
+    grid-column: span 8;
+  }
+
+  .cell[data-span='narrow'] {
+    grid-column: span 4;
+  }
+}
+
+/* Direction -------------------------------------------------------- */
+
+:global(html[dir='rtl']) .allArrow {
+  transform: scaleX(-1);
+}
+
+:global(html[dir='rtl']) .all:hover .allArrow,
+:global(html[dir='rtl']) .all:focus-visible .allArrow {
+  transform: translateX(-7px) scaleX(-1);
+}
+
+/* Motion ----------------------------------------------------------- */
+
+/* Entry is a CSS scroll-driven enhancement: without support (or without
+   scripting) the cards are already in place and fully opaque. */
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cell {
+      animation: card-in linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 45%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image,
+  .badge,
+  .all,
+  .allArrow {
+    transition: none;
+  }
+
+  .card:hover .image {
+    transform: none;
+  }
+}

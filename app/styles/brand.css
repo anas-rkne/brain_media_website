@@ -1,0 +1,195 @@
+/* ------------------------------------------------------------------ */
+/* Brain Media — brand layer                                           */
+/* Dark editorial surface, logo-matched yellow, AR/EN type stacks.     */
+/* ------------------------------------------------------------------ */
+
+/* Arabic display — Changa (variable 400–800, Arabic subset). */
+@font-face {
+  font-family: 'Changa';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/brain/changa-arabic.woff2') format('woff2');
+}
+
+/* Latin display — Space Grotesk (variable 500–700, Latin subset). */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('/fonts/brain/space-grotesk-latin.woff2') format('woff2');
+}
+
+/* Arabic body — IBM Plex Sans Arabic. */
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/brain/plex-arabic-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/brain/plex-arabic-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/brain/plex-arabic-600.woff2') format('woff2');
+}
+
+/* Script accent — the handwritten line on the package cards. Caveat carries
+   Latin, Aref Ruqaa carries Arabic; neither replaces the display stack. */
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/brain/caveat-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Aref Ruqaa';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/brain/aref-ruqaa-arabic.woff2') format('woff2');
+}
+
+:root {
+  /* Brand palette — four-tone surface. The logo yellow is fixed; the three
+     supporting tones carry every background, surface, line and text value. */
+  --bm-yellow: #f0c519;
+  --bm-yellow-soft: #f7dc72;
+  --bm-bg-deep: #050608;
+  --bm-bg: #050608;
+  --bm-bg-2: #111419;
+  --bm-bg-3: #171b21;
+  --bm-surface: rgba(238, 238, 238, 0.05);
+  --bm-surface-strong: var(--bm-bg-3);
+  --bm-ink: #eeeeee;
+  --bm-muted: rgba(238, 238, 238, 0.7);
+  --bm-muted-2: rgba(238, 238, 238, 0.52);
+  --bm-line: rgba(238, 238, 238, 0.14);
+  --bm-line-soft: rgba(238, 238, 238, 0.08);
+  --bm-on-yellow: #090b0e;
+
+  /* Type stacks */
+  --bm-font-en-display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --bm-font-ar-display: 'Changa', 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --bm-font-en-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --bm-font-ar-body: 'IBM Plex Sans Arabic', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Type ladder — three H2 tiers and one body floor for the whole page. */
+  --bm-eyebrow-size: 12px;
+  --bm-h2: clamp(36px, 4.2vw, 60px);
+  --bm-h2-support: clamp(30px, 3.05vw, 44px);
+  --bm-h2-contact: clamp(40px, 4.5vw, 64px);
+  --bm-h2-ar: clamp(32px, 3.7vw, 52px);
+  --bm-h2-support-ar: clamp(28px, 2.75vw, 40px);
+  --bm-h2-contact-ar: clamp(34px, 3.9vw, 56px);
+  --bm-lead: clamp(16px, 1.15vw, 18px);
+  --bm-body-size: 16px;
+  --bm-body-sm: 15px;
+  --bm-small: 14px;
+  --bm-label: 12px;
+  --bm-leading: 1.65;
+
+  /* Section rhythm — every band shares the same breathing room. */
+  --bm-section-y: clamp(80px, 8vw, 118px);
+  --bm-section-y-sm: clamp(64px, 6.4vw, 96px);
+  --bm-section-head-gap: clamp(36px, 4.5vw, 64px);
+  --bm-anchor-offset: calc(var(--bm-header-h) + 24px);
+
+  /* Layout */
+  --bm-container: 1360px;
+  --bm-gutter: clamp(20px, 4.4vw, 64px);
+  --bm-header-h: 72px;
+
+  /* Radii */
+  --bm-radius-sm: 12px;
+  --bm-radius-md: 18px;
+  --bm-radius-lg: 24px;
+  --bm-radius-xl: 28px;
+
+  /* Motion */
+  --bm-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --bm-ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Brand yellow also replaces the neon lime used by legacy sections. */
+  --color-lime: var(--bm-yellow);
+}
+
+/* The document surface stays dark so overscroll and route transitions never
+   flash the legacy light canvas behind the dark opening scene. */
+html,
+body {
+  background-color: var(--bm-bg);
+}
+
+/* Anchor jumps land clear of the floating header in every section. */
+main section[id],
+main section[aria-labelledby] {
+  scroll-margin-block-start: var(--bm-anchor-offset);
+}
+
+html[lang='en'] {
+  --bm-display: var(--bm-font-en-display);
+  --bm-body: var(--bm-font-en-body);
+  --bm-script: 'Caveat', var(--bm-font-en-display);
+}
+
+html[lang='ar'] {
+  --bm-display: var(--bm-font-ar-display);
+  --bm-body: var(--bm-font-ar-body);
+  --bm-script: 'Aref Ruqaa', var(--bm-font-ar-display);
+}
+
+/* Arabic display type needs a calmer rhythm than the Latin tight tracking. */
+html[lang='ar'] {
+  letter-spacing: 0;
+}
+
+::selection {
+  background: var(--bm-yellow);
+  color: var(--bm-on-yellow);
+}
+
+/* ------------------------------------------------------------------ */
+/* Section plotter grid                                                */
+/*                                                                     */
+/* The hero's faint engineering grid, carried across the rest of the  */
+/* page. It is a background layer rather than a pseudo-element, so it */
+/* always sits behind the section's own content and stacking contexts.*/
+/* Value already draws its own 72px grid and the reels stage owns its */
+/* canvas, so both keep their existing treatment.                     */
+/* ------------------------------------------------------------------ */
+
+main section[id]:not(#top, #value, #production) {
+  background-image:
+    radial-gradient(
+      80% 70% at 60% 35%,
+      transparent 0%,
+      color-mix(in srgb, var(--bm-bg) 55%, transparent) 44%,
+      var(--bm-bg) 78%
+    ),
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--bm-line-soft) 55%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--bm-line-soft) 55%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: auto, 120px 120px, 120px 120px;
+}

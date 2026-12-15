@@ -1,0 +1,79 @@
+.value {
+  --hairline: rgba(255, 255, 255, 0.1);
+  --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+  position: relative;
+  padding-block: clamp(96px, 12vh, 160px);
+  background-color: #060606;
+  color: var(--bm-ink);
+  font-family: var(--bm-body);
+  overflow: hidden; /* مهم لمنع ظهور أشرطة التمرير أثناء التشتيت */
+}
+
+.inner {
+  width: min(100% - 2 * var(--bm-gutter), var(--bm-container));
+  margin-inline: auto;
+}
+
+.heading { margin-block-start: clamp(48px, 8vh, 88px); }
+.title {
+  font-family: var(--bm-display);
+  font-size: clamp(34px, 4.4vw, 64px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--bm-ink);
+}
+.accent { color: var(--bm-yellow); }
+
+/* شبكة التجميع: 4 أعمدة × 3 صفوف */
+.assemblyGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 16px;
+  margin-block-start: clamp(80px, 12vh, 140px);
+  min-block-size: 500px;
+  position: relative;
+}
+
+/* تنسيق الكروت (القطع) */
+.card {
+  background: #0a0a0a;
+  border: 1px solid var(--hairline);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  will-change: transform; /* لتحسين الأداء */
+}
+
+/* توزيع الكروت على الشبكة (أحجام مختلفة) */
+.card:nth-child(1) { grid-column: 1 / 3; grid-row: 1 / 2; } /* كرت عريض */
+.card:nth-child(2) { grid-column: 3 / 4; grid-row: 1 / 2; }
+.card:nth-child(3) { grid-column: 1 / 2; grid-row: 2 / 3; }
+.card:nth-child(4) { grid-column: 2 / 4; grid-row: 2 / 3; } /* كرت عريض */
+.card:nth-child(5) { grid-column: 3 / 5; grid-row: 3 / 4; }
+
+/* النواة المركزية (تظهر في المنتصف بعد التجميع) */
+.core {
+  grid-column: 1 / 3;
+  grid-row: 3 / 4;
+  border: 1px solid var(--bm-yellow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(240, 197, 25, 0.05);
+}
+.coreTitle { font-family: var(--bm-display); font-size: 24px; font-weight: 800; color: var(--bm-yellow); }
+.coreSub { font-family: var(--mono); font-size: 10px; color: var(--bm-muted); letter-spacing: 0.2em; }
+
+.cardStep { font-family: var(--mono); font-size: 10px; color: var(--bm-muted-2); margin-bottom: 12px; }
+.cardTitle { font-family: var(--bm-display); font-size: 18px; font-weight: 700; margin: 0 0 8px; }
+.cardDesc { font-size: 13px; color: var(--bm-muted); line-height: 1.5; margin: 0; }
+
+/* التجاوب: على الموبايل نلغي التشتيت ونعرض الشبكة مباشرة */
+@media (max-width: 1023px) {
+  .assemblyGrid { grid-template-columns: 1fr; grid-template-rows: auto; min-block-size: auto; }
+  .card, .core { grid-column: 1 / -1 !important; grid-row: auto !important; }
+  /* في الواقع، ستحتاج إلى تعطيل GSAP على الموبايل عبر useEffect أو CSS */
+}

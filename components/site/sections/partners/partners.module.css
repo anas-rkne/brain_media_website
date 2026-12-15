@@ -1,0 +1,245 @@
+/* ------------------------------------------------------------------ */
+/* §10 — Partners                                                      */
+/* A living logo wall: three full-bleed bands, opposite directions,    */
+/* easing to a stop under the cursor. Type and hairlines only.         */
+/* ------------------------------------------------------------------ */
+
+.root {
+  position: relative;
+  padding-block: var(--bm-section-y);
+  background: var(--bm-bg);
+  color: var(--bm-ink);
+  font-family: var(--bm-body);
+  overflow: hidden;
+}
+
+.inner {
+  width: min(100% - 2 * var(--bm-gutter), 1240px);
+  margin-inline: auto;
+}
+
+/* ---------------- heading ---------------- */
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  max-width: 920px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--bm-muted);
+  font-size: var(--bm-eyebrow-size);
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.eyebrowDot {
+  display: block;
+  inline-size: 22px;
+  block-size: 2px;
+  background: var(--bm-yellow);
+}
+
+.title {
+  max-inline-size: 880px;
+  margin: 0;
+  font-family: var(--bm-display);
+  font-size: var(--bm-h2-support);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.titleLead {
+  color: var(--bm-ink);
+}
+
+.accent {
+  color: var(--bm-yellow);
+}
+
+.aside {
+  max-inline-size: 600px;
+  margin: 2px 0 0;
+  color: var(--bm-muted);
+  font-size: 16px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+html[lang='ar'] .eyebrow {
+  font-size: var(--bm-eyebrow-size);
+  letter-spacing: 0;
+}
+
+html[lang='ar'] .title {
+  font-size: var(--bm-h2-support-ar);
+  line-height: 1.36;
+  letter-spacing: 0;
+}
+
+html[lang='ar'] .aside {
+  line-height: 1.8;
+}
+
+/* ---------------- wall ---------------- */
+
+.wall {
+  position: relative;
+  margin-block-start: var(--bm-section-head-gap);
+  border-block: 1px solid var(--bm-line-soft);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(238, 238, 238, 0.02),
+      rgba(238, 238, 238, 0) 34%,
+      rgba(238, 238, 238, 0) 66%,
+      rgba(238, 238, 238, 0.02)
+    ),
+    var(--bm-bg);
+}
+
+.row {
+  position: relative;
+  /* The wall is a physical strip: keep flex anchoring left-to-right even in
+     RTL so the copies always queue to the right of the viewport. */
+  direction: ltr;
+  padding-block: clamp(26px, 3vw, 38px);
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 84px,
+    #000 calc(100% - 84px),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 84px,
+    #000 calc(100% - 84px),
+    transparent 100%
+  );
+}
+
+.row + .row {
+  border-block-start: 1px solid var(--bm-line-soft);
+}
+
+.track {
+  display: flex;
+  inline-size: max-content;
+  animation: marquee var(--marquee-duration, 72s) linear infinite;
+  will-change: transform;
+}
+
+.row[data-reverse='true'] .track {
+  animation-direction: reverse;
+}
+
+.copy {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: clamp(40px, 5vw, 76px);
+  padding-inline-end: clamp(40px, 5vw, 76px);
+}
+
+.logo {
+  display: block;
+  flex: none;
+  inline-size: auto;
+  max-inline-size: clamp(118px, 12vw, 178px);
+  block-size: clamp(30px, 3vw, 42px);
+  object-fit: contain;
+  opacity: 0.64;
+  transition: opacity 0.4s var(--bm-ease);
+}
+
+.logo:hover {
+  opacity: 1;
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(calc(-100% / 3), 0, 0);
+  }
+}
+
+/* ---------------- small screens ---------------- */
+
+@media (max-width: 640px) {
+  .wall {
+    margin-block-start: 38px;
+  }
+
+  .row {
+    padding-block: 24px;
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 34px,
+      #000 calc(100% - 34px),
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 34px,
+      #000 calc(100% - 34px),
+      transparent 100%
+    );
+  }
+
+  .copy {
+    gap: 34px;
+    padding-inline-end: 34px;
+  }
+
+  .logo {
+    block-size: 28px;
+  }
+}
+
+/* ---------------- reduced motion ---------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .row {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .track {
+    inline-size: 100%;
+    animation: none;
+    transform: none;
+  }
+
+  .copy {
+    inline-size: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px 42px;
+    padding: 0 var(--bm-gutter);
+  }
+
+  .copy[data-clone='true'] {
+    display: none;
+  }
+
+  .logo {
+    transition: none;
+  }
+}

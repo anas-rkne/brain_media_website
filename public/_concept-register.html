@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept — Registration</title>
+<style>
+  @font-face {
+    font-family: 'Space Grotesk';
+    font-style: normal;
+    font-weight: 500 700;
+    font-display: swap;
+    src: url('/fonts/brain/space-grotesk-latin.woff2') format('woff2');
+  }
+  :root {
+    --bg: #050608;
+    --ink: #eeeeee;
+    --yellow: #f0c519;
+    --muted: rgba(238, 238, 238, 0.7);
+    --line: rgba(238, 238, 238, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  body {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+    padding: 130px 24px 90px;
+    isolation: isolate;
+  }
+
+  /* the page plotter grid, as on the real site */
+  .stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, var(--line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    background-size: 120px 120px;
+    opacity: 0.4;
+    z-index: -1;
+  }
+
+  #field {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 91%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 91%, transparent 100%);
+  }
+
+  .copy {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 820px);
+    text-align: center;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+    font-size: clamp(42px, 4.6vw, 66px);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+
+  h1 span {
+    display: block;
+    color: var(--yellow);
+  }
+
+  .lead {
+    max-width: 52ch;
+    margin: 28px auto 0;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.62;
+    text-wrap: balance;
+  }
+
+  .note {
+    max-width: 46ch;
+    margin: 30px auto 0;
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.55;
+    text-wrap: balance;
+  }
+
+  .note::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 2px;
+    margin: 0 auto 16px;
+    background: var(--yellow);
+  }
+
+  .meta {
+    display: flex;
+    justify-content: center;
+    gap: clamp(36px, 7vw, 90px);
+    margin-top: 54px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(238, 238, 238, 0.08);
+    color: rgba(238, 238, 238, 0.52);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .meta b {
+    display: block;
+    margin-top: 8px;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .legend {
+    position: absolute;
+    left: 50%;
+    bottom: 30px;
+    z-index: 3;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(238, 238, 238, 0.42);
+    font-family: ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .legend i {
+    display: inline-block;
+    width: 34px;
+    height: 1px;
+    background: currentColor;
+    transition: background-color 0.4s ease;
+  }
+
+  .legend[data-locked='true'] {
+    color: var(--yellow);
+  }
+</style>
+</head>
+<body>
+  <main class="stage">
+    <canvas id="field" aria-hidden="true"></canvas>
+
+    <div class="copy">
+      <h1>One team behind the <span>entire brand.</span></h1>
+      <p class="lead">Brain Media is an integrated marketing partner in the UAE. Strategy, identity, content, digital and performance — built and run by one team.</p>
+      <p class="note">You work directly with the people doing the work, not a handoff between departments.</p>
+      <div class="meta">
+        <div>Based in<b>Dubai, United Arab Emirates</b></div>
+        <div>Disciplines<b>Branding · Websites · Social · Production · Performance</b></div>
+      </div>
+    </div>
+
+    <div class="legend" id="legend" data-locked="false">
+      <span>05 disciplines</span><i></i><span>01 system</span>
+    </div>
+  </main>
+
+<script>
+  const canvas = document.getElementById('field');
+  const ctx = canvas.getContext('2d');
+  const legend = document.getElementById('legend');
+
+  const PITCH = 16;
+  const CYCLE = 14;                 // seconds, full loop
+  const DPR_CAP = 2;
+
+  const layers = [
+    { angle: -26, offset:  7, ink: 'rgba(238,238,238,0.030)' },
+    { angle: -13, offset: -5, ink: 'rgba(238,238,238,0.030)' },
+    { angle:   0, offset:  3, ink: 'rgba(238,238,238,0.030)' },
+    { angle:  13, offset: -7, ink: 'rgba(238,238,238,0.030)' },
+    { angle:  26, offset:  5, ink: 'rgba(238,238,238,0.030)' }
+  ];
+
+  const spine = { angle: 0, ink: 'rgba(240,197,25,0.085)' };
+
+  let W = 1, H = 1, dpr = 1;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, DPR_CAP);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  const ease = (t) => t < 0.5
+    ? 4 * t * t * t
+    : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+  /* 0 = five plates apart, 1 = one plate in register. */
+  function registerAt(t) {
+    const p = ((t % CYCLE) + CYCLE) % CYCLE;
+    if (p < 1.2) return 0;
+    if (p < 4.2) return ease((p - 1.2) / 3);
+    if (p < 6.7) return 1;
+    if (p < 10.7) return 1 - ease((p - 6.7) / 4);
+    return 0;
+  }
+
+  function drawSide(x0, width, dir, t, reg) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x0, 0, width, H);
+    ctx.clip();
+
+    const cx = x0 + width / 2;
+    const cy = H / 2;
+    const reach = Math.hypot(width, H) * 0.75;
+
+    const plates = [{ ...spine, spine: true }, ...layers];
+
+    plates.forEach((layer, index) => {
+      const driftAngle = Math.sin(t * 0.17 + index * 1.7) * 1.05 * (1 - reg);
+      const driftOffset = Math.cos(t * 0.13 + index * 2.1) * 2.2 * (1 - reg);
+      const angle = ((layer.angle * (1 - reg) + driftAngle) * Math.PI) / 180;
+      const offset = layer.offset * (1 - reg) + driftOffset;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(angle);
+      ctx.beginPath();
+
+      for (let x = -reach; x <= reach; x += PITCH) {
+        const xx = x + offset;
+        ctx.moveTo(xx, -reach);
+        ctx.lineTo(xx, reach);
+      }
+
+      ctx.strokeStyle = layer.ink;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.restore();
+    });
+
+    ctx.restore();
+  }
+
+  function maskSides() {
+    const mask = ctx.createLinearGradient(0, 0, W, 0);
+    mask.addColorStop(0.00, 'rgba(255,255,255,1)');
+    mask.addColorStop(0.165, 'rgba(255,255,255,1)');
+    mask.addColorStop(0.250, 'rgba(255,255,255,0)');
+    mask.addColorStop(0.750, 'rgba(255,255,255,0)');
+    mask.addColorStop(0.835, 'rgba(255,255,255,1)');
+    mask.addColorStop(1.00, 'rgba(255,255,255,1)');
+
+    ctx.globalCompositeOperation = 'destination-in';
+    ctx.fillStyle = mask;
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  function draw(t) {
+    const reg = registerAt(t);
+
+    ctx.clearRect(0, 0, W, H);
+
+    const fieldWidth = W * 0.25;
+    drawSide(0, fieldWidth, 1, t, reg);
+    drawSide(W - fieldWidth, fieldWidth, -1, t, reg);
+
+    maskSides();
+
+    legend.dataset.locked = reg > 0.92 ? 'true' : 'false';
+  }
+
+  const params = new URLSearchParams(location.search);
+  const freeze = params.has('freeze') ? Number(params.get('freeze')) : null;
+
+  resize();
+  window.addEventListener('resize', resize);
+
+  if (freeze !== null) {
+    draw(freeze);
+  } else {
+    const start = performance.now();
+    const loop = (now) => {
+      draw((now - start) / 1000);
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+</script>
+</body>
+</html>

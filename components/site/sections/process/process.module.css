@@ -1,0 +1,263 @@
+/* ------------------------------------------------------------------ */
+/* §08 — Process                                                       */
+/* The board itself is the reference mechanic and keeps its geometry,  */
+/* timing and hover behaviour. Everything here is the brand skin: the  */
+/* heading palette and the accents the original drew in violet/lime.    */
+/* ------------------------------------------------------------------ */
+
+.root {
+  position: relative;
+  padding-block: var(--bm-section-y);
+  padding-inline: var(--bm-gutter);
+  background: var(--bm-bg);
+  color: var(--bm-ink);
+  font-family: var(--bm-body);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 1198px;
+  margin-inline: auto;
+}
+
+.title {
+  margin: 0;
+  max-width: 470px;
+  font-family: var(--bm-display);
+  font-size: var(--bm-h2-support);
+  font-weight: 600;
+  line-height: 1.14;
+  text-wrap: balance;
+}
+
+html[lang='ar'] .title {
+  font-size: var(--bm-h2-support-ar);
+  line-height: 1.42;
+}
+
+.lead {
+  color: var(--bm-muted);
+}
+
+.accent {
+  color: var(--bm-ink);
+}
+
+.aside {
+  margin: 0;
+  max-width: 470px;
+  color: var(--bm-muted);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: var(--bm-h2-support);
+    line-height: 1.12;
+  }
+
+  html[lang='ar'] .title {
+    line-height: 1.4;
+  }
+}
+
+@media (min-width: 1024px) {
+  .inner {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 64px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Accents: the reference draws its path, nodes, lead, ring, halo and  */
+/* key face in violet/lime. Those become the brand yellow in place.    */
+/* ------------------------------------------------------------------ */
+
+.root :global(._3N0scq_progress) {
+  stroke: var(--bm-yellow);
+}
+
+.root :global(._3N0scq_lead) {
+  background: var(--bm-yellow);
+  box-shadow:
+    0 0 0 1.5px var(--bm-bg),
+    0 0 10px 2px color-mix(in srgb, var(--bm-yellow) 55%, transparent);
+}
+
+/* The active node is a static SVG drawn in #646AED. A hue rotation moves
+   it to the brand yellow without a second asset. */
+.root :global(._3N0scq_nodeOn) {
+  filter: hue-rotate(169deg) saturate(1.1);
+}
+
+.root :global(._3N0scq_halo) {
+  background: color-mix(in srgb, var(--bm-yellow) 56%, transparent);
+}
+
+.root :global(._3N0scq_ring) {
+  border-color: var(--bm-yellow);
+  box-shadow:
+    0 0 18px color-mix(in srgb, var(--bm-yellow) 90%, transparent),
+    inset 0 0 12px color-mix(in srgb, var(--bm-yellow) 60%, transparent);
+}
+
+.root :global(._3N0scq_keyFace) {
+  background: radial-gradient(
+    141% 141% at 0 0,
+    #fffdf4 0%,
+    #fdf1b4 25%,
+    #fae06b 50%,
+    #f6d43f 62.5%,
+    #f3cb25 75%,
+    #f0c519 87.5%,
+    #e4b911 93.75%,
+    #d9ad07 100%
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Cards: the reference is a white card on a light page. The brand     */
+/* surface is the same raised black used by the sections above, so the */
+/* ink has to invert: light copy at rest, brand yellow once the path    */
+/* reaches the card (data-active is set by the travel/hover state).     */
+/* ------------------------------------------------------------------ */
+
+.root :global(._3N0scq_card) {
+  background: var(--bm-bg-2);
+  border: 1px solid var(--bm-line-soft);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 12px 28px -18px rgba(0, 0, 0, 0.55);
+}
+
+.root :global(._3N0scq_card[data-active]) {
+  border-color: rgba(240, 197, 25, 0.32);
+}
+
+.root :global(._3N0scq_icon) {
+  background-color: color-mix(in srgb, var(--bm-ink) 38%, transparent);
+}
+
+.root :global(._3N0scq_card[data-active] ._3N0scq_icon) {
+  background-color: var(--bm-yellow);
+}
+
+/* The reference clips the numeral with line-height 72 < font-size 104
+   and a 121px overflow box. Open the box and give it a full line so the
+   digits are never cut, top or bottom, in either direction. */
+.root :global(._3N0scq_number) {
+  top: 8px;
+  right: 20px;
+  left: auto;
+  max-width: none;
+  overflow: visible;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--bm-ink);
+  opacity: 0.16;
+}
+
+.root :global(._3N0scq_card[data-active] ._3N0scq_number) {
+  color: var(--bm-yellow);
+  opacity: 1;
+}
+
+.root :global(._3N0scq_title) {
+  color: var(--bm-ink);
+}
+
+.root :global(._3N0scq_card[data-active] ._3N0scq_title) {
+  color: var(--bm-yellow);
+}
+
+.root :global(._3N0scq_description) {
+  color: var(--bm-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* ------------------------------------------------------------------ */
+/* RTL — the board geometry is mirrored in TSX; the cards' internal    */
+/* composition follows so icon/number swap sides and copy reads right. */
+/* ------------------------------------------------------------------ */
+
+:global(html[dir='rtl']) .root :global(._3N0scq_icon) {
+  right: 24px;
+  left: auto;
+}
+
+:global(html[dir='rtl']) .root :global(._3N0scq_number) {
+  right: auto;
+  left: 20px;
+  text-align: left;
+}
+
+:global(html[dir='rtl']) .root :global(._3N0scq_copy) {
+  right: 24px;
+  left: auto;
+}
+
+:global(html[dir='rtl']) .root :global(._3N0scq_title),
+:global(html[dir='rtl']) .root :global(._3N0scq_description) {
+  text-align: right;
+}
+
+/* ------------------------------------------------------------------ */
+/* The reference's corner crosshairs, anchored to the 1198 content box. */
+/* Hidden on the fluid widths where the fixed offset would drift.       */
+/* ------------------------------------------------------------------ */
+
+.plus {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .plus {
+    position: absolute;
+    display: block;
+    width: 24px;
+    height: 24px;
+    color: var(--bm-muted-2);
+    pointer-events: none;
+  }
+
+  .plus::before,
+  .plus::after {
+    content: '';
+    position: absolute;
+    background: currentColor;
+    opacity: 0.45;
+  }
+
+  .plus::before {
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 100%;
+    transform: translateX(-50%);
+  }
+
+  .plus::after {
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    transform: translateY(-50%);
+  }
+
+  .plusA {
+    top: 308px;
+    left: calc(50% - 541px);
+  }
+
+  .plusB {
+    top: 878px;
+    left: calc(50% + 517px);
+  }
+}

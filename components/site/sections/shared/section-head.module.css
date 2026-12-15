@@ -1,0 +1,37 @@
+/* Shared section rule — name on one edge, aside on the other. One
+   implementation for every section, so the rhythm never drifts between them.
+   Logical properties keep the Arabic mirror free. */
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-block-start: 14px;
+  border-block-start: 1px solid var(--bm-line);
+}
+
+.kicker,
+.aside {
+  margin: 0;
+  font-size: var(--bm-eyebrow-size);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bm-muted);
+}
+
+html[lang='ar'] .kicker,
+html[lang='ar'] .aside {
+  font-size: var(--bm-eyebrow-size);
+  letter-spacing: 0;
+  font-family: var(--bm-font-ar-body);
+}
+
+@media (max-width: 639px) {
+  .head {
+    align-items: flex-start;
+  }
+}

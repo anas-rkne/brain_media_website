@@ -1,0 +1,474 @@
+/* ------------------------------------------------------------------ */
+/* §12 — FAQ                                                          */
+/* The last objection wall: heading and a direct line on one side,     */
+/* eight disclosures on the other. Hairlines only — no cards, no       */
+/* shadows, no white surfaces.                                         */
+/* ------------------------------------------------------------------ */
+
+.root {
+  position: relative;
+  padding-block: var(--bm-section-y);
+  /* Keep anchor jumps clear of the floating header. */
+  scroll-margin-block-start: calc(var(--bm-header-h) + 24px);
+  background: var(--bm-bg);
+  color: var(--bm-ink);
+  font-family: var(--bm-body);
+}
+
+.inner {
+  width: min(100% - 2 * var(--bm-gutter), 1240px);
+  margin-inline: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: clamp(40px, 6vw, 92px);
+  row-gap: 0;
+  align-items: start;
+}
+
+/* ---------------- left: heading + direct line ---------------- */
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(30px, 4vh, 46px);
+  align-self: start;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--bm-muted);
+  font-size: var(--bm-eyebrow-size);
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.eyebrowDot {
+  display: block;
+  inline-size: 22px;
+  block-size: 2px;
+  background: var(--bm-yellow);
+}
+
+.title {
+  max-inline-size: 480px;
+  margin: 0;
+  font-family: var(--bm-display);
+  font-size: var(--bm-h2-support);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.titleLead {
+  color: var(--bm-ink);
+}
+
+.accent {
+  color: var(--bm-yellow);
+}
+
+.aside {
+  max-inline-size: 420px;
+  margin: 2px 0 0;
+  color: var(--bm-muted);
+  font-size: 16px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+/* ---------------- direct line card ---------------- */
+
+.helper {
+  max-inline-size: 420px;
+  padding: clamp(20px, 2.3vw, 26px);
+  border: 1px solid var(--bm-line-soft);
+  border-radius: var(--bm-radius-lg);
+  background: var(--bm-bg-2);
+}
+
+.helperTitle {
+  margin: 0;
+  font-family: var(--bm-display);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--bm-ink);
+}
+
+.helperText {
+  margin: 6px 0 0;
+  color: var(--bm-muted);
+  font-size: var(--bm-body-sm);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.helperCta {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-block-start: 18px;
+  padding: 14px 18px;
+  border-radius: 999px;
+  background: var(--bm-yellow);
+  color: var(--bm-on-yellow);
+  font-family: var(--bm-display);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color 0.35s var(--bm-ease);
+}
+
+.helperCta:hover {
+  background: var(--bm-yellow-soft);
+}
+
+.helperCta:focus-visible {
+  outline: 2px solid var(--bm-yellow);
+  outline-offset: 3px;
+}
+
+.helperIcon {
+  flex: none;
+  inline-size: 15px;
+  block-size: 15px;
+}
+
+.helperArrow {
+  flex: none;
+  inline-size: 13px;
+  block-size: 13px;
+  margin-inline-start: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.helperLinks {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 18px;
+  row-gap: 10px;
+  margin-block-start: 16px;
+  font-size: var(--bm-small);
+  font-weight: 500;
+  color: var(--bm-muted);
+}
+
+.helperLinks a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  /* Phone numbers and Latin handles read left-to-right in both locales. */
+  direction: ltr;
+  unicode-bidi: isolate;
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s var(--bm-ease);
+}
+
+.helperLinks a:hover {
+  color: var(--bm-ink);
+}
+
+.helperLinks a:focus-visible {
+  outline: 2px solid var(--bm-yellow);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* ---------------- right: the disclosures ---------------- */
+
+.list {
+  align-self: start;
+  margin: 0;
+  padding: 0;
+  border-block-end: 1px solid var(--bm-line-soft);
+  list-style: none;
+}
+
+.item {
+  border-block-start: 1px solid var(--bm-line-soft);
+  transition: border-color 0.35s var(--bm-ease);
+}
+
+.item[data-open='true'] {
+  border-block-start-color: rgba(240, 197, 25, 0.42);
+}
+
+.questionWrap {
+  margin: 0;
+  font: inherit;
+}
+
+.question {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 16px;
+  inline-size: 100%;
+  min-block-size: 64px;
+  padding-block: 20px;
+  padding-inline: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.question:focus-visible {
+  outline: 2px solid var(--bm-yellow);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+.number {
+  min-inline-size: 26px;
+  padding-block-start: 4px;
+  color: var(--bm-muted);
+  font-size: var(--bm-label);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+  transition: color 0.35s var(--bm-ease);
+}
+
+.item[data-open='true'] .number {
+  color: var(--bm-yellow);
+}
+
+.questionText {
+  color: var(--bm-ink);
+  font-family: var(--bm-display);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+  transition: color 0.35s var(--bm-ease);
+}
+
+.sign {
+  display: grid;
+  place-items: center;
+  inline-size: 30px;
+  block-size: 30px;
+  border: 1px solid var(--bm-line);
+  border-radius: 50%;
+  color: var(--bm-muted);
+  transition:
+    transform 0.45s var(--bm-ease),
+    border-color 0.35s var(--bm-ease),
+    background-color 0.35s var(--bm-ease),
+    color 0.35s var(--bm-ease);
+}
+
+.sign svg {
+  inline-size: 12px;
+  block-size: 12px;
+}
+
+.item[data-open='true'] .sign {
+  transform: rotate(45deg);
+  border-color: rgba(240, 197, 25, 0.65);
+  background: rgba(240, 197, 25, 0.08);
+  color: var(--bm-yellow);
+}
+
+@media (hover: hover) {
+  .question:hover .sign {
+    border-color: rgba(240, 197, 25, 0.6);
+    color: var(--bm-yellow);
+  }
+}
+
+/* Height is animated on the grid track, so the answer needs no measured
+   height and the row never jumps. */
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.42s var(--bm-ease);
+}
+
+.panel[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+
+.panelInner {
+  min-block-size: 0;
+  overflow: hidden;
+}
+
+.answer {
+  max-inline-size: 62ch;
+  margin: 0;
+  padding-block: 0 24px;
+  padding-inline: 42px 0;
+  color: var(--bm-muted);
+  font-size: var(--bm-body-size);
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+/* ---------------- sticky column on desktop ---------------- */
+
+@media (min-width: 1024px) {
+  .left {
+    position: sticky;
+    top: calc(var(--bm-header-h) + 28px);
+  }
+}
+
+/* ---------------- Arabic ---------------- */
+
+html[lang='ar'] .eyebrow {
+  font-size: var(--bm-eyebrow-size);
+  letter-spacing: 0;
+}
+
+html[lang='ar'] .title {
+  font-size: var(--bm-h2-support-ar);
+  line-height: 1.36;
+  letter-spacing: 0;
+}
+
+html[lang='ar'] .aside {
+  line-height: 1.8;
+}
+
+html[lang='ar'] .helperTitle {
+  letter-spacing: 0;
+}
+
+html[lang='ar'] .helperCta {
+  gap: 10px;
+}
+
+html[lang='ar'] .helperArrow {
+  transform: scaleX(-1);
+}
+
+html[lang='ar'] .number {
+  letter-spacing: 0;
+}
+
+html[lang='ar'] .questionText {
+  font-size: 17.5px;
+  line-height: 1.62;
+  letter-spacing: 0;
+}
+
+html[lang='ar'] .answer {
+  font-size: var(--bm-body-size);
+  line-height: 1.95;
+}
+
+/* ---------------- tablet / mobile ---------------- */
+
+@media (max-width: 1023px) {
+  .grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* Drop the wrapper so the helper can move below the accordion. */
+  .left {
+    display: contents;
+  }
+
+  .head {
+    order: 1;
+  }
+
+  .list {
+    order: 2;
+    margin-block-start: 30px;
+  }
+
+  .helper {
+    order: 3;
+    max-inline-size: none;
+    margin-block-start: 34px;
+  }
+
+  .question {
+    gap: 13px;
+    min-block-size: 58px;
+    padding-block: 17px;
+  }
+
+  .number {
+    min-inline-size: 22px;
+    padding-block-start: 3px;
+  }
+
+  .questionText {
+    font-size: 16.5px;
+  }
+
+  .sign {
+    inline-size: 27px;
+    block-size: 27px;
+  }
+
+  .answer {
+    padding-inline-start: 35px;
+    padding-block-end: 21px;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    row-gap: 0;
+  }
+
+  .questionText {
+    font-size: 16px;
+  }
+
+  html[lang='ar'] .questionText {
+    font-size: 16.5px;
+  }
+
+  .helper {
+    border-radius: 18px;
+  }
+
+  .helperCta {
+    inline-size: 100%;
+  }
+}
+
+/* ---------------- reduced motion ---------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .sign,
+  .item,
+  .number,
+  .questionText {
+    transition: none;
+  }
+}

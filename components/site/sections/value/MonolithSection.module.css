@@ -1,0 +1,554 @@
+/* The Interlocking Monolith — five tectonic plates machined out of tolerance,
+   each seated proud of its caliper rail, locking into one solid brand block.
+   The locked state is the natural layout: yellow plates, black type, hairline
+   seams. GSAP only pushes the plates out along their own horizontal axis
+   (percentages of their own width, so nothing here depends on measuring the
+   viewport) and scrubs them home. No shadows, no rounding, no gradients —
+   flat machined surfaces on a deep black bay. */
+
+.value {
+  --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+  --hairline: rgba(255, 255, 255, 0.1);
+
+  position: relative;
+  overflow-x: clip;
+  padding-block: clamp(96px, 12vh, 160px) clamp(72px, 10vh, 120px);
+  background-color: #060606;
+  color: var(--bm-ink);
+  font-family: var(--bm-body);
+}
+
+/* Subtle blueprint grid, faded at both ends so the section never terminates
+   on a hard ruled edge against its neighbours. */
+.value::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 72px 72px;
+  background-position: 50% 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2 * var(--bm-gutter), var(--bm-container));
+  margin-inline: auto;
+}
+
+/* ---------------- heading ---------------- */
+
+.heading {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 24px);
+  margin-block-start: clamp(48px, 8vh, 88px);
+}
+
+.title {
+  grid-column: 1 / span 9;
+  margin: 0;
+  font-family: var(--bm-display);
+  font-size: clamp(34px, 4.4vw, 68px);
+  font-weight: 700;
+  line-height: 0.99;
+  letter-spacing: -0.03em;
+  color: var(--bm-ink);
+  text-wrap: balance;
+}
+
+html[lang='ar'] .title {
+  font-size: clamp(30px, 4vw, 58px);
+  line-height: 1.24;
+  letter-spacing: 0;
+}
+
+.accent {
+  color: var(--bm-yellow);
+}
+
+/* ---------------- stage ---------------- */
+
+.stage {
+  position: relative;
+  margin-block-start: clamp(40px, 6vh, 72px);
+}
+
+/* ---------------- telemetry bar ---------------- */
+
+.telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 12px;
+  border-block-start: 1px solid var(--bm-line);
+  border-block-end: 1px solid var(--bm-line-soft);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bm-muted);
+}
+
+.telemetryStatus {
+  display: block;
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.statusBefore,
+.statusAfter {
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+}
+
+.statusBefore {
+  display: none;
+  color: var(--bm-muted-2);
+}
+
+.statusAfter {
+  display: inline-flex;
+  color: var(--bm-yellow);
+}
+
+.statusMark {
+  flex: 0 0 auto;
+  inline-size: 7px;
+  block-size: 7px;
+  border: 1px solid currentColor;
+}
+
+.telemetryTol {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.tolLabel {
+  color: var(--bm-muted-2);
+}
+
+.tolValue {
+  color: #ededed;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+}
+
+.tolUnit {
+  color: var(--bm-muted-2);
+}
+
+html[lang='ar'] .telemetry {
+  font-family: var(--bm-body);
+  font-size: 11.5px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Cross-fading states share one cell, but only once GSAP has taken over.
+   Without it the resolved status is simply the one on the page. */
+.isAnimated .telemetryStatus {
+  display: grid;
+}
+
+.isAnimated .statusBefore,
+.isAnimated .statusAfter {
+  grid-area: 1 / 1;
+}
+
+.isAnimated .statusBefore {
+  display: inline-flex;
+}
+
+.isAnimated .statusAfter {
+  opacity: 0;
+}
+
+/* ---------------- the bay ---------------- */
+
+.bay {
+  position: relative;
+  margin: clamp(22px, 3vh, 34px) 0 0;
+  padding-inline: 10%;
+}
+
+/* Caliper rails: a datum line with millimetre ticks, running past the top and
+   bottom of the stack. Plates sit proud of them while scattered and settle
+   flush inside them when locked. */
+.rail {
+  position: absolute;
+  inset-block: -14px;
+  inline-size: 9px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.16) 0,
+    rgba(255, 255, 255, 0.16) 1px,
+    transparent 1px,
+    transparent 12px
+  );
+  background-size: 9px 100%;
+  background-repeat: repeat-y;
+  pointer-events: none;
+}
+
+.rail::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 4px;
+  inline-size: 1px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.railStart {
+  inset-inline-start: calc(10% - 5px);
+}
+
+.railEnd {
+  inset-inline-end: calc(10% - 5px);
+}
+
+/* ---------------- the monolith ---------------- */
+
+.frame {
+  border: 1px solid rgba(240, 197, 25, 0.45);
+  background: #0d0d0d;
+}
+
+.plates {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plate {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: clamp(16px, 2vw, 28px);
+  padding: clamp(14px, 1.8vw, 20px) clamp(16px, 2vw, 26px);
+  border-block-end: 1px solid rgba(7, 7, 7, 0.22);
+  background: var(--bm-yellow);
+  color: #070707;
+}
+
+.plates .plate:last-child {
+  border-block-end: 0;
+}
+
+/* Locking pin: a machined tongue on the end edge. While scattered the pins
+   stagger past the rail; locked, they line up into one column against it.
+   The colour is inherited so the pin follows the plate through its tint. */
+.plate::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: -7px;
+  inline-size: 13px;
+  block-size: 20px;
+  translate: 0 -50%;
+  background-color: inherit;
+  border: 1px solid;
+  border-color: inherit;
+  pointer-events: none;
+}
+
+.isAnimated .plate {
+  will-change: transform, background-color;
+}
+
+.plateStep {
+  min-inline-size: 48px;
+  padding: 6px 8px;
+  border: 1px solid rgba(7, 7, 7, 0.25);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: rgba(7, 7, 7, 0.55);
+  direction: ltr;
+}
+
+.plateBody {
+  min-inline-size: 0;
+}
+
+.plateTitle {
+  margin: 0;
+  font-family: var(--bm-display);
+  font-size: clamp(17px, 1.45vw, 21px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: #070707;
+}
+
+.plateLine {
+  margin: 3px 0 0;
+  max-inline-size: 56ch;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(7, 7, 7, 0.62);
+}
+
+html[lang='ar'] .plateTitle {
+  font-size: clamp(17px, 1.45vw, 20px);
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+html[lang='ar'] .plateLine {
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+/* Drift readout: the plate's own error, counted down to zero on landing. */
+.readout {
+  display: grid;
+  justify-items: end;
+  min-inline-size: 104px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  color: rgba(7, 7, 7, 0.6);
+  direction: ltr;
+}
+
+.driftValue {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.lockedLabel {
+  margin-block-start: 4px;
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(7, 7, 7, 0.5);
+}
+
+html[lang='ar'] .lockedLabel {
+  font-family: var(--bm-body);
+  font-size: 10.5px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---------------- caption ---------------- */
+
+.caption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: clamp(16px, 1.8vw, 22px) 0 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bm-muted);
+}
+
+.caption::before {
+  content: '';
+  flex: 0 0 auto;
+  inline-size: 22px;
+  block-size: 1px;
+  background: var(--bm-yellow);
+}
+
+html[lang='ar'] .caption {
+  font-family: var(--bm-body);
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---------------- argument copy ---------------- */
+
+.copy {
+  display: grid;
+  row-gap: clamp(22px, 2.6vw, 32px);
+  max-inline-size: 640px;
+  margin-block-start: clamp(28px, 4vh, 44px);
+}
+
+.copyBlock {
+  min-inline-size: 0;
+}
+
+.kicker {
+  margin: 0 0 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bm-muted-2);
+}
+
+.kickerAfter {
+  color: var(--bm-yellow);
+}
+
+.copyTitle {
+  margin: 0;
+  font-family: var(--bm-display);
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  color: var(--bm-muted);
+  text-wrap: balance;
+}
+
+.copyLine {
+  margin: 10px 0 0;
+  max-inline-size: 52ch;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--bm-muted-2);
+}
+
+/* The resolved side carries the weight. */
+.copyBlock:last-child .copyTitle {
+  color: var(--bm-ink);
+}
+
+.copyBlock:last-child .copyLine {
+  color: var(--bm-muted);
+}
+
+html[lang='ar'] .kicker {
+  font-family: var(--bm-body);
+  font-size: 11.5px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[lang='ar'] .copyTitle {
+  font-size: clamp(20px, 2.2vw, 27px);
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+html[lang='ar'] .copyLine {
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* The two readings share one cell only while the scroll drives the swap. */
+.isAnimated .copy {
+  row-gap: 0;
+}
+
+.isAnimated .copyBlock {
+  grid-area: 1 / 1;
+}
+
+.isAnimated .copyBlock:last-child {
+  opacity: 0;
+}
+
+/* ---------------- closing line ---------------- */
+
+.quote {
+  max-inline-size: 28ch;
+  margin: clamp(56px, 8vh, 96px) 0 0;
+  padding-inline-start: clamp(16px, 2vw, 28px);
+  border-inline-start: 2px solid var(--bm-yellow);
+  font-family: var(--bm-display);
+  font-size: clamp(26px, 3.2vw, 46px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--bm-ink);
+  text-wrap: balance;
+}
+
+html[lang='ar'] .quote {
+  font-size: clamp(24px, 3vw, 42px);
+  line-height: 1.36;
+  letter-spacing: 0;
+}
+
+/* ---------------- compact ---------------- */
+
+@media (max-width: 1023.98px) {
+  .bay {
+    padding-inline: 0;
+  }
+
+  .rail,
+  .plate::after {
+    display: none;
+  }
+
+  .plate {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 16px;
+  }
+
+  .readout {
+    display: none;
+  }
+
+  /* No flight on small screens, so no second reading: the resolved copy
+     follows the block. */
+  .copyBefore {
+    display: none;
+  }
+
+  .copy {
+    margin-block-start: clamp(24px, 4vw, 36px);
+  }
+}
+
+@media (max-width: 639.98px) {
+  .telemetry {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .plateStep {
+    min-inline-size: 40px;
+    padding: 5px 6px;
+    font-size: 10px;
+  }
+
+  .plateTitle {
+    font-size: 16.5px;
+  }
+
+  html[lang='ar'] .plateTitle {
+    font-size: 16.5px;
+  }
+
+  .copyLine {
+    font-size: 13px;
+  }
+
+  .quote {
+    max-inline-size: none;
+  }
+}

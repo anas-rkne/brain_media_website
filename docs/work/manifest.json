@@ -1,0 +1,3900 @@
+{
+  "generatedAt": "2026-12-01T04:41:22.904Z",
+  "ref": {
+    "width": 5760,
+    "height": 3100,
+    "cols": 8,
+    "rows": 7
+  },
+  "counts": {
+    "projects": 54,
+    "featured": 15,
+    "identity": 35,
+    "content": 17,
+    "digital": 2
+  },
+  "failures": [],
+  "categories": [
+    {
+      "id": "all",
+      "ar": "الكل",
+      "en": "All",
+      "count": 54
+    },
+    {
+      "id": "featured",
+      "ar": "مختارات",
+      "en": "Featured",
+      "count": 15
+    },
+    {
+      "id": "identity",
+      "ar": "الهوية والبراندينغ",
+      "en": "Identity & branding",
+      "count": 35
+    },
+    {
+      "id": "content",
+      "ar": "المحتوى والإنتاج",
+      "en": "Content & production",
+      "count": 17
+    },
+    {
+      "id": "digital",
+      "ar": "مواقع ومتاجر إلكترونية",
+      "en": "Websites & stores",
+      "count": 2
+    }
+  ],
+  "projects": [
+    {
+      "slug": "la-dune",
+      "name": "LĀ DUNE",
+      "nameAr": "لَا دُون",
+      "category": "identity",
+      "year": 2026,
+      "sector": "F&B",
+      "location": "Al Ain",
+      "services": [
+        "هوية بصرية",
+        "باكيجينغ"
+      ],
+      "featured": true,
+      "website": null,
+      "cover": {
+        "src": "/work/la-dune/cover-512.webp",
+        "width": 512,
+        "height": 632,
+        "srcLarge": "/work/la-dune/cover-1400.webp",
+        "widthLarge": 1088,
+        "heightLarge": 1344,
+        "alt": {
+          "ar": "لَا دُون — F&B",
+          "en": "LĀ DUNE — F&B"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/la-dune/01-1400.webp",
+          "width": 1088,
+          "height": 1344,
+          "alt": {
+            "ar": "لَا دُون — صورة 1",
+            "en": "LĀ DUNE — image 1"
+          }
+        },
+        {
+          "src": "/work/la-dune/02-1400.webp",
+          "width": 1088,
+          "height": 1344,
+          "alt": {
+            "ar": "لَا دُون — صورة 2",
+            "en": "LĀ DUNE — image 2"
+          }
+        },
+        {
+          "src": "/work/la-dune/03-1400.webp",
+          "width": 1088,
+          "height": 1344,
+          "alt": {
+            "ar": "لَا دُون — صورة 3",
+            "en": "LĀ DUNE — image 3"
+          }
+        },
+        {
+          "src": "/work/la-dune/04-1400.webp",
+          "width": 1088,
+          "height": 1344,
+          "alt": {
+            "ar": "لَا دُون — صورة 4",
+            "en": "LĀ DUNE — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "هوية من روح العين — نخيل، رمال، وقهوة. هوية بصرية متكاملة لـ لَا دُون في قطاع F&B — هوية بصرية، باكيجينغ. 2026 · Al Ain.",
+        "en": "A complete brand identity for LĀ DUNE, a F&B brand — هوية بصرية / باكيجينغ. 2026 · Al Ain."
+      },
+      "layout": {
+        "x": 2582.2,
+        "y": 297.3,
+        "z": 0.25,
+        "width": 413.7,
+        "opacity": 0.88
+      }
+    },
+    {
+      "slug": "rimth",
+      "name": "RIMTH",
+      "nameAr": "رمث",
+      "category": "identity",
+      "year": 2026,
+      "sector": "Tea & sweets",
+      "location": "UAE",
+      "services": [
+        "هوية بصرية",
+        "باكيجينغ"
+      ],
+      "featured": true,
+      "website": null,
+      "cover": {
+        "src": "/work/rimth/cover-512.webp",
+        "width": 512,
+        "height": 643,
+        "srcLarge": "/work/rimth/cover-1400.webp",
+        "widthLarge": 1400,
+        "heightLarge": 1758,
+        "alt": {
+          "ar": "رمث — Tea & sweets",
+          "en": "RIMTH — Tea & sweets"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/rimth/01-1400.webp",
+          "width": 1400,
+          "height": 1758,
+          "alt": {
+            "ar": "رمث — صورة 1",
+            "en": "RIMTH — image 1"
+          }
+        },
+        {
+          "src": "/work/rimth/02-1400.webp",
+          "width": 1400,
+          "height": 1758,
+          "alt": {
+            "ar": "رمث — صورة 2",
+            "en": "RIMTH — image 2"
+          }
+        },
+        {
+          "src": "/work/rimth/03-1400.webp",
+          "width": 1400,
+          "height": 1758,
+          "alt": {
+            "ar": "رمث — صورة 3",
+            "en": "RIMTH — image 3"
+          }
+        },
+        {
+          "src": "/work/rimth/04-1400.webp",
+          "width": 1400,
+          "height": 1758,
+          "alt": {
+            "ar": "رمث — صورة 4",
+            "en": "RIMTH — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "شاي ولقمة… هوية من الحرف للكوب. هوية بصرية متكاملة لـ رمث في قطاع Tea & sweets — هوية بصرية، باكيجينغ. 2026 · UAE.",
+        "en": "A complete brand identity for RIMTH, a Tea & sweets brand — هوية بصرية / باكيجينغ. 2026 · UAE."
+      },
+      "layout": {
+        "x": 3153.4,
+        "y": 231.9,
+        "z": 0.22,
+        "width": 452.7,
+        "opacity": 0.88
+      }
+    },
+    {
+      "slug": "mindo",
+      "name": "Mindo",
+      "nameAr": "Mindo",
+      "category": "identity",
+      "year": 2026,
+      "sector": "F&B",
+      "location": "Al Ain",
+      "services": [
+        "هوية بصرية",
+        "باكيجينغ"
+      ],
+      "featured": true,
+      "website": null,
+      "cover": {
+        "src": "/work/mindo/cover-512.webp",
+        "width": 512,
+        "height": 640,
+        "srcLarge": "/work/mindo/cover-1400.webp",
+        "widthLarge": 1080,
+        "heightLarge": 1350,
+        "alt": {
+          "ar": "Mindo — F&B",
+          "en": "Mindo — F&B"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/mindo/01-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "Mindo — صورة 1",
+            "en": "Mindo — image 1"
+          }
+        },
+        {
+          "src": "/work/mindo/02-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "Mindo — صورة 2",
+            "en": "Mindo — image 2"
+          }
+        },
+        {
+          "src": "/work/mindo/03-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "Mindo — صورة 3",
+            "en": "Mindo — image 3"
+          }
+        },
+        {
+          "src": "/work/mindo/04-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "Mindo — صورة 4",
+            "en": "Mindo — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "بين Mindo والعين… إلهام له عنوان. هوية بصرية متكاملة لـ Mindo في قطاع F&B — هوية بصرية، باكيجينغ. 2026 · Al Ain.",
+        "en": "A complete brand identity for Mindo, a F&B brand — هوية بصرية / باكيجينغ. 2026 · Al Ain."
+      },
+      "layout": {
+        "x": 2384.7,
+        "y": 707.5,
+        "z": 0.17,
+        "width": 416.2,
+        "opacity": 0.91
+      }
+    },
+    {
+      "slug": "chocho",
+      "name": "CHOCHO",
+      "nameAr": "تشوتشو",
+      "category": "identity",
+      "year": 2026,
+      "sector": "Hot chocolate",
+      "location": "UAE",
+      "services": [
+        "هوية بصرية",
+        "باكيجينغ"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/chocho/cover-512.webp",
+        "width": 512,
+        "height": 640,
+        "srcLarge": "/work/chocho/cover-1400.webp",
+        "widthLarge": 1080,
+        "heightLarge": 1350,
+        "alt": {
+          "ar": "تشوتشو — Hot chocolate",
+          "en": "CHOCHO — Hot chocolate"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/chocho/01-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "تشوتشو — صورة 1",
+            "en": "CHOCHO — image 1"
+          }
+        },
+        {
+          "src": "/work/chocho/02-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "تشوتشو — صورة 2",
+            "en": "CHOCHO — image 2"
+          }
+        },
+        {
+          "src": "/work/chocho/03-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "تشوتشو — صورة 3",
+            "en": "CHOCHO — image 3"
+          }
+        },
+        {
+          "src": "/work/chocho/04-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "تشوتشو — صورة 4",
+            "en": "CHOCHO — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "هوت شوكليت له هوية دافئة. هوية بصرية متكاملة لـ تشوتشو في قطاع Hot chocolate — هوية بصرية، باكيجينغ. 2026 · UAE.",
+        "en": "A complete brand identity for CHOCHO, a Hot chocolate brand — هوية بصرية / باكيجينغ. 2026 · UAE."
+      },
+      "layout": {
+        "x": 1949.2,
+        "y": 618.8,
+        "z": 0.14,
+        "width": 295.3,
+        "opacity": 0.64
+      }
+    },
+    {
+      "slug": "chai-helep",
+      "name": "CHAI HELEP",
+      "nameAr": "شاي حليب",
+      "category": "identity",
+      "year": 2026,
+      "sector": "Tea",
+      "location": "UAE",
+      "services": [
+        "هوية بصرية",
+        "باكيجينغ"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/chai-helep/cover-512.webp",
+        "width": 512,
+        "height": 640,
+        "srcLarge": "/work/chai-helep/cover-1400.webp",
+        "widthLarge": 1080,
+        "heightLarge": 1350,
+        "alt": {
+          "ar": "شاي حليب — Tea",
+          "en": "CHAI HELEP — Tea"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/chai-helep/01-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "شاي حليب — صورة 1",
+            "en": "CHAI HELEP — image 1"
+          }
+        },
+        {
+          "src": "/work/chai-helep/02-1400.webp",
+          "width": 1073,
+          "height": 1341,
+          "alt": {
+            "ar": "شاي حليب — صورة 2",
+            "en": "CHAI HELEP — image 2"
+          }
+        },
+        {
+          "src": "/work/chai-helep/03-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "شاي حليب — صورة 3",
+            "en": "CHAI HELEP — image 3"
+          }
+        },
+        {
+          "src": "/work/chai-helep/04-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "شاي حليب — صورة 4",
+            "en": "CHAI HELEP — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "شاي حليب… قصة تنشاف قبل لا تنذاق. هوية بصرية متكاملة لـ شاي حليب في قطاع Tea — هوية بصرية، باكيجينغ. 2026 · UAE.",
+        "en": "A complete brand identity for CHAI HELEP, a Tea brand — هوية بصرية / باكيجينغ. 2026 · UAE."
+      },
+      "layout": {
+        "x": 1820.6,
+        "y": 1086,
+        "z": 0,
+        "width": 253.4,
+        "opacity": 0.49
+      }
+    },
+    {
+      "slug": "raayb",
+      "name": "RAAYB",
+      "nameAr": "رَايِب",
+      "category": "identity",
+      "year": 2026,
+      "sector": "Frozen yogurt",
+      "location": "UAE",
+      "services": [
+        "هوية بصرية",
+        "شخصية",
+        "باكيجينغ"
+      ],
+      "featured": true,
+      "website": null,
+      "cover": {
+        "src": "/work/raayb/cover-512.webp",
+        "width": 512,
+        "height": 640,
+        "srcLarge": "/work/raayb/cover-1400.webp",
+        "widthLarge": 1080,
+        "heightLarge": 1350,
+        "alt": {
+          "ar": "رَايِب — Frozen yogurt",
+          "en": "RAAYB — Frozen yogurt"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/raayb/01-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "رَايِب — صورة 1",
+            "en": "RAAYB — image 1"
+          }
+        },
+        {
+          "src": "/work/raayb/02-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "رَايِب — صورة 2",
+            "en": "RAAYB — image 2"
+          }
+        },
+        {
+          "src": "/work/raayb/03-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "رَايِب — صورة 3",
+            "en": "RAAYB — image 3"
+          }
+        },
+        {
+          "src": "/work/raayb/04-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "رَايِب — صورة 4",
+            "en": "RAAYB — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "فروزن جريك يوغرت يكسر النمط. هوية بصرية متكاملة لـ رَايِب في قطاع Frozen yogurt — هوية بصرية، شخصية، باكيجينغ. 2026 · UAE.",
+        "en": "A complete brand identity for RAAYB, a Frozen yogurt brand — هوية بصرية / شخصية / باكيجينغ. 2026 · UAE."
+      },
+      "layout": {
+        "x": 3223.2,
+        "y": 593,
+        "z": 0.19,
+        "width": 388.5,
+        "opacity": 0.91
+      }
+    },
+    {
+      "slug": "harb",
+      "name": "HÀRB",
+      "nameAr": "حَرب",
+      "category": "identity",
+      "year": 2026,
+      "sector": "Flowers",
+      "location": "UAE",
+      "services": [
+        "هوية بصرية",
+        "باكيجينغ"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/harb/cover-512.webp",
+        "width": 512,
+        "height": 640,
+        "srcLarge": "/work/harb/cover-1400.webp",
+        "widthLarge": 1080,
+        "heightLarge": 1350,
+        "alt": {
+          "ar": "حَرب — Flowers",
+          "en": "HÀRB — Flowers"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/harb/01-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "حَرب — صورة 1",
+            "en": "HÀRB — image 1"
+          }
+        },
+        {
+          "src": "/work/harb/02-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "حَرب — صورة 2",
+            "en": "HÀRB — image 2"
+          }
+        },
+        {
+          "src": "/work/harb/03-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "حَرب — صورة 3",
+            "en": "HÀRB — image 3"
+          }
+        },
+        {
+          "src": "/work/harb/04-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "حَرب — صورة 4",
+            "en": "HÀRB — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "فيونكة داخل حرف A… هوية ورد. هوية بصرية متكاملة لـ حَرب في قطاع Flowers — هوية بصرية، باكيجينغ. 2026 · UAE.",
+        "en": "A complete brand identity for HÀRB, a Flowers brand — هوية بصرية / باكيجينغ. 2026 · UAE."
+      },
+      "layout": {
+        "x": 1895.3,
+        "y": 1581.5,
+        "z": 0,
+        "width": 325.9,
+        "opacity": 0.45
+      }
+    },
+    {
+      "slug": "ad-cafe",
+      "name": "AD CAFE",
+      "nameAr": "اي دي كافيه",
+      "category": "identity",
+      "year": 2026,
+      "sector": "Café",
+      "location": "Abu Dhabi",
+      "services": [
+        "هوية بصرية",
+        "باكيجينغ",
+        "ديكور"
+      ],
+      "featured": true,
+      "website": null,
+      "cover": {
+        "src": "/work/ad-cafe/cover-512.webp",
+        "width": 512,
+        "height": 624,
+        "srcLarge": "/work/ad-cafe/cover-1400.webp",
+        "widthLarge": 1284,
+        "heightLarge": 1565,
+        "alt": {
+          "ar": "اي دي كافيه — Café",
+          "en": "AD CAFE — Café"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/ad-cafe/01-1400.webp",
+          "width": 1284,
+          "height": 1565,
+          "alt": {
+            "ar": "اي دي كافيه — صورة 1",
+            "en": "AD CAFE — image 1"
+          }
+        },
+        {
+          "src": "/work/ad-cafe/02-1400.webp",
+          "width": 1284,
+          "height": 1565,
+          "alt": {
+            "ar": "اي دي كافيه — صورة 2",
+            "en": "AD CAFE — image 2"
+          }
+        },
+        {
+          "src": "/work/ad-cafe/03-1400.webp",
+          "width": 1284,
+          "height": 1565,
+          "alt": {
+            "ar": "اي دي كافيه — صورة 3",
+            "en": "AD CAFE — image 3"
+          }
+        },
+        {
+          "src": "/work/ad-cafe/04-1400.webp",
+          "width": 1284,
+          "height": 1565,
+          "alt": {
+            "ar": "اي دي كافيه — صورة 4",
+            "en": "AD CAFE — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "من قلب أبوظبي… هوية تحكي المدينة. هوية بصرية متكاملة لـ اي دي كافيه في قطاع Café — هوية بصرية، باكيجينغ، ديكور. 2026 · Abu Dhabi.",
+        "en": "A complete brand identity for AD CAFE, a Café brand — هوية بصرية / باكيجينغ / ديكور. 2026 · Abu Dhabi."
+      },
+      "layout": {
+        "x": 2508,
+        "y": 1038.5,
+        "z": 0.14,
+        "width": 417.4,
+        "opacity": 0.85
+      }
+    },
+    {
+      "slug": "cuadro",
+      "name": "CUADRO",
+      "nameAr": "كوادرو",
+      "category": "identity",
+      "year": 2026,
+      "sector": "Café & bakery",
+      "location": "UAE",
+      "services": [
+        "هوية بصرية",
+        "تايبوغرافي",
+        "باكيجينغ"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/cuadro/cover-512.webp",
+        "width": 512,
+        "height": 640,
+        "srcLarge": "/work/cuadro/cover-1400.webp",
+        "widthLarge": 1080,
+        "heightLarge": 1350,
+        "alt": {
+          "ar": "كوادرو — Café & bakery",
+          "en": "CUADRO — Café & bakery"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/cuadro/01-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "كوادرو — صورة 1",
+            "en": "CUADRO — image 1"
+          }
+        },
+        {
+          "src": "/work/cuadro/02-1400.webp",
+          "width": 720,
+          "height": 900,
+          "alt": {
+            "ar": "كوادرو — صورة 2",
+            "en": "CUADRO — image 2"
+          }
+        },
+        {
+          "src": "/work/cuadro/03-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "كوادرو — صورة 3",
+            "en": "CUADRO — image 3"
+          }
+        },
+        {
+          "src": "/work/cuadro/04-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "كوادرو — صورة 4",
+            "en": "CUADRO — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "حتى الحروف لها شخصية. هوية بصرية متكاملة لـ كوادرو في قطاع Café & bakery — هوية بصرية، تايبوغرافي، باكيجينغ. 2026 · UAE.",
+        "en": "A complete brand identity for CUADRO, a Café & bakery brand — هوية بصرية / تايبوغرافي / باكيجينغ. 2026 · UAE."
+      },
+      "layout": {
+        "x": 1934.6,
+        "y": 1936.2,
+        "z": 0,
+        "width": 236.7,
+        "opacity": 0.71
+      }
+    },
+    {
+      "slug": "emirian",
+      "name": "EMIRIAN",
+      "nameAr": "إميريان",
+      "category": "identity",
+      "year": 2026,
+      "sector": "F&B",
+      "location": "UAE / Lebanon",
+      "services": [
+        "هوية بصرية",
+        "باكيجينغ"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/emirian/cover-512.webp",
+        "width": 512,
+        "height": 640,
+        "srcLarge": "/work/emirian/cover-1400.webp",
+        "widthLarge": 1080,
+        "heightLarge": 1350,
+        "alt": {
+          "ar": "إميريان — F&B",
+          "en": "EMIRIAN — F&B"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/emirian/01-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "إميريان — صورة 1",
+            "en": "EMIRIAN — image 1"
+          }
+        },
+        {
+          "src": "/work/emirian/02-1400.webp",
+          "width": 720,
+          "height": 900,
+          "alt": {
+            "ar": "إميريان — صورة 2",
+            "en": "EMIRIAN — image 2"
+          }
+        },
+        {
+          "src": "/work/emirian/03-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "إميريان — صورة 3",
+            "en": "EMIRIAN — image 3"
+          }
+        },
+        {
+          "src": "/work/emirian/04-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "إميريان — صورة 4",
+            "en": "EMIRIAN — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "هوية واحدة… روح بلدين. هوية بصرية متكاملة لـ إميريان في قطاع F&B — هوية بصرية، باكيجينغ. 2026 · UAE / Lebanon.",
+        "en": "A complete brand identity for EMIRIAN, a F&B brand — هوية بصرية / باكيجينغ. 2026 · UAE / Lebanon."
+      },
+      "layout": {
+        "x": 1747.3,
+        "y": 2382.8,
+        "z": 0,
+        "width": 206,
+        "opacity": 0.66
+      }
+    },
+    {
+      "slug": "anan",
+      "name": "عَنان",
+      "nameAr": "عَنان",
+      "category": "identity",
+      "year": 2026,
+      "sector": "Specialty coffee",
+      "location": "UAE",
+      "services": [
+        "هوية بصرية",
+        "باكيجينغ",
+        "Coffee truck"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/anan/cover-512.webp",
+        "width": 512,
+        "height": 640,
+        "srcLarge": "/work/anan/cover-1400.webp",
+        "widthLarge": 1080,
+        "heightLarge": 1350,
+        "alt": {
+          "ar": "عَنان — Specialty coffee",
+          "en": "عَنان — Specialty coffee"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/anan/01-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "عَنان — صورة 1",
+            "en": "عَنان — image 1"
+          }
+        },
+        {
+          "src": "/work/anan/02-1400.webp",
+          "width": 720,
+          "height": 900,
+          "alt": {
+            "ar": "عَنان — صورة 2",
+            "en": "عَنان — image 2"
+          }
+        },
+        {
+          "src": "/work/anan/03-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "عَنان — صورة 3",
+            "en": "عَنان — image 3"
+          }
+        },
+        {
+          "src": "/work/anan/04-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "عَنان — صورة 4",
+            "en": "عَنان — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "قهوة مختصة متنقلة بروح الفروسية. هوية بصرية متكاملة لـ عَنان في قطاع Specialty coffee — هوية بصرية، باكيجينغ، Coffee truck. 2026 · UAE.",
+        "en": "A complete brand identity for عَنان, a Specialty coffee brand — هوية بصرية / باكيجينغ / Coffee truck. 2026 · UAE."
+      },
+      "layout": {
+        "x": 1845,
+        "y": 2861.2,
+        "z": 0.18,
+        "width": 191.2,
+        "opacity": 0.5
+      }
+    },
+    {
+      "slug": "crumbs",
+      "name": "CRUMBS",
+      "nameAr": "كرامبس",
+      "category": "identity",
+      "year": 2026,
+      "sector": "Desserts",
+      "location": "UAE",
+      "services": [
+        "هوية بصرية",
+        "باكيجينغ"
+      ],
+      "featured": true,
+      "website": null,
+      "cover": {
+        "src": "/work/crumbs/cover-512.webp",
+        "width": 512,
+        "height": 640,
+        "srcLarge": "/work/crumbs/cover-1400.webp",
+        "widthLarge": 1080,
+        "heightLarge": 1350,
+        "alt": {
+          "ar": "كرامبس — Desserts",
+          "en": "CRUMBS — Desserts"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/crumbs/01-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "كرامبس — صورة 1",
+            "en": "CRUMBS — image 1"
+          }
+        },
+        {
+          "src": "/work/crumbs/02-1400.webp",
+          "width": 720,
+          "height": 900,
+          "alt": {
+            "ar": "كرامبس — صورة 2",
+            "en": "CRUMBS — image 2"
+          }
+        },
+        {
+          "src": "/work/crumbs/03-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "كرامبس — صورة 3",
+            "en": "CRUMBS — image 3"
+          }
+        },
+        {
+          "src": "/work/crumbs/04-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "كرامبس — صورة 4",
+            "en": "CRUMBS — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "الحلا له حضور قبل الطعم. هوية بصرية متكاملة لـ كرامبس في قطاع Desserts — هوية بصرية، باكيجينغ. 2026 · UAE.",
+        "en": "A complete brand identity for CRUMBS, a Desserts brand — هوية بصرية / باكيجينغ. 2026 · UAE."
+      },
+      "layout": {
+        "x": 3219.5,
+        "y": 1172.7,
+        "z": 0.22,
+        "width": 382.9,
+        "opacity": 0.81
+      }
+    },
+    {
+      "slug": "tusa-line",
+      "name": "TUSA LINE",
+      "nameAr": "توسا لاين",
+      "category": "identity",
+      "year": 2026,
+      "sector": "Fashion",
+      "location": "UAE",
+      "services": [
+        "هوية بصرية",
+        "باكيجينغ"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/tusa-line/cover-512.webp",
+        "width": 512,
+        "height": 640,
+        "srcLarge": "/work/tusa-line/cover-1400.webp",
+        "widthLarge": 1080,
+        "heightLarge": 1350,
+        "alt": {
+          "ar": "توسا لاين — Fashion",
+          "en": "TUSA LINE — Fashion"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/tusa-line/01-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "توسا لاين — صورة 1",
+            "en": "TUSA LINE — image 1"
+          }
+        },
+        {
+          "src": "/work/tusa-line/02-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "توسا لاين — صورة 2",
+            "en": "TUSA LINE — image 2"
+          }
+        },
+        {
+          "src": "/work/tusa-line/03-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "توسا لاين — صورة 3",
+            "en": "TUSA LINE — image 3"
+          }
+        },
+        {
+          "src": "/work/tusa-line/04-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "توسا لاين — صورة 4",
+            "en": "TUSA LINE — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "من الخيط… بدأت الحكاية. هوية بصرية متكاملة لـ توسا لاين في قطاع Fashion — هوية بصرية، باكيجينغ. 2026 · UAE.",
+        "en": "A complete brand identity for TUSA LINE, a Fashion brand — هوية بصرية / باكيجينغ. 2026 · UAE."
+      },
+      "layout": {
+        "x": 1116.5,
+        "y": 280.6,
+        "z": 0.09,
+        "width": 199.1,
+        "opacity": 0.44
+      }
+    },
+    {
+      "slug": "sandi-baker",
+      "name": "Sandi Baker",
+      "nameAr": "سندي بيكر",
+      "category": "identity",
+      "year": 2026,
+      "sector": "Bakery",
+      "location": "UAE",
+      "services": [
+        "هوية بصرية",
+        "شخصية",
+        "باكيجينغ"
+      ],
+      "featured": true,
+      "website": null,
+      "cover": {
+        "src": "/work/sandi-baker/cover-512.webp",
+        "width": 512,
+        "height": 640,
+        "srcLarge": "/work/sandi-baker/cover-1400.webp",
+        "widthLarge": 1080,
+        "heightLarge": 1350,
+        "alt": {
+          "ar": "سندي بيكر — Bakery",
+          "en": "Sandi Baker — Bakery"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/sandi-baker/01-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "سندي بيكر — صورة 1",
+            "en": "Sandi Baker — image 1"
+          }
+        },
+        {
+          "src": "/work/sandi-baker/02-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "سندي بيكر — صورة 2",
+            "en": "Sandi Baker — image 2"
+          }
+        },
+        {
+          "src": "/work/sandi-baker/03-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "سندي بيكر — صورة 3",
+            "en": "Sandi Baker — image 3"
+          }
+        },
+        {
+          "src": "/work/sandi-baker/04-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "سندي بيكر — صورة 4",
+            "en": "Sandi Baker — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "البطة صارت Baker… شخصية جزء من الهوية. هوية بصرية متكاملة لـ سندي بيكر في قطاع Bakery — هوية بصرية، شخصية، باكيجينغ. 2026 · UAE.",
+        "en": "A complete brand identity for Sandi Baker, a Bakery brand — هوية بصرية / شخصية / باكيجينغ. 2026 · UAE."
+      },
+      "layout": {
+        "x": 2659.7,
+        "y": 1484.7,
+        "z": 0.23,
+        "width": 392.2,
+        "opacity": 0.91
+      }
+    },
+    {
+      "slug": "liberica",
+      "name": "Liberica",
+      "nameAr": "ليبريكا",
+      "category": "identity",
+      "year": 2026,
+      "sector": "Coffee",
+      "location": "Abu Dhabi",
+      "services": [
+        "Rebranding",
+        "هوية بصرية",
+        "باكيجينغ"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/liberica/cover-512.webp",
+        "width": 512,
+        "height": 640,
+        "srcLarge": "/work/liberica/cover-1400.webp",
+        "widthLarge": 1080,
+        "heightLarge": 1350,
+        "alt": {
+          "ar": "ليبريكا — Coffee",
+          "en": "Liberica — Coffee"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/liberica/01-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "ليبريكا — صورة 1",
+            "en": "Liberica — image 1"
+          }
+        },
+        {
+          "src": "/work/liberica/02-1400.webp",
+          "width": 720,
+          "height": 900,
+          "alt": {
+            "ar": "ليبريكا — صورة 2",
+            "en": "Liberica — image 2"
+          }
+        },
+        {
+          "src": "/work/liberica/03-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "ليبريكا — صورة 3",
+            "en": "Liberica — image 3"
+          }
+        },
+        {
+          "src": "/work/liberica/04-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "ليبريكا — صورة 4",
+            "en": "Liberica — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "Rebranding شبابي وسط الكلية. هوية بصرية متكاملة لـ ليبريكا في قطاع Coffee — Rebranding، هوية بصرية، باكيجينغ. 2026 · Abu Dhabi.",
+        "en": "A complete brand identity for Liberica, a Coffee brand — Rebranding / هوية بصرية / باكيجينغ. 2026 · Abu Dhabi."
+      },
+      "layout": {
+        "x": 1077.8,
+        "y": 590.3,
+        "z": 0,
+        "width": 266.6,
+        "opacity": 0.67
+      }
+    },
+    {
+      "slug": "elami-pastry",
+      "name": "Elami Pastry",
+      "nameAr": "إيلامي باستري",
+      "category": "identity",
+      "year": 2026,
+      "sector": "Pastry",
+      "location": "UAE",
+      "services": [
+        "هوية بصرية",
+        "لغة بصرية"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/elami-pastry/cover-512.webp",
+        "width": 512,
+        "height": 640,
+        "srcLarge": "/work/elami-pastry/cover-1400.webp",
+        "widthLarge": 1080,
+        "heightLarge": 1350,
+        "alt": {
+          "ar": "إيلامي باستري — Pastry",
+          "en": "Elami Pastry — Pastry"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/elami-pastry/01-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "إيلامي باستري — صورة 1",
+            "en": "Elami Pastry — image 1"
+          }
+        },
+        {
+          "src": "/work/elami-pastry/02-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "إيلامي باستري — صورة 2",
+            "en": "Elami Pastry — image 2"
+          }
+        },
+        {
+          "src": "/work/elami-pastry/03-1400.webp",
+          "width": 720,
+          "height": 900,
+          "alt": {
+            "ar": "إيلامي باستري — صورة 3",
+            "en": "Elami Pastry — image 3"
+          }
+        },
+        {
+          "src": "/work/elami-pastry/04-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "إيلامي باستري — صورة 4",
+            "en": "Elami Pastry — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "لغة بصرية كاملة، مش لوقو وبس. هوية بصرية متكاملة لـ إيلامي باستري في قطاع Pastry — هوية بصرية، لغة بصرية. 2026 · UAE.",
+        "en": "A complete brand identity for Elami Pastry, a Pastry brand — هوية بصرية / لغة بصرية. 2026 · UAE."
+      },
+      "layout": {
+        "x": 1202.2,
+        "y": 1159.8,
+        "z": 0,
+        "width": 301.4,
+        "opacity": 0.78
+      }
+    },
+    {
+      "slug": "3weeq",
+      "name": "3WEEQ",
+      "nameAr": "عويق",
+      "category": "identity",
+      "year": 2026,
+      "sector": "F&B",
+      "location": "UAE",
+      "services": [
+        "هوية بصرية",
+        "باكيجينغ"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/3weeq/cover-512.webp",
+        "width": 512,
+        "height": 640,
+        "srcLarge": "/work/3weeq/cover-1400.webp",
+        "widthLarge": 1080,
+        "heightLarge": 1350,
+        "alt": {
+          "ar": "عويق — F&B",
+          "en": "3WEEQ — F&B"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/3weeq/01-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "عويق — صورة 1",
+            "en": "3WEEQ — image 1"
+          }
+        },
+        {
+          "src": "/work/3weeq/02-1400.webp",
+          "width": 720,
+          "height": 900,
+          "alt": {
+            "ar": "عويق — صورة 2",
+            "en": "3WEEQ — image 2"
+          }
+        },
+        {
+          "src": "/work/3weeq/03-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "عويق — صورة 3",
+            "en": "3WEEQ — image 3"
+          }
+        },
+        {
+          "src": "/work/3weeq/04-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "عويق — صورة 4",
+            "en": "3WEEQ — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "تراث وفخامة عصرية. هوية بصرية متكاملة لـ عويق في قطاع F&B — هوية بصرية، باكيجينغ. 2026 · UAE.",
+        "en": "A complete brand identity for 3WEEQ, a F&B brand — هوية بصرية / باكيجينغ. 2026 · UAE."
+      },
+      "layout": {
+        "x": 1190,
+        "y": 1509.1,
+        "z": 0,
+        "width": 334.4,
+        "opacity": 0.77
+      }
+    },
+    {
+      "slug": "basic-bakery",
+      "name": "Basic Bakery",
+      "nameAr": "بيسك بيكري",
+      "category": "identity",
+      "year": 2026,
+      "sector": "Bakery",
+      "location": "UAE",
+      "services": [
+        "هوية عربية",
+        "باكيجينغ",
+        "مطبوعات"
+      ],
+      "featured": true,
+      "website": null,
+      "cover": {
+        "src": "/work/basic-bakery/cover-512.webp",
+        "width": 512,
+        "height": 640,
+        "srcLarge": "/work/basic-bakery/cover-1400.webp",
+        "widthLarge": 1080,
+        "heightLarge": 1350,
+        "alt": {
+          "ar": "بيسك بيكري — Bakery",
+          "en": "Basic Bakery — Bakery"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/basic-bakery/01-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "بيسك بيكري — صورة 1",
+            "en": "Basic Bakery — image 1"
+          }
+        },
+        {
+          "src": "/work/basic-bakery/02-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "بيسك بيكري — صورة 2",
+            "en": "Basic Bakery — image 2"
+          }
+        },
+        {
+          "src": "/work/basic-bakery/03-1400.webp",
+          "width": 720,
+          "height": 900,
+          "alt": {
+            "ar": "بيسك بيكري — صورة 3",
+            "en": "Basic Bakery — image 3"
+          }
+        },
+        {
+          "src": "/work/basic-bakery/04-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "بيسك بيكري — صورة 4",
+            "en": "Basic Bakery — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "هوية عربية هادية… زيتوني ورملة. هوية بصرية متكاملة لـ بيسك بيكري في قطاع Bakery — هوية عربية، باكيجينغ، مطبوعات. 2026 · UAE.",
+        "en": "A complete brand identity for Basic Bakery, a Bakery brand — هوية عربية / باكيجينغ / مطبوعات. 2026 · UAE."
+      },
+      "layout": {
+        "x": 3330.4,
+        "y": 1617.9,
+        "z": 0.16,
+        "width": 433.8,
+        "opacity": 0.8
+      }
+    },
+    {
+      "slug": "coral",
+      "name": "Coral",
+      "nameAr": "كورال",
+      "category": "identity",
+      "year": 2026,
+      "sector": "Flowers & coffee",
+      "location": "UAE",
+      "services": [
+        "هوية بصرية",
+        "باكيجينغ"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/coral/cover-512.webp",
+        "width": 512,
+        "height": 640,
+        "srcLarge": "/work/coral/cover-1400.webp",
+        "widthLarge": 1080,
+        "heightLarge": 1350,
+        "alt": {
+          "ar": "كورال — Flowers & coffee",
+          "en": "Coral — Flowers & coffee"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/coral/01-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "كورال — صورة 1",
+            "en": "Coral — image 1"
+          }
+        },
+        {
+          "src": "/work/coral/02-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "كورال — صورة 2",
+            "en": "Coral — image 2"
+          }
+        },
+        {
+          "src": "/work/coral/03-1400.webp",
+          "width": 720,
+          "height": 900,
+          "alt": {
+            "ar": "كورال — صورة 3",
+            "en": "Coral — image 3"
+          }
+        },
+        {
+          "src": "/work/coral/04-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "كورال — صورة 4",
+            "en": "Coral — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "من باقة ورد… لعالم كامل. هوية بصرية متكاملة لـ كورال في قطاع Flowers & coffee — هوية بصرية، باكيجينغ. 2026 · UAE.",
+        "en": "A complete brand identity for Coral, a Flowers & coffee brand — هوية بصرية / باكيجينغ. 2026 · UAE."
+      },
+      "layout": {
+        "x": 1152.1,
+        "y": 2044.6,
+        "z": 0.2,
+        "width": 301.3,
+        "opacity": 0.61
+      }
+    },
+    {
+      "slug": "froya",
+      "name": "FROYA",
+      "nameAr": "فرويا",
+      "category": "identity",
+      "year": 2026,
+      "sector": "Coffee & frozen yogurt",
+      "location": "UAE",
+      "services": [
+        "هوية بصرية",
+        "شخصية",
+        "باكيجينغ"
+      ],
+      "featured": true,
+      "website": null,
+      "cover": {
+        "src": "/work/froya/cover-512.webp",
+        "width": 512,
+        "height": 910,
+        "srcLarge": "/work/froya/cover-1400.webp",
+        "widthLarge": 1080,
+        "heightLarge": 1920,
+        "alt": {
+          "ar": "فرويا — Coffee & frozen yogurt",
+          "en": "FROYA — Coffee & frozen yogurt"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/froya/01-1400.webp",
+          "width": 1080,
+          "height": 1920,
+          "alt": {
+            "ar": "فرويا — صورة 1",
+            "en": "FROYA — image 1"
+          }
+        }
+      ],
+      "story": {
+        "ar": "قهوة وفروزن يوغرت… عالم خاص. هوية بصرية متكاملة لـ فرويا في قطاع Coffee & frozen yogurt — هوية بصرية، شخصية، باكيجينغ. 2026 · UAE.",
+        "en": "A complete brand identity for FROYA, a Coffee & frozen yogurt brand — هوية بصرية / شخصية / باكيجينغ. 2026 · UAE."
+      },
+      "layout": {
+        "x": 2651.7,
+        "y": 1956.1,
+        "z": 0.14,
+        "width": 472.9,
+        "opacity": 0.97
+      }
+    },
+    {
+      "slug": "cebador",
+      "name": "CEBADOR",
+      "nameAr": "سيبادور",
+      "category": "identity",
+      "year": 2026,
+      "sector": "Yerba mate",
+      "location": "UAE",
+      "services": [
+        "هوية بصرية",
+        "باكيجينغ"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/cebador/cover-512.webp",
+        "width": 512,
+        "height": 640,
+        "srcLarge": "/work/cebador/cover-1400.webp",
+        "widthLarge": 1080,
+        "heightLarge": 1350,
+        "alt": {
+          "ar": "سيبادور — Yerba mate",
+          "en": "CEBADOR — Yerba mate"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/cebador/01-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "سيبادور — صورة 1",
+            "en": "CEBADOR — image 1"
+          }
+        },
+        {
+          "src": "/work/cebador/02-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "سيبادور — صورة 2",
+            "en": "CEBADOR — image 2"
+          }
+        },
+        {
+          "src": "/work/cebador/03-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "سيبادور — صورة 3",
+            "en": "CEBADOR — image 3"
+          }
+        },
+        {
+          "src": "/work/cebador/04-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "سيبادور — صورة 4",
+            "en": "CEBADOR — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "المتّة ثقافة… والـBombilla داخل الشعار. هوية بصرية متكاملة لـ سيبادور في قطاع Yerba mate — هوية بصرية، باكيجينغ. 2026 · UAE.",
+        "en": "A complete brand identity for CEBADOR, a Yerba mate brand — هوية بصرية / باكيجينغ. 2026 · UAE."
+      },
+      "layout": {
+        "x": 1071.4,
+        "y": 2516.3,
+        "z": 0,
+        "width": 286.2,
+        "opacity": 0.78
+      }
+    },
+    {
+      "slug": "tsayo",
+      "name": "TSAYO",
+      "nameAr": "تسايو",
+      "category": "identity",
+      "year": 2026,
+      "sector": "Fashion & lifestyle",
+      "location": "UAE",
+      "services": [
+        "هوية بصرية",
+        "ألوان",
+        "تطبيقات"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/tsayo/cover-512.webp",
+        "width": 512,
+        "height": 910,
+        "srcLarge": "/work/tsayo/cover-1400.webp",
+        "widthLarge": 1080,
+        "heightLarge": 1920,
+        "alt": {
+          "ar": "تسايو — Fashion & lifestyle",
+          "en": "TSAYO — Fashion & lifestyle"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/tsayo/01-1400.webp",
+          "width": 1080,
+          "height": 1920,
+          "alt": {
+            "ar": "تسايو — صورة 1",
+            "en": "TSAYO — image 1"
+          }
+        }
+      ],
+      "story": {
+        "ar": "شمس وقمر… هوية إماراتية للأزياء. هوية بصرية متكاملة لـ تسايو في قطاع Fashion & lifestyle — هوية بصرية، ألوان، تطبيقات. 2026 · UAE.",
+        "en": "A complete brand identity for TSAYO, a Fashion & lifestyle brand — هوية بصرية / ألوان / تطبيقات. 2026 · UAE."
+      },
+      "layout": {
+        "x": 1080.9,
+        "y": 2838.7,
+        "z": 0,
+        "width": 237.1,
+        "opacity": 0.71
+      }
+    },
+    {
+      "slug": "bubble-waffle",
+      "name": "Bubble Waffle",
+      "nameAr": "بابل وافل",
+      "category": "identity",
+      "year": 2026,
+      "sector": "Desserts",
+      "location": "UAE",
+      "services": [
+        "هوية بصرية",
+        "شخصية",
+        "باكيجينغ"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/bubble-waffle/cover-512.webp",
+        "width": 512,
+        "height": 640,
+        "srcLarge": "/work/bubble-waffle/cover-1400.webp",
+        "widthLarge": 1080,
+        "heightLarge": 1350,
+        "alt": {
+          "ar": "بابل وافل — Desserts",
+          "en": "Bubble Waffle — Desserts"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/bubble-waffle/01-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "بابل وافل — صورة 1",
+            "en": "Bubble Waffle — image 1"
+          }
+        },
+        {
+          "src": "/work/bubble-waffle/02-1400.webp",
+          "width": 720,
+          "height": 900,
+          "alt": {
+            "ar": "بابل وافل — صورة 2",
+            "en": "Bubble Waffle — image 2"
+          }
+        },
+        {
+          "src": "/work/bubble-waffle/03-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "بابل وافل — صورة 3",
+            "en": "Bubble Waffle — image 3"
+          }
+        },
+        {
+          "src": "/work/bubble-waffle/04-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "بابل وافل — صورة 4",
+            "en": "Bubble Waffle — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "الحلا والقهوة واللمة تحت شخصية وحدة. هوية بصرية متكاملة لـ بابل وافل في قطاع Desserts — هوية بصرية، شخصية، باكيجينغ. 2026 · UAE.",
+        "en": "A complete brand identity for Bubble Waffle, a Desserts brand — هوية بصرية / شخصية / باكيجينغ. 2026 · UAE."
+      },
+      "layout": {
+        "x": 321.2,
+        "y": 216.9,
+        "z": 0,
+        "width": 243,
+        "opacity": 0.71
+      }
+    },
+    {
+      "slug": "laab",
+      "name": "LAAB",
+      "nameAr": "لعب",
+      "category": "identity",
+      "year": 2026,
+      "sector": "Flowers",
+      "location": "UAE",
+      "services": [
+        "هوية بصرية",
+        "اتجاه إبداعي"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/laab/cover-512.webp",
+        "width": 512,
+        "height": 910,
+        "srcLarge": "/work/laab/cover-1400.webp",
+        "widthLarge": 1080,
+        "heightLarge": 1920,
+        "alt": {
+          "ar": "لعب — Flowers",
+          "en": "LAAB — Flowers"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/laab/01-1400.webp",
+          "width": 1080,
+          "height": 1920,
+          "alt": {
+            "ar": "لعب — صورة 1",
+            "en": "LAAB — image 1"
+          }
+        }
+      ],
+      "story": {
+        "ar": "الورد بطريقة ما انشافت قبل. هوية بصرية متكاملة لـ لعب في قطاع Flowers — هوية بصرية، اتجاه إبداعي. 2026 · UAE.",
+        "en": "A complete brand identity for LAAB, a Flowers brand — هوية بصرية / اتجاه إبداعي. 2026 · UAE."
+      },
+      "layout": {
+        "x": 310.7,
+        "y": 683.5,
+        "z": 0,
+        "width": 325.3,
+        "opacity": 0.65
+      }
+    },
+    {
+      "slug": "beans-theory",
+      "name": "Beans Theory",
+      "nameAr": "بينز ثيوري",
+      "category": "identity",
+      "year": 2026,
+      "sector": "Coffee",
+      "location": "UAE",
+      "services": [
+        "هوية بصرية",
+        "باكيجينغ"
+      ],
+      "featured": true,
+      "website": null,
+      "cover": {
+        "src": "/work/beans-theory/cover-512.webp",
+        "width": 512,
+        "height": 910,
+        "srcLarge": "/work/beans-theory/cover-1400.webp",
+        "widthLarge": 1080,
+        "heightLarge": 1920,
+        "alt": {
+          "ar": "بينز ثيوري — Coffee",
+          "en": "Beans Theory — Coffee"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/beans-theory/01-1400.webp",
+          "width": 1080,
+          "height": 1920,
+          "alt": {
+            "ar": "بينز ثيوري — صورة 1",
+            "en": "Beans Theory — image 1"
+          }
+        }
+      ],
+      "story": {
+        "ar": "قهوة لها طابع… وشخصية كاملة. هوية بصرية متكاملة لـ بينز ثيوري في قطاع Coffee — هوية بصرية، باكيجينغ. 2026 · UAE.",
+        "en": "A complete brand identity for Beans Theory, a Coffee brand — هوية بصرية / باكيجينغ. 2026 · UAE."
+      },
+      "layout": {
+        "x": 3103.2,
+        "y": 1925.4,
+        "z": 0.25,
+        "width": 448.8,
+        "opacity": 0.91
+      }
+    },
+    {
+      "slug": "sip-and-sa7",
+      "name": "Sip & Sa7",
+      "nameAr": "سيب وسح",
+      "category": "identity",
+      "year": 2026,
+      "sector": "Coffee & light food",
+      "location": "UAE",
+      "services": [
+        "هوية بصرية",
+        "باترن",
+        "باكيجينغ"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/sip-and-sa7/cover-512.webp",
+        "width": 512,
+        "height": 910,
+        "srcLarge": "/work/sip-and-sa7/cover-1400.webp",
+        "widthLarge": 1080,
+        "heightLarge": 1920,
+        "alt": {
+          "ar": "سيب وسح — Coffee & light food",
+          "en": "Sip & Sa7 — Coffee & light food"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/sip-and-sa7/01-1400.webp",
+          "width": 1080,
+          "height": 1920,
+          "alt": {
+            "ar": "سيب وسح — صورة 1",
+            "en": "Sip & Sa7 — image 1"
+          }
+        }
+      ],
+      "story": {
+        "ar": "مكان للقهوة والأكل الخفيف بروح مرحة. هوية بصرية متكاملة لـ سيب وسح في قطاع Coffee & light food — هوية بصرية، باترن، باكيجينغ. 2026 · UAE.",
+        "en": "A complete brand identity for Sip & Sa7, a Coffee & light food brand — هوية بصرية / باترن / باكيجينغ. 2026 · UAE."
+      },
+      "layout": {
+        "x": 416.2,
+        "y": 1151.6,
+        "z": 0,
+        "width": 251.5,
+        "opacity": 0.62
+      }
+    },
+    {
+      "slug": "lahfa",
+      "name": "LAHFA",
+      "nameAr": "لهفة",
+      "category": "identity",
+      "year": 2026,
+      "sector": "Beauty",
+      "location": "UAE",
+      "services": [
+        "هوية بصرية",
+        "تايبوغرافي",
+        "نظام بصري"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/lahfa/cover-512.webp",
+        "width": 512,
+        "height": 910,
+        "srcLarge": "/work/lahfa/cover-1400.webp",
+        "widthLarge": 1080,
+        "heightLarge": 1920,
+        "alt": {
+          "ar": "لهفة — Beauty",
+          "en": "LAHFA — Beauty"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/lahfa/01-1400.webp",
+          "width": 1080,
+          "height": 1920,
+          "alt": {
+            "ar": "لهفة — صورة 1",
+            "en": "LAHFA — image 1"
+          }
+        }
+      ],
+      "story": {
+        "ar": "هوية أنثوية جريئة ومعاصرة. هوية بصرية متكاملة لـ لهفة في قطاع Beauty — هوية بصرية، تايبوغرافي، نظام بصري. 2026 · UAE.",
+        "en": "A complete brand identity for LAHFA, a Beauty brand — هوية بصرية / تايبوغرافي / نظام بصري. 2026 · UAE."
+      },
+      "layout": {
+        "x": 5422.6,
+        "y": 1088,
+        "z": 0.13,
+        "width": 303,
+        "opacity": 0.71
+      }
+    },
+    {
+      "slug": "sard-captures",
+      "name": "SARD CAPTURES",
+      "nameAr": "سرد كابتشرز",
+      "category": "identity",
+      "year": 2026,
+      "sector": "Photography",
+      "location": "UAE",
+      "services": [
+        "هوية بصرية",
+        "باكيجينغ"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/sard-captures/cover-512.webp",
+        "width": 512,
+        "height": 640,
+        "srcLarge": "/work/sard-captures/cover-1400.webp",
+        "widthLarge": 1080,
+        "heightLarge": 1350,
+        "alt": {
+          "ar": "سرد كابتشرز — Photography",
+          "en": "SARD CAPTURES — Photography"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/sard-captures/01-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "سرد كابتشرز — صورة 1",
+            "en": "SARD CAPTURES — image 1"
+          }
+        },
+        {
+          "src": "/work/sard-captures/02-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "سرد كابتشرز — صورة 2",
+            "en": "SARD CAPTURES — image 2"
+          }
+        },
+        {
+          "src": "/work/sard-captures/03-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "سرد كابتشرز — صورة 3",
+            "en": "SARD CAPTURES — image 3"
+          }
+        },
+        {
+          "src": "/work/sard-captures/04-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "سرد كابتشرز — صورة 4",
+            "en": "SARD CAPTURES — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "اللحظات تنسرد كحكاية. هوية بصرية متكاملة لـ سرد كابتشرز في قطاع Photography — هوية بصرية، باكيجينغ. 2026 · UAE.",
+        "en": "A complete brand identity for SARD CAPTURES, a Photography brand — هوية بصرية / باكيجينغ. 2026 · UAE."
+      },
+      "layout": {
+        "x": 268.8,
+        "y": 1602.8,
+        "z": 0,
+        "width": 212.3,
+        "opacity": 0.65
+      }
+    },
+    {
+      "slug": "comma-cafe",
+      "name": "Comma Café",
+      "nameAr": "كوما كافيه",
+      "category": "identity",
+      "year": 2026,
+      "sector": "Café",
+      "location": "UAE",
+      "services": [
+        "هوية بصرية",
+        "باترن"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/comma-cafe/cover-512.webp",
+        "width": 512,
+        "height": 640,
+        "srcLarge": "/work/comma-cafe/cover-1400.webp",
+        "widthLarge": 1080,
+        "heightLarge": 1350,
+        "alt": {
+          "ar": "كوما كافيه — Café",
+          "en": "Comma Café — Café"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/comma-cafe/01-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "كوما كافيه — صورة 1",
+            "en": "Comma Café — image 1"
+          }
+        },
+        {
+          "src": "/work/comma-cafe/02-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "كوما كافيه — صورة 2",
+            "en": "Comma Café — image 2"
+          }
+        },
+        {
+          "src": "/work/comma-cafe/03-1400.webp",
+          "width": 1088,
+          "height": 1360,
+          "alt": {
+            "ar": "كوما كافيه — صورة 3",
+            "en": "Comma Café — image 3"
+          }
+        },
+        {
+          "src": "/work/comma-cafe/04-1400.webp",
+          "width": 1072,
+          "height": 1339,
+          "alt": {
+            "ar": "كوما كافيه — صورة 4",
+            "en": "Comma Café — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "فاصلة عن زحمة اليوم. هوية بصرية متكاملة لـ كوما كافيه في قطاع Café — هوية بصرية، باترن. 2026 · UAE.",
+        "en": "A complete brand identity for Comma Café, a Café brand — هوية بصرية / باترن. 2026 · UAE."
+      },
+      "layout": {
+        "x": 5389.8,
+        "y": 1577.1,
+        "z": 0,
+        "width": 196.5,
+        "opacity": 0.77
+      }
+    },
+    {
+      "slug": "butter-theory",
+      "name": "Butter Theory",
+      "nameAr": "بتر ثيوري",
+      "category": "identity",
+      "year": 2026,
+      "sector": "Cookies",
+      "location": "UAE",
+      "services": [
+        "هوية بصرية",
+        "باكيجينغ"
+      ],
+      "featured": true,
+      "website": null,
+      "cover": {
+        "src": "/work/butter-theory/cover-512.webp",
+        "width": 512,
+        "height": 910,
+        "srcLarge": "/work/butter-theory/cover-1400.webp",
+        "widthLarge": 1080,
+        "heightLarge": 1920,
+        "alt": {
+          "ar": "بتر ثيوري — Cookies",
+          "en": "Butter Theory — Cookies"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/butter-theory/01-1400.webp",
+          "width": 1080,
+          "height": 1920,
+          "alt": {
+            "ar": "بتر ثيوري — صورة 1",
+            "en": "Butter Theory — image 1"
+          }
+        }
+      ],
+      "story": {
+        "ar": "هوية مرحة… زبدة على كل شيء. هوية بصرية متكاملة لـ بتر ثيوري في قطاع Cookies — هوية بصرية، باكيجينغ. 2026 · UAE.",
+        "en": "A complete brand identity for Butter Theory, a Cookies brand — هوية بصرية / باكيجينغ. 2026 · UAE."
+      },
+      "layout": {
+        "x": 2513.1,
+        "y": 2429.8,
+        "z": 0.2,
+        "width": 399.3,
+        "opacity": 0.87
+      }
+    },
+    {
+      "slug": "hedwa",
+      "name": "هدوة",
+      "nameAr": "هدوة",
+      "category": "identity",
+      "year": 2026,
+      "sector": "Emirati tea",
+      "location": "UAE",
+      "services": [
+        "هوية بصرية",
+        "باكيجينغ"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/hedwa/cover-512.webp",
+        "width": 512,
+        "height": 640,
+        "srcLarge": "/work/hedwa/cover-1400.webp",
+        "widthLarge": 1080,
+        "heightLarge": 1350,
+        "alt": {
+          "ar": "هدوة — Emirati tea",
+          "en": "هدوة — Emirati tea"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/hedwa/01-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "هدوة — صورة 1",
+            "en": "هدوة — image 1"
+          }
+        },
+        {
+          "src": "/work/hedwa/02-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "هدوة — صورة 2",
+            "en": "هدوة — image 2"
+          }
+        },
+        {
+          "src": "/work/hedwa/03-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "هدوة — صورة 3",
+            "en": "هدوة — image 3"
+          }
+        },
+        {
+          "src": "/work/hedwa/04-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "هدوة — صورة 4",
+            "en": "هدوة — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "هدوء بطعم الشاي الإماراتي. هوية بصرية متكاملة لـ هدوة في قطاع Emirati tea — هوية بصرية، باكيجينغ. 2026 · UAE.",
+        "en": "A complete brand identity for هدوة, a Emirati tea brand — هوية بصرية / باكيجينغ. 2026 · UAE."
+      },
+      "layout": {
+        "x": 381.7,
+        "y": 1946.1,
+        "z": 0,
+        "width": 218.7,
+        "opacity": 0.77
+      }
+    },
+    {
+      "slug": "ultra-car-care",
+      "name": "Ultra Car Care",
+      "nameAr": "ألترا كار كير",
+      "category": "identity",
+      "year": 2026,
+      "sector": "Automotive",
+      "location": "UAE",
+      "services": [
+        "هوية بصرية",
+        "تطبيقات"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/ultra-car-care/cover-512.webp",
+        "width": 512,
+        "height": 640,
+        "srcLarge": "/work/ultra-car-care/cover-1400.webp",
+        "widthLarge": 1080,
+        "heightLarge": 1350,
+        "alt": {
+          "ar": "ألترا كار كير — Automotive",
+          "en": "Ultra Car Care — Automotive"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/ultra-car-care/01-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "ألترا كار كير — صورة 1",
+            "en": "Ultra Car Care — image 1"
+          }
+        },
+        {
+          "src": "/work/ultra-car-care/02-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "ألترا كار كير — صورة 2",
+            "en": "Ultra Car Care — image 2"
+          }
+        },
+        {
+          "src": "/work/ultra-car-care/03-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "ألترا كار كير — صورة 3",
+            "en": "Ultra Car Care — image 3"
+          }
+        },
+        {
+          "src": "/work/ultra-car-care/04-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "ألترا كار كير — صورة 4",
+            "en": "Ultra Car Care — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "عناية بالسيارة تبدأ من الهوية. هوية بصرية متكاملة لـ ألترا كار كير في قطاع Automotive — هوية بصرية، تطبيقات. 2026 · UAE.",
+        "en": "A complete brand identity for Ultra Car Care, a Automotive brand — هوية بصرية / تطبيقات. 2026 · UAE."
+      },
+      "layout": {
+        "x": 5523,
+        "y": 2029.5,
+        "z": 0,
+        "width": 239.7,
+        "opacity": 0.63
+      }
+    },
+    {
+      "slug": "zumurod",
+      "name": "Zumurod",
+      "nameAr": "زمرد",
+      "category": "identity",
+      "year": 2026,
+      "sector": "Beauty",
+      "location": "UAE",
+      "services": [
+        "هوية بصرية",
+        "نظام بصري",
+        "تطبيقات"
+      ],
+      "featured": true,
+      "website": null,
+      "cover": {
+        "src": "/work/zumurod/cover-512.webp",
+        "width": 512,
+        "height": 640,
+        "srcLarge": "/work/zumurod/cover-1400.webp",
+        "widthLarge": 1400,
+        "heightLarge": 1750,
+        "alt": {
+          "ar": "زمرد — Beauty",
+          "en": "Zumurod — Beauty"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/zumurod/01-1400.webp",
+          "width": 1400,
+          "height": 1750,
+          "alt": {
+            "ar": "زمرد — صورة 1",
+            "en": "Zumurod — image 1"
+          }
+        },
+        {
+          "src": "/work/zumurod/02-1400.webp",
+          "width": 1080,
+          "height": 1390,
+          "alt": {
+            "ar": "زمرد — صورة 2",
+            "en": "Zumurod — image 2"
+          }
+        },
+        {
+          "src": "/work/zumurod/03-1400.webp",
+          "width": 1216,
+          "height": 2160,
+          "alt": {
+            "ar": "زمرد — صورة 3",
+            "en": "Zumurod — image 3"
+          }
+        },
+        {
+          "src": "/work/zumurod/04-1400.webp",
+          "width": 1400,
+          "height": 1802,
+          "alt": {
+            "ar": "زمرد — صورة 4",
+            "en": "Zumurod — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "زمرد… جمال له لون. هوية بصرية متكاملة لـ زمرد في قطاع Beauty — هوية بصرية، نظام بصري، تطبيقات. 2026 · UAE.",
+        "en": "A complete brand identity for Zumurod, a Beauty brand — هوية بصرية / نظام بصري / تطبيقات. 2026 · UAE."
+      },
+      "layout": {
+        "x": 3349.2,
+        "y": 2473.4,
+        "z": 0.29,
+        "width": 407.8,
+        "opacity": 0.86
+      }
+    },
+    {
+      "slug": "nawa",
+      "name": "Nawa",
+      "nameAr": "نوا",
+      "category": "identity",
+      "year": 2026,
+      "sector": "Beauty",
+      "location": "UAE",
+      "services": [
+        "هوية بصرية",
+        "باكيجينغ"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/nawa/cover-512.webp",
+        "width": 512,
+        "height": 639,
+        "srcLarge": "/work/nawa/cover-1400.webp",
+        "widthLarge": 1400,
+        "heightLarge": 1746,
+        "alt": {
+          "ar": "نوا — Beauty",
+          "en": "Nawa — Beauty"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/nawa/01-1400.webp",
+          "width": 1400,
+          "height": 1746,
+          "alt": {
+            "ar": "نوا — صورة 1",
+            "en": "Nawa — image 1"
+          }
+        },
+        {
+          "src": "/work/nawa/02-1400.webp",
+          "width": 1400,
+          "height": 1745,
+          "alt": {
+            "ar": "نوا — صورة 2",
+            "en": "Nawa — image 2"
+          }
+        },
+        {
+          "src": "/work/nawa/03-1400.webp",
+          "width": 1400,
+          "height": 1746,
+          "alt": {
+            "ar": "نوا — صورة 3",
+            "en": "Nawa — image 3"
+          }
+        },
+        {
+          "src": "/work/nawa/04-1400.webp",
+          "width": 1400,
+          "height": 1745,
+          "alt": {
+            "ar": "نوا — صورة 4",
+            "en": "Nawa — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "نوا… حكاية عطر. هوية بصرية متكاملة لـ نوا في قطاع Beauty — هوية بصرية، باكيجينغ. 2026 · UAE.",
+        "en": "A complete brand identity for Nawa, a Beauty brand — هوية بصرية / باكيجينغ. 2026 · UAE."
+      },
+      "layout": {
+        "x": 461.2,
+        "y": 2448,
+        "z": 0,
+        "width": 213.9,
+        "opacity": 0.48
+      }
+    },
+    {
+      "slug": "chuck-burger",
+      "name": "Chuck Burger",
+      "nameAr": "تشاك برجر",
+      "category": "identity",
+      "year": 2025,
+      "sector": "Burgers",
+      "location": "Abu Dhabi",
+      "services": [
+        "هوية بصرية",
+        "قوائم",
+        "باكيجينغ"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/chuck-burger/cover-512.webp",
+        "width": 512,
+        "height": 638,
+        "srcLarge": "/work/chuck-burger/cover-1400.webp",
+        "widthLarge": 1347,
+        "heightLarge": 1679,
+        "alt": {
+          "ar": "تشاك برجر — Burgers",
+          "en": "Chuck Burger — Burgers"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/chuck-burger/01-1400.webp",
+          "width": 1347,
+          "height": 1679,
+          "alt": {
+            "ar": "تشاك برجر — صورة 1",
+            "en": "Chuck Burger — image 1"
+          }
+        },
+        {
+          "src": "/work/chuck-burger/02-1400.webp",
+          "width": 1347,
+          "height": 1679,
+          "alt": {
+            "ar": "تشاك برجر — صورة 2",
+            "en": "Chuck Burger — image 2"
+          }
+        },
+        {
+          "src": "/work/chuck-burger/03-1400.webp",
+          "width": 1347,
+          "height": 1679,
+          "alt": {
+            "ar": "تشاك برجر — صورة 3",
+            "en": "Chuck Burger — image 3"
+          }
+        }
+      ],
+      "story": {
+        "ar": "برجر جديد في أبوظبي… بهوية جريئة. هوية بصرية متكاملة لـ تشاك برجر في قطاع Burgers — هوية بصرية، قوائم، باكيجينغ. 2025 · Abu Dhabi.",
+        "en": "A complete brand identity for Chuck Burger, a Burgers brand — هوية بصرية / قوائم / باكيجينغ. 2025 · Abu Dhabi."
+      },
+      "layout": {
+        "x": 5327.8,
+        "y": 2363.8,
+        "z": 0,
+        "width": 275,
+        "opacity": 0.66
+      }
+    },
+    {
+      "slug": "de-marquee",
+      "name": "De Marquée Watch",
+      "nameAr": "دي ماركيه ووتش",
+      "category": "content",
+      "year": 2026,
+      "sector": "Watches",
+      "location": "UAE",
+      "services": [
+        "إنتاج بصري",
+        "محتوى"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/de-marquee/cover-512.webp",
+        "width": 512,
+        "height": 682,
+        "srcLarge": "/work/de-marquee/cover-1400.webp",
+        "widthLarge": 1400,
+        "heightLarge": 1864,
+        "alt": {
+          "ar": "دي ماركيه ووتش — Watches",
+          "en": "De Marquée Watch — Watches"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/de-marquee/01-1400.webp",
+          "width": 1400,
+          "height": 1864,
+          "alt": {
+            "ar": "دي ماركيه ووتش — صورة 1",
+            "en": "De Marquée Watch — image 1"
+          }
+        },
+        {
+          "src": "/work/de-marquee/02-1400.webp",
+          "width": 1400,
+          "height": 1864,
+          "alt": {
+            "ar": "دي ماركيه ووتش — صورة 2",
+            "en": "De Marquée Watch — image 2"
+          }
+        },
+        {
+          "src": "/work/de-marquee/03-1400.webp",
+          "width": 1400,
+          "height": 1862,
+          "alt": {
+            "ar": "دي ماركيه ووتش — صورة 3",
+            "en": "De Marquée Watch — image 3"
+          }
+        },
+        {
+          "src": "/work/de-marquee/04-1400.webp",
+          "width": 1080,
+          "height": 1437,
+          "alt": {
+            "ar": "دي ماركيه ووتش — صورة 4",
+            "en": "De Marquée Watch — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "الوقت يتلبّس الفخامة. محتوى بصري وحملات لـ دي ماركيه ووتش في قطاع Watches — إنتاج بصري، محتوى. 2026 · UAE.",
+        "en": "Visual content and campaigns for De Marquée Watch, a Watches brand — إنتاج بصري / محتوى. 2026 · UAE."
+      },
+      "layout": {
+        "x": 3931.7,
+        "y": 190.1,
+        "z": 0,
+        "width": 315.3,
+        "opacity": 0.59
+      }
+    },
+    {
+      "slug": "dho5r",
+      "name": "Dho5r",
+      "nameAr": "ذخور",
+      "category": "content",
+      "year": 2026,
+      "sector": "F&B",
+      "location": "UAE",
+      "services": [
+        "محتوى",
+        "تصوير",
+        "مونتاج"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/dho5r/cover-512.webp",
+        "width": 512,
+        "height": 640,
+        "srcLarge": "/work/dho5r/cover-1400.webp",
+        "widthLarge": 1350,
+        "heightLarge": 1687,
+        "alt": {
+          "ar": "ذخور — F&B",
+          "en": "Dho5r — F&B"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/dho5r/01-1400.webp",
+          "width": 1350,
+          "height": 1687,
+          "alt": {
+            "ar": "ذخور — صورة 1",
+            "en": "Dho5r — image 1"
+          }
+        },
+        {
+          "src": "/work/dho5r/02-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "ذخور — صورة 2",
+            "en": "Dho5r — image 2"
+          }
+        },
+        {
+          "src": "/work/dho5r/03-1400.webp",
+          "width": 1080,
+          "height": 1920,
+          "alt": {
+            "ar": "ذخور — صورة 3",
+            "en": "Dho5r — image 3"
+          }
+        },
+        {
+          "src": "/work/dho5r/04-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "ذخور — صورة 4",
+            "en": "Dho5r — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "نكهة من corazón. محتوى بصري وحملات لـ ذخور في قطاع F&B — محتوى، تصوير، مونتاج. 2026 · UAE.",
+        "en": "Visual content and campaigns for Dho5r, a F&B brand — محتوى / تصوير / مونتاج. 2026 · UAE."
+      },
+      "layout": {
+        "x": 3879.9,
+        "y": 636,
+        "z": 0,
+        "width": 330.7,
+        "opacity": 0.53
+      }
+    },
+    {
+      "slug": "floward",
+      "name": "Floward",
+      "nameAr": "فلوارد",
+      "category": "content",
+      "year": 2026,
+      "sector": "Flowers",
+      "location": "UAE",
+      "services": [
+        "تجربة رقمية",
+        "محتوى"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/floward/cover-512.webp",
+        "width": 512,
+        "height": 640,
+        "srcLarge": "/work/floward/cover-1400.webp",
+        "widthLarge": 1400,
+        "heightLarge": 1750,
+        "alt": {
+          "ar": "فلوارد — Flowers",
+          "en": "Floward — Flowers"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/floward/01-1400.webp",
+          "width": 1400,
+          "height": 1750,
+          "alt": {
+            "ar": "فلوارد — صورة 1",
+            "en": "Floward — image 1"
+          }
+        },
+        {
+          "src": "/work/floward/02-1400.webp",
+          "width": 1400,
+          "height": 1750,
+          "alt": {
+            "ar": "فلوارد — صورة 2",
+            "en": "Floward — image 2"
+          }
+        },
+        {
+          "src": "/work/floward/03-1400.webp",
+          "width": 1400,
+          "height": 1750,
+          "alt": {
+            "ar": "فلوارد — صورة 3",
+            "en": "Floward — image 3"
+          }
+        },
+        {
+          "src": "/work/floward/04-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "فلوارد — صورة 4",
+            "en": "Floward — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "الورد يصل قبل الكلام. محتوى بصري وحملات لـ فلوارد في قطاع Flowers — تجربة رقمية، محتوى. 2026 · UAE.",
+        "en": "Visual content and campaigns for Floward, a Flowers brand — تجربة رقمية / محتوى. 2026 · UAE."
+      },
+      "layout": {
+        "x": 3851.7,
+        "y": 1090.4,
+        "z": 0,
+        "width": 304.7,
+        "opacity": 0.79
+      }
+    },
+    {
+      "slug": "etoile-cafe",
+      "name": "Étoile Cafe",
+      "nameAr": "إيتوال كافيه",
+      "category": "content",
+      "year": 2026,
+      "sector": "Café",
+      "location": "UAE",
+      "services": [
+        "هوية بصرية",
+        "باكيجينغ"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/etoile-cafe/cover-512.webp",
+        "width": 512,
+        "height": 910,
+        "srcLarge": "/work/etoile-cafe/cover-1400.webp",
+        "widthLarge": 1080,
+        "heightLarge": 1920,
+        "alt": {
+          "ar": "إيتوال كافيه — Café",
+          "en": "Étoile Cafe — Café"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/etoile-cafe/01-1400.webp",
+          "width": 1080,
+          "height": 1920,
+          "alt": {
+            "ar": "إيتوال كافيه — صورة 1",
+            "en": "Étoile Cafe — image 1"
+          }
+        },
+        {
+          "src": "/work/etoile-cafe/02-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "إيتوال كافيه — صورة 2",
+            "en": "Étoile Cafe — image 2"
+          }
+        },
+        {
+          "src": "/work/etoile-cafe/03-1400.webp",
+          "width": 1400,
+          "height": 1867,
+          "alt": {
+            "ar": "إيتوال كافيه — صورة 3",
+            "en": "Étoile Cafe — image 3"
+          }
+        },
+        {
+          "src": "/work/etoile-cafe/04-1400.webp",
+          "width": 1063,
+          "height": 1328,
+          "alt": {
+            "ar": "إيتوال كافيه — صورة 4",
+            "en": "Étoile Cafe — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "نجمة صغيرة في نهار المدينة. محتوى بصري وحملات لـ إيتوال كافيه في قطاع Café — هوية بصرية، باكيجينغ. 2026 · UAE.",
+        "en": "Visual content and campaigns for Étoile Cafe, a Café brand — هوية بصرية / باكيجينغ. 2026 · UAE."
+      },
+      "layout": {
+        "x": 3959.5,
+        "y": 1574.6,
+        "z": 0,
+        "width": 235.8,
+        "opacity": 0.45
+      }
+    },
+    {
+      "slug": "vante",
+      "name": "VANTÉ",
+      "nameAr": "فانتي",
+      "category": "content",
+      "year": 2026,
+      "sector": "Fragrance",
+      "location": "UAE",
+      "services": [
+        "محتوى",
+        "حملات",
+        "تصوير"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/vante/cover-512.webp",
+        "width": 512,
+        "height": 683,
+        "srcLarge": "/work/vante/cover-1400.webp",
+        "widthLarge": 1400,
+        "heightLarge": 1867,
+        "alt": {
+          "ar": "فانتي — Fragrance",
+          "en": "VANTÉ — Fragrance"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/vante/01-1400.webp",
+          "width": 1400,
+          "height": 1867,
+          "alt": {
+            "ar": "فانتي — صورة 1",
+            "en": "VANTÉ — image 1"
+          }
+        },
+        {
+          "src": "/work/vante/02-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "فانتي — صورة 2",
+            "en": "VANTÉ — image 2"
+          }
+        },
+        {
+          "src": "/work/vante/03-1400.webp",
+          "width": 1400,
+          "height": 1867,
+          "alt": {
+            "ar": "فانتي — صورة 3",
+            "en": "VANTÉ — image 3"
+          }
+        },
+        {
+          "src": "/work/vante/04-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "فانتي — صورة 4",
+            "en": "VANTÉ — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "عطر… واسم يستحق أن يُلبس. محتوى بصري وحملات لـ فانتي في قطاع Fragrance — محتوى، حملات، تصوير. 2026 · UAE.",
+        "en": "Visual content and campaigns for VANTÉ, a Fragrance brand — محتوى / حملات / تصوير. 2026 · UAE."
+      },
+      "layout": {
+        "x": 3858,
+        "y": 2066.9,
+        "z": 0,
+        "width": 192.5,
+        "opacity": 0.55
+      }
+    },
+    {
+      "slug": "sukkara-spa",
+      "name": "Sukkara Spa",
+      "nameAr": "سكارة سبا",
+      "category": "content",
+      "year": 2026,
+      "sector": "Spa",
+      "location": "UAE",
+      "services": [
+        "إدارة سوشيال",
+        "حملات",
+        "محتوى"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/sukkara-spa/cover-512.webp",
+        "width": 512,
+        "height": 910,
+        "srcLarge": "/work/sukkara-spa/cover-1400.webp",
+        "widthLarge": 1044,
+        "heightLarge": 1856,
+        "alt": {
+          "ar": "سكارة سبا — Spa",
+          "en": "Sukkara Spa — Spa"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/sukkara-spa/01-1400.webp",
+          "width": 1044,
+          "height": 1856,
+          "alt": {
+            "ar": "سكارة سبا — صورة 1",
+            "en": "Sukkara Spa — image 1"
+          }
+        },
+        {
+          "src": "/work/sukkara-spa/02-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "سكارة سبا — صورة 2",
+            "en": "Sukkara Spa — image 2"
+          }
+        },
+        {
+          "src": "/work/sukkara-spa/03-1400.webp",
+          "width": 1044,
+          "height": 1856,
+          "alt": {
+            "ar": "سكارة سبا — صورة 3",
+            "en": "Sukkara Spa — image 3"
+          }
+        },
+        {
+          "src": "/work/sukkara-spa/04-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "سكارة سبا — صورة 4",
+            "en": "Sukkara Spa — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "هدوء يبدأ من الحواس. محتوى بصري وحملات لـ سكارة سبا في قطاع Spa — إدارة سوشيال، حملات، محتوى. 2026 · UAE.",
+        "en": "Visual content and campaigns for Sukkara Spa, a Spa brand — إدارة سوشيال / حملات / محتوى. 2026 · UAE."
+      },
+      "layout": {
+        "x": 3919.2,
+        "y": 2364.2,
+        "z": 0,
+        "width": 267.4,
+        "opacity": 0.79
+      }
+    },
+    {
+      "slug": "flavoro",
+      "name": "Flavoro",
+      "nameAr": "فلافورو",
+      "category": "content",
+      "year": 2026,
+      "sector": "Desserts",
+      "location": "UAE",
+      "services": [
+        "هوية بصرية",
+        "محتوى",
+        "تسويق"
+      ],
+      "featured": true,
+      "website": null,
+      "cover": {
+        "src": "/work/flavoro/cover-512.webp",
+        "width": 512,
+        "height": 910,
+        "srcLarge": "/work/flavoro/cover-1400.webp",
+        "widthLarge": 1400,
+        "heightLarge": 2489,
+        "alt": {
+          "ar": "فلافورو — Desserts",
+          "en": "Flavoro — Desserts"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/flavoro/01-1400.webp",
+          "width": 1400,
+          "height": 2489,
+          "alt": {
+            "ar": "فلافورو — صورة 1",
+            "en": "Flavoro — image 1"
+          }
+        },
+        {
+          "src": "/work/flavoro/02-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "فلافورو — صورة 2",
+            "en": "Flavoro — image 2"
+          }
+        },
+        {
+          "src": "/work/flavoro/03-1400.webp",
+          "width": 1350,
+          "height": 1687,
+          "alt": {
+            "ar": "فلافورو — صورة 3",
+            "en": "Flavoro — image 3"
+          }
+        },
+        {
+          "src": "/work/flavoro/04-1400.webp",
+          "width": 720,
+          "height": 900,
+          "alt": {
+            "ar": "فلافورو — صورة 4",
+            "en": "Flavoro — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "حلا بلون المزاج. محتوى بصري وحملات لـ فلافورو في قطاع Desserts — هوية بصرية، محتوى، تسويق. 2026 · UAE.",
+        "en": "Visual content and campaigns for Flavoro, a Desserts brand — هوية بصرية / محتوى / تسويق. 2026 · UAE."
+      },
+      "layout": {
+        "x": 2383.8,
+        "y": 2922,
+        "z": 0.15,
+        "width": 504.3,
+        "opacity": 0.92
+      }
+    },
+    {
+      "slug": "hilos-de-oro",
+      "name": "Hilos De Oro",
+      "nameAr": "هيلوس دي أورو",
+      "category": "content",
+      "year": 2026,
+      "sector": "Fashion",
+      "location": "UAE",
+      "services": [
+        "إدارة سوشيال",
+        "حملات",
+        "محتوى"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/hilos-de-oro/cover-512.webp",
+        "width": 512,
+        "height": 681,
+        "srcLarge": "/work/hilos-de-oro/cover-1400.webp",
+        "widthLarge": 1351,
+        "heightLarge": 1798,
+        "alt": {
+          "ar": "هيلوس دي أورو — Fashion",
+          "en": "Hilos De Oro — Fashion"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/hilos-de-oro/01-1400.webp",
+          "width": 1351,
+          "height": 1798,
+          "alt": {
+            "ar": "هيلوس دي أورو — صورة 1",
+            "en": "Hilos De Oro — image 1"
+          }
+        },
+        {
+          "src": "/work/hilos-de-oro/02-1400.webp",
+          "width": 1015,
+          "height": 1351,
+          "alt": {
+            "ar": "هيلوس دي أورو — صورة 2",
+            "en": "Hilos De Oro — image 2"
+          }
+        },
+        {
+          "src": "/work/hilos-de-oro/03-1400.webp",
+          "width": 1351,
+          "height": 1798,
+          "alt": {
+            "ar": "هيلوس دي أورو — صورة 3",
+            "en": "Hilos De Oro — image 3"
+          }
+        },
+        {
+          "src": "/work/hilos-de-oro/04-1400.webp",
+          "width": 1400,
+          "height": 1863,
+          "alt": {
+            "ar": "هيلوس دي أورو — صورة 4",
+            "en": "Hilos De Oro — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "خيوط من ذهب… وأزياء تحكي. محتوى بصري وحملات لـ هيلوس دي أورو في قطاع Fashion — إدارة سوشيال، حملات، محتوى. 2026 · UAE.",
+        "en": "Visual content and campaigns for Hilos De Oro, a Fashion brand — إدارة سوشيال / حملات / محتوى. 2026 · UAE."
+      },
+      "layout": {
+        "x": 3906.3,
+        "y": 2838.5,
+        "z": 0,
+        "width": 327.7,
+        "opacity": 0.51
+      }
+    },
+    {
+      "slug": "montero",
+      "name": "Montero",
+      "nameAr": "مونتيرو",
+      "category": "content",
+      "year": 2026,
+      "sector": "Watches",
+      "location": "UAE",
+      "services": [
+        "محتوى",
+        "تصميم",
+        "إنتاج فيديو"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/montero/cover-512.webp",
+        "width": 512,
+        "height": 910,
+        "srcLarge": "/work/montero/cover-1400.webp",
+        "widthLarge": 1080,
+        "heightLarge": 1920,
+        "alt": {
+          "ar": "مونتيرو — Watches",
+          "en": "Montero — Watches"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/montero/01-1400.webp",
+          "width": 1080,
+          "height": 1920,
+          "alt": {
+            "ar": "مونتيرو — صورة 1",
+            "en": "Montero — image 1"
+          }
+        },
+        {
+          "src": "/work/montero/02-1400.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "مونتيرو — صورة 2",
+            "en": "Montero — image 2"
+          }
+        },
+        {
+          "src": "/work/montero/03-1400.webp",
+          "width": 1080,
+          "height": 1920,
+          "alt": {
+            "ar": "مونتيرو — صورة 3",
+            "en": "Montero — image 3"
+          }
+        },
+        {
+          "src": "/work/montero/04-1400.webp",
+          "width": 1400,
+          "height": 1750,
+          "alt": {
+            "ar": "مونتيرو — صورة 4",
+            "en": "Montero — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "وقت، حركة، وحضور. محتوى بصري وحملات لـ مونتيرو في قطاع Watches — محتوى، تصميم، إنتاج فيديو. 2026 · UAE.",
+        "en": "Visual content and campaigns for Montero, a Watches brand — محتوى / تصميم / إنتاج فيديو. 2026 · UAE."
+      },
+      "layout": {
+        "x": 4773.6,
+        "y": 234.3,
+        "z": 0,
+        "width": 238.1,
+        "opacity": 0.49
+      }
+    },
+    {
+      "slug": "flowery",
+      "name": "Flowery",
+      "nameAr": "فلاوري",
+      "category": "content",
+      "year": 2026,
+      "sector": "Flowers",
+      "location": "UAE",
+      "services": [
+        "إدارة سوشيال",
+        "حملات",
+        "محتوى"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/flowery/cover-512.webp",
+        "width": 512,
+        "height": 681,
+        "srcLarge": "/work/flowery/cover-1400.webp",
+        "widthLarge": 1351,
+        "heightLarge": 1798,
+        "alt": {
+          "ar": "فلاوري — Flowers",
+          "en": "Flowery — Flowers"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/flowery/01-1400.webp",
+          "width": 1351,
+          "height": 1798,
+          "alt": {
+            "ar": "فلاوري — صورة 1",
+            "en": "Flowery — image 1"
+          }
+        },
+        {
+          "src": "/work/flowery/02-1400.webp",
+          "width": 1351,
+          "height": 1798,
+          "alt": {
+            "ar": "فلاوري — صورة 2",
+            "en": "Flowery — image 2"
+          }
+        },
+        {
+          "src": "/work/flowery/03-1400.webp",
+          "width": 1351,
+          "height": 1798,
+          "alt": {
+            "ar": "فلاوري — صورة 3",
+            "en": "Flowery — image 3"
+          }
+        }
+      ],
+      "story": {
+        "ar": "كل مناسبة لها وردها. محتوى بصري وحملات لـ فلاوري في قطاع Flowers — إدارة سوشيال، حملات، محتوى. 2026 · UAE.",
+        "en": "Visual content and campaigns for Flowery, a Flowers brand — إدارة سوشيال / حملات / محتوى. 2026 · UAE."
+      },
+      "layout": {
+        "x": 4690.2,
+        "y": 618,
+        "z": 0,
+        "width": 259.1,
+        "opacity": 0.51
+      }
+    },
+    {
+      "slug": "she-burger",
+      "name": "She Burger",
+      "nameAr": "شي برجر",
+      "category": "content",
+      "year": 2026,
+      "sector": "Burgers",
+      "location": "UAE",
+      "services": [
+        "محتوى",
+        "تصوير",
+        "هوية"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/she-burger/cover-512.webp",
+        "width": 512,
+        "height": 638,
+        "srcLarge": "/work/she-burger/cover-1400.webp",
+        "widthLarge": 1347,
+        "heightLarge": 1679,
+        "alt": {
+          "ar": "شي برجر — Burgers",
+          "en": "She Burger — Burgers"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/she-burger/01-1400.webp",
+          "width": 1347,
+          "height": 1679,
+          "alt": {
+            "ar": "شي برجر — صورة 1",
+            "en": "She Burger — image 1"
+          }
+        },
+        {
+          "src": "/work/she-burger/02-1400.webp",
+          "width": 1080,
+          "height": 1346,
+          "alt": {
+            "ar": "شي برجر — صورة 2",
+            "en": "She Burger — image 2"
+          }
+        },
+        {
+          "src": "/work/she-burger/03-1400.webp",
+          "width": 1347,
+          "height": 1679,
+          "alt": {
+            "ar": "شي برجر — صورة 3",
+            "en": "She Burger — image 3"
+          }
+        },
+        {
+          "src": "/work/she-burger/04-1400.webp",
+          "width": 1080,
+          "height": 1346,
+          "alt": {
+            "ar": "شي برجر — صورة 4",
+            "en": "She Burger — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "برجر بجرأة أنثى. محتوى بصري وحملات لـ شي برجر في قطاع Burgers — محتوى، تصوير، هوية. 2026 · UAE.",
+        "en": "Visual content and campaigns for She Burger, a Burgers brand — محتوى / تصوير / هوية. 2026 · UAE."
+      },
+      "layout": {
+        "x": 4618.5,
+        "y": 1060.9,
+        "z": 0,
+        "width": 199.1,
+        "opacity": 0.69
+      }
+    },
+    {
+      "slug": "vox-cinemas",
+      "name": "VOX Cinemas",
+      "nameAr": "فوكس سينما",
+      "category": "content",
+      "year": 2025,
+      "sector": "Cinema",
+      "location": "UAE",
+      "services": [
+        "إنتاج بصري",
+        "تصوير"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/vox-cinemas/cover-512.webp",
+        "width": 512,
+        "height": 681,
+        "srcLarge": "/work/vox-cinemas/cover-1400.webp",
+        "widthLarge": 1351,
+        "heightLarge": 1798,
+        "alt": {
+          "ar": "فوكس سينما — Cinema",
+          "en": "VOX Cinemas — Cinema"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/vox-cinemas/01-1400.webp",
+          "width": 1351,
+          "height": 1798,
+          "alt": {
+            "ar": "فوكس سينما — صورة 1",
+            "en": "VOX Cinemas — image 1"
+          }
+        },
+        {
+          "src": "/work/vox-cinemas/02-1400.webp",
+          "width": 1351,
+          "height": 1798,
+          "alt": {
+            "ar": "فوكس سينما — صورة 2",
+            "en": "VOX Cinemas — image 2"
+          }
+        },
+        {
+          "src": "/work/vox-cinemas/03-1400.webp",
+          "width": 1351,
+          "height": 1798,
+          "alt": {
+            "ar": "فوكس سينما — صورة 3",
+            "en": "VOX Cinemas — image 3"
+          }
+        }
+      ],
+      "story": {
+        "ar": "إنتاج بصري يحاكي عالم الأفلام. محتوى بصري وحملات لـ فوكس سينما في قطاع Cinema — إنتاج بصري، تصوير. 2025 · UAE.",
+        "en": "Visual content and campaigns for VOX Cinemas, a Cinema brand — إنتاج بصري / تصوير. 2025 · UAE."
+      },
+      "layout": {
+        "x": 4570,
+        "y": 1550.7,
+        "z": 0,
+        "width": 256.9,
+        "opacity": 0.77
+      }
+    },
+    {
+      "slug": "arabica",
+      "name": "%Arabica",
+      "nameAr": "٪ عربيكا",
+      "category": "content",
+      "year": 2025,
+      "sector": "Coffee",
+      "location": "UAE",
+      "services": [
+        "تصوير",
+        "إنتاج بصري"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/arabica/cover-512.webp",
+        "width": 512,
+        "height": 681,
+        "srcLarge": "/work/arabica/cover-1400.webp",
+        "widthLarge": 1351,
+        "heightLarge": 1798,
+        "alt": {
+          "ar": "٪ عربيكا — Coffee",
+          "en": "%Arabica — Coffee"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/arabica/01-1400.webp",
+          "width": 1351,
+          "height": 1798,
+          "alt": {
+            "ar": "٪ عربيكا — صورة 1",
+            "en": "%Arabica — image 1"
+          }
+        },
+        {
+          "src": "/work/arabica/02-1400.webp",
+          "width": 1351,
+          "height": 1798,
+          "alt": {
+            "ar": "٪ عربيكا — صورة 2",
+            "en": "%Arabica — image 2"
+          }
+        },
+        {
+          "src": "/work/arabica/03-1400.webp",
+          "width": 1351,
+          "height": 1798,
+          "alt": {
+            "ar": "٪ عربيكا — صورة 3",
+            "en": "%Arabica — image 3"
+          }
+        }
+      ],
+      "story": {
+        "ar": "قهوة تبدأ من الحبة. محتوى بصري وحملات لـ ٪ عربيكا في قطاع Coffee — تصوير، إنتاج بصري. 2025 · UAE.",
+        "en": "Visual content and campaigns for %Arabica, a Coffee brand — تصوير / إنتاج بصري. 2025 · UAE."
+      },
+      "layout": {
+        "x": 4703.8,
+        "y": 2012.1,
+        "z": 0,
+        "width": 326.9,
+        "opacity": 0.62
+      }
+    },
+    {
+      "slug": "sharjah-book-fair",
+      "name": "Sharjah Book Fair",
+      "nameAr": "معرض الشارقة للكتاب",
+      "category": "content",
+      "year": 2024,
+      "sector": "Events",
+      "location": "Sharjah",
+      "services": [
+        "تصميم",
+        "تطبيقات"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/sharjah-book-fair/cover-512.webp",
+        "width": 512,
+        "height": 512,
+        "srcLarge": "/work/sharjah-book-fair/cover-1400.webp",
+        "widthLarge": 1400,
+        "heightLarge": 1400,
+        "alt": {
+          "ar": "معرض الشارقة للكتاب — Events",
+          "en": "Sharjah Book Fair — Events"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/sharjah-book-fair/01-1400.webp",
+          "width": 1400,
+          "height": 1400,
+          "alt": {
+            "ar": "معرض الشارقة للكتاب — صورة 1",
+            "en": "Sharjah Book Fair — image 1"
+          }
+        },
+        {
+          "src": "/work/sharjah-book-fair/02-1400.webp",
+          "width": 1400,
+          "height": 1400,
+          "alt": {
+            "ar": "معرض الشارقة للكتاب — صورة 2",
+            "en": "Sharjah Book Fair — image 2"
+          }
+        },
+        {
+          "src": "/work/sharjah-book-fair/03-1400.webp",
+          "width": 1400,
+          "height": 1400,
+          "alt": {
+            "ar": "معرض الشارقة للكتاب — صورة 3",
+            "en": "Sharjah Book Fair — image 3"
+          }
+        }
+      ],
+      "story": {
+        "ar": "من قلب معرض الشارقة للكتاب. محتوى بصري وحملات لـ معرض الشارقة للكتاب في قطاع Events — تصميم، تطبيقات. 2024 · Sharjah.",
+        "en": "Visual content and campaigns for Sharjah Book Fair, a Events brand — تصميم / تطبيقات. 2024 · Sharjah."
+      },
+      "layout": {
+        "x": 4618.3,
+        "y": 2463.2,
+        "z": 0.09,
+        "width": 259.9,
+        "opacity": 0.54
+      }
+    },
+    {
+      "slug": "tabarak",
+      "name": "Tabarak",
+      "nameAr": "تبارك",
+      "category": "content",
+      "year": 2024,
+      "sector": "Gifts",
+      "location": "UAE",
+      "services": [
+        "تصميم",
+        "هوية"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/tabarak/cover-512.webp",
+        "width": 512,
+        "height": 512,
+        "srcLarge": "/work/tabarak/cover-1400.webp",
+        "widthLarge": 1400,
+        "heightLarge": 1400,
+        "alt": {
+          "ar": "تبارك — Gifts",
+          "en": "Tabarak — Gifts"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/tabarak/01-1400.webp",
+          "width": 1400,
+          "height": 1400,
+          "alt": {
+            "ar": "تبارك — صورة 1",
+            "en": "Tabarak — image 1"
+          }
+        },
+        {
+          "src": "/work/tabarak/02-1400.webp",
+          "width": 1400,
+          "height": 1400,
+          "alt": {
+            "ar": "تبارك — صورة 2",
+            "en": "Tabarak — image 2"
+          }
+        },
+        {
+          "src": "/work/tabarak/03-1400.webp",
+          "width": 1400,
+          "height": 1400,
+          "alt": {
+            "ar": "تبارك — صورة 3",
+            "en": "Tabarak — image 3"
+          }
+        }
+      ],
+      "story": {
+        "ar": "هدية لها هوية. محتوى بصري وحملات لـ تبارك في قطاع Gifts — تصميم، هوية. 2024 · UAE.",
+        "en": "Visual content and campaigns for Tabarak, a Gifts brand — تصميم / هوية. 2024 · UAE."
+      },
+      "layout": {
+        "x": 4609.8,
+        "y": 2953.7,
+        "z": 0,
+        "width": 244.7,
+        "opacity": 0.51
+      }
+    },
+    {
+      "slug": "billion-followers",
+      "name": "Billion Followers Summit",
+      "nameAr": "قمة المليار متابع",
+      "category": "content",
+      "year": 2024,
+      "sector": "Events",
+      "location": "Dubai",
+      "services": [
+        "تصميم",
+        "تطبيقات"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/billion-followers/cover-512.webp",
+        "width": 512,
+        "height": 512,
+        "srcLarge": "/work/billion-followers/cover-1400.webp",
+        "widthLarge": 1400,
+        "heightLarge": 1400,
+        "alt": {
+          "ar": "قمة المليار متابع — Events",
+          "en": "Billion Followers Summit — Events"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/billion-followers/01-1400.webp",
+          "width": 1400,
+          "height": 1400,
+          "alt": {
+            "ar": "قمة المليار متابع — صورة 1",
+            "en": "Billion Followers Summit — image 1"
+          }
+        },
+        {
+          "src": "/work/billion-followers/02-1400.webp",
+          "width": 1400,
+          "height": 1400,
+          "alt": {
+            "ar": "قمة المليار متابع — صورة 2",
+            "en": "Billion Followers Summit — image 2"
+          }
+        },
+        {
+          "src": "/work/billion-followers/03-1400.webp",
+          "width": 1400,
+          "height": 1400,
+          "alt": {
+            "ar": "قمة المليار متابع — صورة 3",
+            "en": "Billion Followers Summit — image 3"
+          }
+        }
+      ],
+      "story": {
+        "ar": "منصة تجمع المليار. محتوى بصري وحملات لـ قمة المليار متابع في قطاع Events — تصميم، تطبيقات. 2024 · Dubai.",
+        "en": "Visual content and campaigns for Billion Followers Summit, a Events brand — تصميم / تطبيقات. 2024 · Dubai."
+      },
+      "layout": {
+        "x": 5394.5,
+        "y": 140.4,
+        "z": 0,
+        "width": 288.9,
+        "opacity": 0.62
+      }
+    },
+    {
+      "slug": "ghayth-marwan",
+      "name": "Ghayth Marwan",
+      "nameAr": "غيث مروان",
+      "category": "content",
+      "year": 2025,
+      "sector": "Personal brand",
+      "location": "UAE",
+      "services": [
+        "تسويق",
+        "محتوى"
+      ],
+      "featured": false,
+      "website": null,
+      "cover": {
+        "src": "/work/ghayth-marwan/cover-512.webp",
+        "width": 512,
+        "height": 638,
+        "srcLarge": "/work/ghayth-marwan/cover-1400.webp",
+        "widthLarge": 1347,
+        "heightLarge": 1679,
+        "alt": {
+          "ar": "غيث مروان — Personal brand",
+          "en": "Ghayth Marwan — Personal brand"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/ghayth-marwan/01-1400.webp",
+          "width": 1347,
+          "height": 1679,
+          "alt": {
+            "ar": "غيث مروان — صورة 1",
+            "en": "Ghayth Marwan — image 1"
+          }
+        }
+      ],
+      "story": {
+        "ar": "شخصية… قبل المحتوى. محتوى بصري وحملات لـ غيث مروان في قطاع Personal brand — تسويق، محتوى. 2025 · UAE.",
+        "en": "Visual content and campaigns for Ghayth Marwan, a Personal brand brand — تسويق / محتوى. 2025 · UAE."
+      },
+      "layout": {
+        "x": 5549.3,
+        "y": 591.2,
+        "z": 0,
+        "width": 304.8,
+        "opacity": 0.64
+      }
+    },
+    {
+      "slug": "3weeq-web",
+      "name": "3WEEQ",
+      "nameAr": "عويق",
+      "category": "digital",
+      "year": 2026,
+      "sector": "Fragrance",
+      "location": "UAE",
+      "services": [
+        "موقع إلكتروني",
+        "متجر إلكتروني",
+        "تجربة رقمية"
+      ],
+      "featured": true,
+      "website": "https://3weeq.ae/ar",
+      "cover": {
+        "src": "/work/3weeq-web/cover-512.webp",
+        "width": 512,
+        "height": 356,
+        "srcLarge": "/work/3weeq-web/cover-1400.webp",
+        "widthLarge": 1400,
+        "heightLarge": 972,
+        "alt": {
+          "ar": "عويق — Fragrance",
+          "en": "3WEEQ — Fragrance"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/3weeq-web/01-1400.webp",
+          "width": 1400,
+          "height": 972,
+          "alt": {
+            "ar": "عويق — صورة 1",
+            "en": "3WEEQ — image 1"
+          }
+        },
+        {
+          "src": "/work/3weeq-web/02-1400.webp",
+          "width": 1400,
+          "height": 972,
+          "alt": {
+            "ar": "عويق — صورة 2",
+            "en": "3WEEQ — image 2"
+          }
+        },
+        {
+          "src": "/work/3weeq-web/03-1400.webp",
+          "width": 1400,
+          "height": 972,
+          "alt": {
+            "ar": "عويق — صورة 3",
+            "en": "3WEEQ — image 3"
+          }
+        },
+        {
+          "src": "/work/3weeq-web/04-1400.webp",
+          "width": 1400,
+          "height": 972,
+          "alt": {
+            "ar": "عويق — صورة 4",
+            "en": "3WEEQ — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "عالم تُروى فيه الحضارات بالعطر. تجربة رقمية كاملة لـ عويق في قطاع Fragrance — من الفكرة إلى الواجهة والتفاعل. 2026 · UAE.",
+        "en": "A complete digital experience for 3WEEQ, a Fragrance brand — from concept to interface and interaction. 2026 · UAE."
+      },
+      "layout": {
+        "x": 3372.5,
+        "y": 2858.2,
+        "z": 0.15,
+        "width": 397.3,
+        "opacity": 0.85
+      }
+    },
+    {
+      "slug": "tedx-alfalah",
+      "name": "TEDx Al Falah Youth",
+      "nameAr": "تيدكس الفلاح للشباب",
+      "category": "digital",
+      "year": 2026,
+      "sector": "Events",
+      "location": "Abu Dhabi",
+      "services": [
+        "موقع إلكتروني",
+        "هوية الفعالية",
+        "تجربة رقمية"
+      ],
+      "featured": true,
+      "website": "https://tedxalfalahyouth.com/en",
+      "cover": {
+        "src": "/work/tedx-alfalah/cover-512.webp",
+        "width": 512,
+        "height": 356,
+        "srcLarge": "/work/tedx-alfalah/cover-1400.webp",
+        "widthLarge": 1400,
+        "heightLarge": 972,
+        "alt": {
+          "ar": "تيدكس الفلاح للشباب — Events",
+          "en": "TEDx Al Falah Youth — Events"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/tedx-alfalah/01-1400.webp",
+          "width": 1400,
+          "height": 972,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — صورة 1",
+            "en": "TEDx Al Falah Youth — image 1"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah/02-1400.webp",
+          "width": 1400,
+          "height": 972,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — صورة 2",
+            "en": "TEDx Al Falah Youth — image 2"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah/03-1400.webp",
+          "width": 1400,
+          "height": 972,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — صورة 3",
+            "en": "TEDx Al Falah Youth — image 3"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah/04-1400.webp",
+          "width": 1400,
+          "height": 972,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — صورة 4",
+            "en": "TEDx Al Falah Youth — image 4"
+          }
+        }
+      ],
+      "story": {
+        "ar": "Tomorrow, Now. — منصة TEDx للشباب في أبوظبي. تجربة رقمية كاملة لـ تيدكس الفلاح للشباب في قطاع Events — من الفكرة إلى الواجهة والتفاعل. 2026 · Abu Dhabi.",
+        "en": "A complete digital experience for TEDx Al Falah Youth, a Events brand — from concept to interface and interaction. 2026 · Abu Dhabi."
+      },
+      "layout": {
+        "x": 1723,
+        "y": 191.6,
+        "z": 0.15,
+        "width": 423.3,
+        "opacity": 0.99
+      }
+    }
+  ]
+}

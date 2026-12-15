@@ -1,0 +1,30 @@
+/* ------------------------------------------------------------------ */
+/* Production — just the stage box. The gallery inside is the          */
+/* reference component and carries its own full stylesheet            */
+/* (`app/styles/gallery.css`).                                         */
+/*                                                                     */
+/* The section owns the viewport and sits above the site header while  */
+/* it is on screen, so the reference's own top chrome is the only      */
+/* chrome visible. The page scrolls normally past it.                  */
+/* ------------------------------------------------------------------ */
+
+.stage {
+  position: relative;
+  z-index: 65;
+  block-size: calc(100svh / var(--z, 1));
+  background: var(--bm-bg);
+  color: var(--bm-ink);
+  overflow: clip;
+  isolation: isolate;
+}
+
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

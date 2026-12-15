@@ -1,0 +1,1523 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro directions — Brain Media</title>
+<style>
+  @font-face {
+    font-family: 'Space Grotesk';
+    font-style: normal;
+    font-weight: 500 700;
+    font-display: swap;
+    src: url('/fonts/brain/space-grotesk-latin.woff2') format('woff2');
+  }
+
+  :root {
+    --bg: #050608;
+    --ink: #eeeeee;
+    --yellow: #f0c519;
+    --muted: rgba(238, 238, 238, 0.7);
+    --muted-2: rgba(238, 238, 238, 0.52);
+    --line: rgba(238, 238, 238, 0.08);
+    --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    background: var(--bg);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------------- the demo's own bar ---------------- */
+
+  .topbar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 64px;
+    padding: 0 28px;
+    background: rgba(5, 6, 8, 0.92);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .brandline {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .brandline b {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  .brandline b::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--yellow);
+  }
+
+  .brandline span {
+    color: rgba(238, 238, 238, 0.34);
+  }
+
+  .topbar nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .topbar nav a {
+    color: rgba(238, 238, 238, 0.42);
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color 0.25s ease;
+  }
+
+  .topbar nav a:hover,
+  .topbar nav a[data-active='true'] {
+    color: var(--yellow);
+  }
+
+  .now {
+    min-width: 150px;
+    color: rgba(238, 238, 238, 0.3);
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-align: right;
+    text-transform: uppercase;
+  }
+
+  /* ---------------- the stage ---------------- */
+
+  .stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+    padding: 130px 24px 90px;
+    isolation: isolate;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(238, 238, 238, 0.05);
+  }
+
+  .stage::before,
+  .stage::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-size: 120px 120px;
+  }
+
+  .stage::before {
+    background-image:
+      linear-gradient(to right, var(--line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    opacity: 0.42;
+  }
+
+  .stage::after {
+    background-image:
+      linear-gradient(to right, rgba(240, 197, 25, 0.12) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(240, 197, 25, 0.12) 1px, transparent 1px);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+
+  .stage.locked::after { opacity: 0.62; }
+
+  .copy {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 820px);
+    text-align: center;
+  }
+
+  h2 {
+    margin: 0;
+    font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+    font-size: clamp(42px, 4.6vw, 66px);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+
+  h2 span { display: block; }
+  h2 .accent { color: var(--yellow); }
+
+  .lead {
+    max-width: 52ch;
+    margin: 28px auto 0;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.62;
+    text-wrap: balance;
+  }
+
+  .note {
+    max-width: 46ch;
+    margin: 30px auto 0;
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.55;
+    text-wrap: balance;
+  }
+
+  .note::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 2px;
+    margin: 0 auto 16px;
+    background: var(--yellow);
+  }
+
+  .meta {
+    display: flex;
+    justify-content: center;
+    gap: clamp(36px, 7vw, 90px);
+    margin-top: 54px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(238, 238, 238, 0.08);
+    color: rgba(238, 238, 238, 0.52);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .meta b {
+    display: block;
+    margin-top: 8px;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .legend {
+    position: absolute;
+    left: 50%;
+    bottom: 30px;
+    z-index: 3;
+    translate: -50% 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(238, 238, 238, 0.42);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color 0.4s ease;
+  }
+
+  .legend i {
+    display: inline-block;
+    width: 34px;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .legend[data-locked='true'] { color: var(--yellow); }
+
+  /* ---------------- the fields ---------------- */
+
+  .field {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 91%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 91%, transparent 100%);
+  }
+
+  .mark-field,
+  .index-field {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .mark-side,
+  .index-side {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 25%;
+    display: grid;
+    place-items: center;
+  }
+
+  .mark-side.left,
+  .index-side.left { left: 0; }
+
+  .mark-side.right,
+  .index-side.right { right: 0; }
+
+  /* ---------------- 01 — the plotter ---------------- */
+
+  .plotter-stage .field { mask-image: none; -webkit-mask-image: none; }
+
+  .plotter-code {
+    position: absolute;
+    top: calc(16% - 26px);
+    left: 50%;
+    translate: -50% 0;
+    z-index: 1;
+    color: rgba(238, 238, 238, 0.3);
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    white-space: nowrap;
+    text-transform: uppercase;
+  }
+
+  /* ---------------- 02 — grid lock ---------------- */
+
+  .grid-stage .field {
+    mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 91%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 91%, transparent 100%);
+  }
+
+  /* ---------------- 03 — mark construction ---------------- */
+
+  .mark-frame {
+    position: relative;
+    width: min(76%, 300px);
+    aspect-ratio: 468 / 480;
+    display: grid;
+    place-items: center;
+  }
+
+  .mark-stack {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    -webkit-mask-image: url('/brand/brain-mark.svg');
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+    mask-image: url('/brand/brain-mark.svg');
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+  }
+
+  .mark-ghost,
+  .mark-pass {
+    position: absolute;
+    inset: 0;
+  }
+
+  .mark-ghost {
+    background: rgba(238, 238, 238, 0.1);
+  }
+
+  .mark-pass {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    animation: mark-pass 14s linear infinite;
+    animation-play-state: paused;
+  }
+
+  .mark-pass.p1 {
+    background-image:
+      linear-gradient(to right, rgba(238, 238, 238, 0.5) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(238, 238, 238, 0.5) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .mark-pass.p2 {
+    background-image: repeating-radial-gradient(
+      circle at 50% 50%,
+      transparent 0 14px,
+      rgba(238, 238, 238, 0.5) 14px 15px
+    );
+  }
+
+  .mark-pass.p3 {
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent 0 9px,
+      rgba(238, 238, 238, 0.55) 9px 10px
+    );
+  }
+
+  .mark-pass.p4 {
+    background-image: radial-gradient(rgba(238, 238, 238, 0.6) 1.15px, transparent 1.25px);
+    background-size: 9px 9px;
+  }
+
+  .mark-pass.p5 {
+    background: rgba(238, 238, 238, 0.94);
+  }
+
+  .mark-pass.p1 { animation-name: pass-1; }
+  .mark-pass.p2 { animation-name: pass-2; }
+  .mark-pass.p3 { animation-name: pass-3; }
+  .mark-pass.p4 { animation-name: pass-4; }
+  .mark-pass.p5 { animation-name: pass-5; }
+
+  @keyframes pass-1 {
+    0%, 6% { opacity: 0; clip-path: inset(0 0 100% 0); }
+    8% { opacity: 1; }
+    20% { opacity: 1; clip-path: inset(0 0 0 0); }
+    82% { opacity: 1; clip-path: inset(0 0 0 0); }
+    90%, 100% { opacity: 0; clip-path: inset(0 0 0 0); }
+  }
+
+  @keyframes pass-2 {
+    0%, 14% { opacity: 0; clip-path: inset(0 0 100% 0); }
+    16% { opacity: 1; }
+    28% { opacity: 1; clip-path: inset(0 0 0 0); }
+    82% { opacity: 1; clip-path: inset(0 0 0 0); }
+    90%, 100% { opacity: 0; clip-path: inset(0 0 0 0); }
+  }
+
+  @keyframes pass-3 {
+    0%, 22% { opacity: 0; clip-path: inset(0 0 100% 0); }
+    24% { opacity: 1; }
+    36% { opacity: 1; clip-path: inset(0 0 0 0); }
+    82% { opacity: 1; clip-path: inset(0 0 0 0); }
+    90%, 100% { opacity: 0; clip-path: inset(0 0 0 0); }
+  }
+
+  @keyframes pass-4 {
+    0%, 30% { opacity: 0; clip-path: inset(0 0 100% 0); }
+    32% { opacity: 1; }
+    44% { opacity: 1; clip-path: inset(0 0 0 0); }
+    82% { opacity: 1; clip-path: inset(0 0 0 0); }
+    90%, 100% { opacity: 0; clip-path: inset(0 0 0 0); }
+  }
+
+  @keyframes pass-5 {
+    0%, 38% { opacity: 0; clip-path: inset(0 0 100% 0); }
+    40% { opacity: 1; }
+    52% { opacity: 1; clip-path: inset(0 0 0 0); }
+    82% { opacity: 1; clip-path: inset(0 0 0 0); }
+    90%, 100% { opacity: 0; clip-path: inset(0 0 0 0); }
+  }
+
+  .mark-rule {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -22px;
+    height: 1px;
+    background: var(--yellow);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: mark-rule 14s linear infinite;
+    animation-play-state: paused;
+  }
+
+  @keyframes mark-rule {
+    0%, 50% { transform: scaleX(0); opacity: 1; }
+    54%, 82% { transform: scaleX(1); opacity: 1; }
+    90%, 100% { transform: scaleX(1); opacity: 0; }
+  }
+
+  .reg-mark {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    color: rgba(238, 238, 238, 0.22);
+  }
+
+  .reg-mark::before,
+  .reg-mark::after {
+    content: '';
+    position: absolute;
+    background: currentColor;
+  }
+
+  .reg-mark::before {
+    top: 6px;
+    left: 0;
+    width: 13px;
+    height: 1px;
+  }
+
+  .reg-mark::after {
+    top: 0;
+    left: 6px;
+    width: 1px;
+    height: 13px;
+  }
+
+  .reg-mark.tl { top: -18px; left: -18px; }
+  .reg-mark.tr { top: -18px; right: -18px; }
+  .reg-mark.bl { bottom: -18px; left: -18px; }
+  .reg-mark.br { bottom: -18px; right: -18px; }
+
+  .mark-code {
+    position: absolute;
+    top: -38px;
+    left: 0;
+    color: rgba(238, 238, 238, 0.33);
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .mark-status {
+    position: absolute;
+    right: 0;
+    bottom: -40px;
+    color: rgba(238, 238, 238, 0.3);
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.18em;
+    animation: mark-status 14s linear infinite;
+    animation-play-state: paused;
+  }
+
+  @keyframes mark-status {
+    0%, 52% { color: rgba(238, 238, 238, 0.3); }
+    54%, 82% { color: var(--yellow); }
+    84%, 100% { color: rgba(238, 238, 238, 0.3); }
+  }
+
+  .mark-stage .legend { animation: legend-lock 14s linear infinite; animation-play-state: paused; }
+
+  @keyframes legend-lock {
+    0%, 52% { color: rgba(238, 238, 238, 0.42); }
+    54%, 82% { color: var(--yellow); }
+    84%, 100% { color: rgba(238, 238, 238, 0.42); }
+  }
+
+  /* ---------------- 04 — the index ---------------- */
+
+  .index-table {
+    position: relative;
+    width: min(84%, 310px);
+    padding-block: 6px;
+    font-family: var(--mono);
+    color: rgba(238, 238, 238, 0.55);
+  }
+
+  .index-head,
+  .index-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 8px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(238, 238, 238, 0.36);
+    white-space: nowrap;
+  }
+
+  .index-head {
+    padding-bottom: 9px;
+    border-bottom: 1px solid rgba(238, 238, 238, 0.12);
+  }
+
+  .index-rows {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .index-rows li {
+    display: grid;
+    grid-template-columns: 20px 1fr 48px 22px;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    border-bottom: 1px solid rgba(238, 238, 238, 0.06);
+    font-size: 8.5px;
+    letter-spacing: 0.12em;
+    color: rgba(238, 238, 238, 0.58);
+    transition: opacity 0.45s ease, transform 0.55s ease;
+    transition-delay: calc(var(--i) * 35ms);
+  }
+
+  .index-rows .idx { color: rgba(238, 238, 238, 0.3); }
+  .index-rows .name { white-space: nowrap; }
+  .index-rows .pct { text-align: right; color: rgba(238, 238, 238, 0.32); }
+
+  .index-rows .track {
+    position: relative;
+    display: block;
+    height: 1px;
+    background: rgba(238, 238, 238, 0.08);
+  }
+
+  .index-rows .track i {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0;
+    background: rgba(238, 238, 238, 0.38);
+    transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--i) * 150ms);
+  }
+
+  .index-stage[data-built='true'] .track i { width: var(--w); }
+  .index-stage[data-built='true'] .index-rows li { color: rgba(238, 238, 238, 0.78); }
+  .index-stage[data-built='true'] .index-rows .idx { color: rgba(238, 238, 238, 0.44); }
+
+  .index-stage[data-collapsed='true'] .index-head { opacity: 0; transition: opacity 0.35s ease; }
+
+  .index-stage[data-collapsed='true'] .index-rows li {
+    opacity: 0;
+    transform: translateY(-7px) scaleY(0.35);
+  }
+
+  .index-final {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    translate: 0 -50%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    transform: translateY(6px);
+    color: var(--yellow);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    white-space: nowrap;
+    transition: opacity 0.4s ease 0.15s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+  }
+
+  .index-final i {
+    flex: 1;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+  }
+
+  .index-stage[data-collapsed='true'] .index-final {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .index-stage[data-collapsed='true'] .index-final i { transform: scaleX(1); }
+
+  .index-foot {
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px solid rgba(238, 238, 238, 0.06);
+  }
+
+  .index-stage[data-collapsed='true'] .index-foot { opacity: 0; transition: opacity 0.3s ease; }
+
+  .index-stage[data-restart='true'] .index-rows,
+  .index-stage[data-restart='true'] .index-final {
+    opacity: 0;
+    transition: none;
+  }
+
+  .index-stage[data-restart='true'] .track i {
+    width: 0;
+    transition: none;
+  }
+
+  .mark-stage.in-view .mark-pass,
+  .mark-stage.in-view .mark-rule,
+  .mark-stage.in-view .mark-status,
+  .mark-stage.in-view .legend {
+    animation-play-state: running;
+  }
+
+  .freeze .mark-stage .mark-pass,
+  .freeze .mark-stage .mark-rule,
+  .freeze .mark-stage .mark-status,
+  .freeze .mark-stage .legend {
+    animation-play-state: paused !important;
+    animation-delay: calc(var(--freeze) * -1s) !important;
+  }
+
+  /* ---------------- responsive ---------------- */
+
+  @media (max-width: 1200px) {
+    .field,
+    .mark-field,
+    .index-field {
+      display: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .topbar nav { display: none; }
+    .now { text-align: right; }
+  }
+
+  @media (max-width: 700px) {
+    .topbar {
+      height: 56px;
+      padding: 0 16px;
+    }
+
+    .brandline span { display: none; }
+    .now { min-width: 0; }
+
+    .stage { padding: 104px 20px 82px; }
+
+    h2 { font-size: clamp(36px, 9vw, 48px); }
+
+    .lead {
+      margin-top: 22px;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .note {
+      margin-top: 24px;
+      font-size: 15px;
+    }
+
+    .meta {
+      flex-direction: column;
+      gap: 20px;
+      margin-top: 40px;
+      padding-top: 20px;
+    }
+
+    .legend {
+      bottom: 20px;
+      font-size: 8.5px;
+      letter-spacing: 0.18em;
+    }
+
+    .legend i { width: 22px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+
+    .stage::after { transition: none; }
+
+    .mark-pass,
+    .mark-rule,
+    .mark-status,
+    .mark-stage .legend {
+      animation: none !important;
+    }
+
+    .mark-ghost { opacity: 0; }
+    .mark-pass { opacity: 1; clip-path: none; }
+    .mark-rule { transform: scaleX(1); }
+    .mark-status,
+    .mark-stage .legend { color: var(--yellow); }
+
+    .index-rows,
+    .index-head,
+    .index-foot { opacity: 0; }
+
+    .index-final { opacity: 1; transform: none; }
+    .index-final i { transform: scaleX(1); }
+    .index-stage .legend { color: var(--yellow); }
+
+    .index-rows li,
+    .index-rows .track i { transition: none; }
+  }
+
+
+  .endnote {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 26px 28px;
+    background: var(--bg);
+    color: rgba(238, 238, 238, 0.28);
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 700px) {
+    .endnote { padding: 22px 16px; }
+  }
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brandline">
+    <b>Brain Media</b>
+    <span>/ Intro directions</span>
+  </div>
+  <nav aria-label="Concepts">
+    <a href="#plotter" data-active="true">01 Plotter</a>
+    <a href="#grid">02 Grid lock</a>
+    <a href="#mark">03 Mark</a>
+    <a href="#index">04 Index</a>
+  </nav>
+  <div class="now" id="now">01 — The plotter</div>
+</header>
+
+<main>
+<section class="stage plotter-stage" id="plotter" data-concept="plotter">
+  <canvas class="field" id="plotter-canvas" aria-hidden="true"></canvas>
+  <p class="plotter-code" aria-hidden="true">Plot / 05 outputs</p>
+
+  <div class="copy">
+    <h2>One team behind the <span class="accent">entire brand.</span></h2>
+    <p class="lead">Brain Media is an integrated marketing partner in the UAE. Strategy, identity, content, digital and performance — built and run by one team.</p>
+    <p class="note">You work directly with the people doing the work, not a handoff between departments.</p>
+    <div class="meta">
+      <div>Based in<b>Dubai, United Arab Emirates</b></div>
+      <div>Disciplines<b>Branding · Websites · Social · Production · Performance</b></div>
+    </div>
+  </div>
+
+  <div class="legend" data-locked="false">
+    <span>05 disciplines</span><i></i><span>01 hand</span>
+  </div>
+</section>
+
+<section class="stage grid-stage" id="grid" data-concept="grid">
+  <canvas class="field" id="grid-canvas" aria-hidden="true"></canvas>
+
+  <div class="copy">
+    <h2>One team behind the <span class="accent">entire brand.</span></h2>
+    <p class="lead">Brain Media is an integrated marketing partner in the UAE. Strategy, identity, content, digital and performance — built and run by one team.</p>
+    <p class="note">You work directly with the people doing the work, not a handoff between departments.</p>
+    <div class="meta">
+      <div>Based in<b>Dubai, United Arab Emirates</b></div>
+      <div>Disciplines<b>Branding · Websites · Social · Production · Performance</b></div>
+    </div>
+  </div>
+
+  <div class="legend" data-locked="false">
+    <span>05 grids</span><i></i><span>01 system</span>
+  </div>
+</section>
+
+<section class="stage mark-stage" id="mark" data-concept="mark">
+  <div class="mark-field" aria-hidden="true">
+    <div class="mark-side left">
+      <div class="mark-frame">
+        <span class="mark-code">Mark / 05 passes</span>
+        <span class="reg-mark tl"></span>
+        <span class="reg-mark tr"></span>
+        <span class="reg-mark bl"></span>
+        <span class="reg-mark br"></span>
+
+        <div class="mark-stack">
+          <div class="mark-ghost"></div>
+          <div class="mark-pass p1"></div>
+          <div class="mark-pass p2"></div>
+          <div class="mark-pass p3"></div>
+          <div class="mark-pass p4"></div>
+          <div class="mark-pass p5"></div>
+        </div>
+
+        <span class="mark-rule"></span>
+        <span class="mark-status">05 → 01</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="copy">
+    <h2>One team behind the <span class="accent">entire brand.</span></h2>
+    <p class="lead">Brain Media is an integrated marketing partner in the UAE. Strategy, identity, content, digital and performance — built and run by one team.</p>
+    <p class="note">You work directly with the people doing the work, not a handoff between departments.</p>
+    <div class="meta">
+      <div>Based in<b>Dubai, United Arab Emirates</b></div>
+      <div>Disciplines<b>Branding · Websites · Social · Production · Performance</b></div>
+    </div>
+  </div>
+
+  <div class="legend" data-locked="false">
+    <span>05 passes</span><i></i><span>01 mark</span>
+  </div>
+</section>
+
+<section class="stage index-stage" id="index" data-concept="index">
+  <div class="index-field" aria-hidden="true">
+    <div class="index-side left">
+      <div class="index-table">
+        <div class="index-head"><span>System index</span><span>Status</span></div>
+        <ol class="index-rows">
+          <li style="--i: 0; --w: 100%"><span class="idx">01</span><span class="name">Branding</span><span class="track"><i></i></span><span class="pct">100</span></li>
+          <li style="--i: 1; --w: 92%"><span class="idx">02</span><span class="name">Websites</span><span class="track"><i></i></span><span class="pct">092</span></li>
+          <li style="--i: 2; --w: 84%"><span class="idx">03</span><span class="name">Social</span><span class="track"><i></i></span><span class="pct">084</span></li>
+          <li style="--i: 3; --w: 72%"><span class="idx">04</span><span class="name">Production</span><span class="track"><i></i></span><span class="pct">072</span></li>
+          <li style="--i: 4; --w: 60%"><span class="idx">05</span><span class="name">Performance</span><span class="track"><i></i></span><span class="pct">060</span></li>
+        </ol>
+        <div class="index-final"><span>05 disciplines</span><i></i><span>01 team</span></div>
+        <div class="index-foot"><span>Sys / 05</span><span>One system</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="copy">
+    <h2>One team behind the <span class="accent">entire brand.</span></h2>
+    <p class="lead">Brain Media is an integrated marketing partner in the UAE. Strategy, identity, content, digital and performance — built and run by one team.</p>
+    <p class="note">You work directly with the people doing the work, not a handoff between departments.</p>
+    <div class="meta">
+      <div>Based in<b>Dubai, United Arab Emirates</b></div>
+      <div>Disciplines<b>Branding · Websites · Social · Production · Performance</b></div>
+    </div>
+  </div>
+
+  <div class="legend" data-locked="false">
+    <span>05 rows</span><i></i><span>01 team</span>
+  </div>
+</section>
+</main>
+
+<footer class="endnote">
+  <span>Brain Media / Intro directions</span>
+  <span>04 concepts — 2026</span>
+</footer>
+
+
+<script>
+(() => {
+  'use strict';
+
+  const params = new URLSearchParams(location.search);
+  const FREEZE = params.has('freeze') ? Number(params.get('freeze')) : null;
+  if (FREEZE !== null && Number.isFinite(FREEZE)) {
+    document.documentElement.classList.add('freeze');
+    document.documentElement.style.setProperty('--freeze', String(FREEZE));
+  }
+
+  const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reduce = () => reducedQuery.matches;
+
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  const strokeLine = (ctx, x1, y1, x2, y2) => {
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+  };
+
+  /* The mark and the index are mirrored by cloning their left side. */
+  document.querySelectorAll('.mark-side.left, .index-side.left').forEach((side) => {
+    const clone = side.cloneNode(true);
+    clone.classList.remove('left');
+    clone.classList.add('right');
+    side.parentElement.appendChild(clone);
+  });
+
+  function mountCanvas(canvas, draw, stillTime) {
+    const ctx = canvas.getContext('2d');
+    const stage = canvas.closest('.stage');
+    const legend = stage.querySelector('.legend');
+    let W = 1;
+    let H = 1;
+    let raf = 0;
+    let visible = false;
+    let elapsed = 0;
+    let last = 0;
+    let lastDraw = 0;
+    let locked = false;
+
+    const setLock = (value) => {
+      if (value === locked) return;
+      locked = value;
+      legend.dataset.locked = value ? 'true' : 'false';
+    };
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      W = Math.max(1, rect.width);
+      H = Math.max(1, rect.height);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const render = (time) => draw({ ctx, W, H, t: time, stage, setLock });
+
+    const tick = (now) => {
+      raf = 0;
+      if (!visible || document.hidden) return;
+      if (!last) last = now;
+      elapsed += (now - last) / 1000;
+      last = now;
+      if (now - lastDraw >= 33) {
+        render(elapsed);
+        lastDraw = now;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+
+    const start = () => {
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+      if (FREEZE !== null || !visible || document.hidden) return;
+      if (reduce()) {
+        render(stillTime);
+        return;
+      }
+      last = 0;
+      raf = requestAnimationFrame(tick);
+    };
+
+    resize();
+    if (FREEZE !== null) render(FREEZE);
+    else if (reduce()) render(stillTime);
+    else render(0);
+
+    new ResizeObserver(() => {
+      resize();
+      render(FREEZE !== null ? FREEZE : reduce() ? stillTime : elapsed);
+    }).observe(canvas);
+
+    new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        start();
+      },
+      { threshold: 0.01, rootMargin: '140px 0px' },
+    ).observe(stage);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+      } else {
+        start();
+      }
+    });
+  }
+
+  /* ---------------- 01 — plotter ---------------- */
+
+  function drawPlotPattern(ctx, kind, x, y, w, h) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(238, 238, 238, 0.2)';
+    ctx.lineWidth = 1;
+
+    if (kind === 0) {
+      for (let gx = x + 4; gx < x + w; gx += 8) strokeLine(ctx, gx, y, gx, y + h);
+      for (let gy = y + 6; gy < y + h; gy += 10) strokeLine(ctx, x, gy, x + w, gy);
+    } else if (kind === 1) {
+      for (let k = 0; k < 7; k += 1) {
+        const off = (k - 3) * w * 0.11;
+        ctx.beginPath();
+        for (let gy = y; gy <= y + h; gy += 3) {
+          const gx = x + w / 2 + off + Math.sin(((gy - y) / h) * Math.PI * 4 + k * 0.7) * w * 0.055;
+          if (gy === y) ctx.moveTo(gx, gy);
+          else ctx.lineTo(gx, gy);
+        }
+        ctx.stroke();
+      }
+    } else if (kind === 2) {
+      for (let d = -h; d < w + h; d += 8) {
+        strokeLine(ctx, x + d, y, x + d - h, y + h);
+      }
+    } else if (kind === 3) {
+      const a = x + w * 0.28;
+      const b = x + w * 0.72;
+      strokeLine(ctx, a, y, a, y + h);
+      strokeLine(ctx, b, y, b, y + h);
+      for (let gy = y + 8; gy < y + h; gy += 18) {
+        strokeLine(ctx, a - 4, gy, a + 4, gy);
+        strokeLine(ctx, b - 4, gy, b + 4, gy);
+      }
+      strokeLine(ctx, x, y + h / 3, x + w, y + h / 3);
+      strokeLine(ctx, x, y + (2 * h) / 3, x + w, y + (2 * h) / 3);
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(x, y + h / 2);
+      for (let s = 0; s < 6; s += 1) {
+        const x0 = x + (s * w) / 6;
+        const x1 = x + ((s + 1) * w) / 6;
+        const yy = y + h / 2 + (s % 2 ? -1 : 1) * h * 0.16;
+        ctx.lineTo(x0, yy);
+        ctx.lineTo(x1, yy);
+      }
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  function drawCarriage(ctx, x, y) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(238, 238, 238, 0.58)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x - 6, y);
+    ctx.lineTo(x + 6, y);
+    ctx.moveTo(x, y - 6);
+    ctx.lineTo(x, y + 6);
+    ctx.stroke();
+    ctx.fillStyle = '#f0c519';
+    ctx.fillRect(x - 1.5, y - 1.5, 3, 3);
+    ctx.restore();
+  }
+
+  function drawPlotterSide({ ctx, left, fieldW, H, p, reg, outer }) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, fieldW, H);
+    ctx.clip();
+    ctx.translate(left, 0);
+
+    const top = H * 0.16;
+    const bottom = H * 0.84;
+    const stripH = bottom - top;
+    const count = 5;
+    const gap = Math.min(14, fieldW * 0.04);
+    const stripW = Math.min(46, (fieldW * 0.72 - gap * (count - 1)) / count);
+    const total = stripW * count + gap * (count - 1);
+    const startX = (fieldW - total) / 2;
+    const railX = outer > 0 ? 24 : fieldW - 24;
+
+    ctx.strokeStyle = 'rgba(238, 238, 238, 0.1)';
+    ctx.lineWidth = 1;
+    strokeLine(ctx, railX, top - 30, railX, bottom + 10);
+    strokeLine(ctx, railX - 8, top - 30, railX + 8, top - 30);
+
+    for (let i = 0; i < count; i += 1) {
+      const progress = clamp((p - (1.2 + i * 1.18)) / 1.05);
+      const baseX = startX + i * (stripW + gap);
+      const x = lerp(baseX, fieldW / 2 - stripW / 2, reg);
+      const y = top;
+      const w = stripW;
+      const h = stripH;
+
+      ctx.strokeStyle = `rgba(238, 238, 238, ${0.07 + (1 - reg) * 0.03})`;
+      ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+      strokeLine(ctx, x, y - 5, x, y);
+      strokeLine(ctx, x + w, y - 5, x + w, y);
+
+      ctx.save();
+      ctx.fillStyle = `rgba(238, 238, 238, ${0.42 * (1 - reg)})`;
+      ctx.font = '9px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(String(i + 1).padStart(2, '0'), x + w / 2, y - 12);
+      ctx.restore();
+
+      if (progress > 0) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x, y, w, h * progress);
+        ctx.clip();
+        drawPlotPattern(ctx, i, x, y, w, h);
+        ctx.restore();
+
+        if (progress < 1) {
+          const beamY = y + h * progress;
+          ctx.strokeStyle = 'rgba(238, 238, 238, 0.1)';
+          strokeLine(ctx, railX - 14, beamY, fieldW - outer * 14, beamY);
+          drawCarriage(ctx, x + w / 2, beamY);
+        }
+      }
+    }
+
+    if (p < 1.2 || p > 14.5) {
+      drawCarriage(ctx, startX + stripW / 2, top - 30);
+    }
+
+    if (reg > 0) {
+      const ruleProgress = clamp((p - 7.9) / 1.1);
+      const cx = fieldW / 2;
+      ctx.strokeStyle = `rgba(240, 197, 25, ${0.72 * reg})`;
+      ctx.lineWidth = 2;
+      strokeLine(ctx, cx, top - 6, cx, top - 6 + (stripH + 12) * ruleProgress);
+      ctx.lineWidth = 1;
+      if (ruleProgress > 0.98) {
+        ctx.strokeStyle = `rgba(240, 197, 25, ${0.5 * reg})`;
+        ctx.strokeRect(cx - stripW / 2 - 7, top - 7, stripW + 14, stripH + 14);
+      }
+    }
+
+    ctx.restore();
+  }
+
+  function drawPlotter({ ctx, W, H, t, setLock }) {
+    const CYCLE = 16;
+    const p = ((t % CYCLE) + CYCLE) % CYCLE;
+    const reg =
+      p < 7.2
+        ? 0
+        : p < 9
+          ? ease((p - 7.2) / 1.8)
+          : p < 11.5
+            ? 1
+            : p < 14.5
+              ? 1 - ease((p - 11.5) / 3)
+              : 0;
+
+    setLock(reg > 0.9);
+    ctx.clearRect(0, 0, W, H);
+    const fieldW = W * 0.25;
+    drawPlotterSide({ ctx, left: 0, fieldW, H, p, reg, outer: 1 });
+    drawPlotterSide({ ctx, left: W - fieldW, fieldW, H, p, reg, outer: -1 });
+  }
+
+  mountCanvas(document.getElementById('plotter-canvas'), drawPlotter, 9.5);
+
+
+
+  /* ---------------- 02 — grid lock ---------------- */
+
+  /* Five working grids, each built on a pitch that divides the page's
+     120px module: 10, 15, 20, 30, 40. They drift in from the margins,
+     then snap their origins onto the module and briefly become the
+     page grid. */
+
+  const GRIDS = [
+    { code: '01', name: 'Editorial', cols: 12, pitch: 10, side: 'L', slot: 0, frame: null },
+    { code: '02', name: 'Web', cols: 8, pitch: 15, side: 'R', slot: 0, frame: null },
+    { code: '03', name: 'Social', cols: 4, pitch: 30, side: 'L', slot: 1, frame: 4 / 5 },
+    { code: '04', name: 'Motion', cols: 6, pitch: 20, side: 'R', slot: 1, frame: 16 / 9 },
+    { code: '05', name: 'Data', cols: 3, pitch: 40, side: 'L', slot: 2, frame: null },
+  ];
+
+  function drawGridPlate({ ctx, x, y, w, h, def, alpha, gold, snapped }) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    /* sheet */
+    ctx.strokeStyle = snapped
+      ? `rgba(240, 197, 25, ${0.34 + gold * 0.4})`
+      : 'rgba(238, 238, 238, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+
+    /* working area — columns on a pitch that divides 120 */
+    const inset = 10;
+    const iw = w - inset * 2;
+    const ih = h - inset * 2 - 12;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x + inset, y + inset, iw, ih);
+    ctx.clip();
+
+    ctx.strokeStyle = `rgba(238, 238, 238, ${0.1 + gold * 0.16})`;
+    const step = iw / def.cols;
+    for (let c = 1; c < def.cols; c += 1) {
+      const cx = Math.round(x + inset + step * c) + 0.5;
+      strokeLine(ctx, cx, y + inset, cx, y + inset + ih);
+    }
+
+    /* horizontal rhythm */
+    for (let gy = y + inset + def.pitch; gy < y + inset + ih; gy += def.pitch) {
+      strokeLine(ctx, x + inset, Math.round(gy) + 0.5, x + inset + iw, Math.round(gy) + 0.5);
+    }
+
+    if (def.frame) {
+      let fw = iw * 0.72;
+      let fh = fw / def.frame;
+      if (fh > ih * 0.86) {
+        fh = ih * 0.86;
+        fw = fh * def.frame;
+      }
+      const fx = x + inset + (iw - fw) / 2;
+      const fy = y + inset + (ih - fh) / 2;
+      ctx.strokeStyle = `rgba(238, 238, 238, ${0.24 + gold * 0.3})`;
+      ctx.strokeRect(fx + 0.5, fy + 0.5, fw - 1, fh - 1);
+    }
+
+    /* the pitch tick that marks this grid's relationship to 120 */
+    ctx.strokeStyle = `rgba(240, 197, 25, ${gold * 0.55})`;
+    strokeLine(ctx, x + inset + def.pitch, y + inset + ih, x + inset + def.pitch, y + inset + ih + 4);
+
+    ctx.restore();
+
+    /* caption */
+    ctx.font = '8px ui-monospace, monospace';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = `rgba(238, 238, 238, ${0.4 + gold * 0.1})`;
+    ctx.textAlign = 'left';
+    ctx.fillText(`${def.code} / ${def.name.toUpperCase()}`, x, y + h + 13);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = snapped
+      ? `rgba(240, 197, 25, ${0.55 + gold * 0.35})`
+      : 'rgba(238, 238, 238, 0.3)';
+    ctx.fillText(snapped ? `${def.pitch} · 120 LOCK` : `${def.cols} COL · ${def.pitch}`, x + w, y + h + 13);
+
+    /* corner registration ticks */
+    if (snapped) {
+      ctx.strokeStyle = `rgba(240, 197, 25, ${0.35 + gold * 0.4})`;
+      const t = 5;
+      const corners = [
+        [x, y, 1, 1],
+        [x + w, y, -1, 1],
+        [x, y + h, 1, -1],
+        [x + w, y + h, -1, -1],
+      ];
+      for (const [cx, cy, sx, sy] of corners) {
+        strokeLine(ctx, cx, cy, cx + t * sx, cy);
+        strokeLine(ctx, cx, cy, cx, cy + t * sy);
+      }
+    }
+
+    ctx.restore();
+  }
+
+  function drawGrid({ ctx, W, H, t, stage, setLock }) {
+    const CYCLE = 15;
+    const p = ((t % CYCLE) + CYCLE) % CYCLE;
+
+    const enter = ease(clamp((p - 1.2) / 3));
+    const snap = ease(clamp((p - 5.2) / 2.2));
+    const release = ease(clamp((p - 10) / 3));
+    const locked = p >= 6.5 && p < 11.4;
+    const gold = clamp((p - 6.3) / 0.7) * (1 - clamp((p - 10.7) / 0.9));
+
+    setLock(locked);
+    if (stage.dataset.locked !== String(locked)) {
+      stage.dataset.locked = String(locked);
+      stage.classList.toggle('locked', locked);
+    }
+
+    ctx.clearRect(0, 0, W, H);
+
+    const fieldW = W * 0.25;
+    const plateW = Math.min(272, fieldW - 56);
+    const plateH = Math.round(plateW * 0.52);
+    const gap = 46;
+    const stacks = { L: ['L0', 'L1', 'L2'], R: ['R0', 'R1'] };
+
+    /* vertical placement: three plates left, two right, centered */
+    const topFor = (side, count, index) => {
+      const totalH = count * plateH + (count - 1) * gap;
+      const rest = H / 2 - totalH / 2;
+      return rest + index * (plateH + gap);
+    };
+
+    const layout = [];
+    for (const def of GRIDS) {
+      const sideField = def.side === 'L' ? 0 : W - fieldW;
+      const stack = GRIDS.filter((g) => g.side === def.side);
+      const stackIndex = stack.indexOf(def);
+      const baseX = sideField + (fieldW - plateW) / 2;
+      const baseY = topFor(def.side, stacks[def.side].length, stackIndex);
+      const dir = def.side === 'L' ? -1 : 1;
+      const stagger = clamp((enter - stackIndex * 0.18) / (1 - stackIndex * 0.18));
+
+      /* the plate's origin snaps to the page's 120px module */
+      const targetX = sideField + Math.round((baseX - sideField) / 120) * 120;
+      const settledX = lerp(baseX, targetX, snap);
+
+      const drift = (1 - stagger) * dir * 84 + release * dir * 118;
+      const x = settledX + drift;
+      const alpha = (0.16 + stagger * 0.84) * (1 - release);
+      layout.push({ def, x, y: baseY, alpha: alpha, snapped: snap > 0.8 });
+    }
+
+    for (const plate of layout) {
+      if (plate.alpha <= 0.01) continue;
+      drawGridPlate({
+        ctx,
+        x: plate.x,
+        y: plate.y,
+        w: plateW,
+        h: plateH,
+        def: plate.def,
+        alpha: plate.alpha,
+        gold,
+        snapped: plate.snapped,
+      });
+    }
+
+    /* the lock frame: one gold rule that runs across all five plates */
+    const lockAlpha = gold * (snap > 0.8 ? 1 : 0);
+    if (lockAlpha > 0.01) {
+      const ruleY = topFor('L', stacks.L.length, 1) + plateH / 2;
+      ctx.save();
+      ctx.strokeStyle = `rgba(240, 197, 25, ${0.22 * lockAlpha})`;
+      ctx.lineWidth = 1;
+      strokeLine(ctx, 18, Math.round(ruleY) + 0.5, W - 18, Math.round(ruleY) + 0.5);
+
+      /* the module that all five grids share */
+      ctx.beginPath();
+      for (let mx = 60; mx < W; mx += 120) {
+        ctx.moveTo(mx + 0.5, ruleY - 3);
+        ctx.lineTo(mx + 0.5, ruleY + 3);
+      }
+      ctx.strokeStyle = `rgba(240, 197, 25, ${0.34 * lockAlpha})`;
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  mountCanvas(document.getElementById('grid-canvas'), drawGrid, 8.4);
+
+
+
+  /* ---------------- 03 — mark construction ---------------- */
+
+  /* The mark only runs while its stage is on screen. Freeze mode is
+     handled by CSS, which pauses and offsets every pass. */
+  const markStage = document.querySelector('.mark-stage');
+  if (markStage) {
+    new IntersectionObserver(
+      ([entry]) => markStage.classList.toggle('in-view', entry.isIntersecting),
+      { threshold: 0.12 },
+    ).observe(markStage);
+  }
+
+  /* ---------------- 04 — the index ---------------- */
+
+  const indexStage = document.querySelector('.index-stage');
+  const indexLegend = indexStage ? indexStage.querySelector('.legend') : null;
+
+  const setIndexState = (built, collapsed, restart, locked) => {
+    if (!indexStage) return;
+    const apply = (key, value) => {
+      if (indexStage.dataset[key] !== String(value)) indexStage.dataset[key] = String(value);
+    };
+    apply('built', built);
+    apply('collapsed', collapsed);
+    apply('restart', restart);
+    if (indexLegend) indexLegend.dataset.locked = locked ? 'true' : 'false';
+  };
+
+  if (indexStage) {
+    if (FREEZE !== null) {
+      setIndexState(
+        FREEZE >= 1.2,
+        FREEZE >= 5.8 && FREEZE < 10,
+        FREEZE < 1.2,
+        FREEZE >= 5.8 && FREEZE < 10,
+      );
+    } else if (reduce()) {
+      setIndexState(true, true, false, true);
+    } else {
+      const CYCLE = 15;
+      let elapsed = 0;
+      let last = 0;
+      let raf = 0;
+      let visible = false;
+      let state = '';
+
+      const tick = (now) => {
+        raf = 0;
+        if (!visible || document.hidden) return;
+        if (!last) last = now;
+        elapsed = (elapsed + (now - last) / 1000) % CYCLE;
+        last = now;
+
+        const collapsed = elapsed >= 5.8 && elapsed < 10;
+        const next = `${elapsed < 1.2}|${collapsed}`;
+        if (next !== state) {
+          state = next;
+          setIndexState(elapsed >= 1.2, collapsed, elapsed < 1.2, collapsed);
+        }
+        raf = requestAnimationFrame(tick);
+      };
+
+      const start = () => {
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+        last = 0;
+        if (!visible || document.hidden) return;
+        raf = requestAnimationFrame(tick);
+      };
+
+      new IntersectionObserver(
+        ([entry]) => {
+          visible = entry.isIntersecting;
+          start();
+        },
+        { threshold: 0.01, rootMargin: '140px 0px' },
+      ).observe(indexStage);
+
+      document.addEventListener('visibilitychange', start);
+    }
+  }
+
+  /* ---------------- the bar's own index ---------------- */
+
+  const nowLabel = document.getElementById('now');
+  const names = {
+    plotter: '01 — The plotter',
+    grid: '02 — Grid lock',
+    mark: '03 — Mark construction',
+    index: '04 — The index',
+  };
+  const links = [...document.querySelectorAll('.topbar nav a')];
+  const concepts = [...document.querySelectorAll('.stage[data-concept]')];
+  let current = 'plotter';
+
+  const setCurrent = (id) => {
+    if (!names[id] || id === current) return;
+    current = id;
+    if (nowLabel) nowLabel.textContent = names[id];
+    links.forEach((link) => {
+      link.dataset.active = link.getAttribute('href') === `#${id}` ? 'true' : 'false';
+    });
+  };
+
+  if ('IntersectionObserver' in window && concepts.length) {
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setCurrent(entry.target.id);
+        }
+      },
+      { rootMargin: '-45% 0px -45% 0px', threshold: 0 },
+    );
+    concepts.forEach((section) => navObserver.observe(section));
+  }
+
+  /* keyboard paging through concepts */
+  document.addEventListener('keydown', (event) => {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    if (!['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp'].includes(event.key)) return;
+    const order = concepts.map((section) => section.id);
+    const at = order.indexOf(current);
+    const dir = event.key === 'ArrowDown' || event.key === 'PageDown' ? 1 : -1;
+    const next = order[Math.min(order.length - 1, Math.max(0, at + dir))];
+    const target = document.getElementById(next);
+    if (target) {
+      event.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+})();
+</script>
+</body>
+</html>

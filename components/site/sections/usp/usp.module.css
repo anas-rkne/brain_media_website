@@ -1,0 +1,717 @@
+/* ------------------------------------------------------------------ */
+/* USP — five claims in an animated bento. Ported from the 21st.dev    */
+/* "Animated Bento Features" component (MIT, zero dependencies) and    */
+/* retuned to the Brain surface. Every illustration is original SVG;    */
+/* this file owns placement, the brand tokens and the motion system.    */
+/* ------------------------------------------------------------------ */
+
+.root {
+  --usp-accent: var(--bm-yellow);
+  --usp-card: var(--bm-bg-2);
+  --usp-art: color-mix(in srgb, var(--bm-bg-2) 66%, var(--bm-bg));
+  --usp-muted-fill: color-mix(in srgb, var(--bm-bg-2) 66%, var(--bm-bg));
+  --usp-line: rgba(238, 238, 238, 0.1);
+  --usp-line-soft: rgba(238, 238, 238, 0.07);
+  --usp-line-strong: rgba(238, 238, 238, 0.16);
+  --usp-play: paused;
+
+  position: relative;
+  padding-block: var(--bm-section-y);
+  background: var(--bm-bg);
+  color: var(--bm-ink);
+  font-family: var(--bm-body);
+  overflow: hidden;
+}
+
+.root[data-inview='true'] {
+  --usp-play: running;
+}
+
+.panel {
+  width: min(100% - 2 * var(--bm-gutter), 1120px);
+  margin-inline: auto;
+  padding: 40px 16px 16px;
+  border: 1px solid var(--usp-line-soft);
+  border-radius: var(--bm-radius-xl);
+  background: color-mix(in srgb, var(--bm-bg-2) 35%, transparent);
+  box-shadow: inset 0 1px 0 rgba(238, 238, 238, 0.05);
+}
+
+.title {
+  max-inline-size: 640px;
+  margin: 0 auto;
+  font-family: var(--bm-display);
+  font-size: var(--bm-h2-support);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--bm-ink);
+  text-align: center;
+  text-wrap: balance;
+}
+
+html[lang='ar'] .title {
+  font-size: var(--bm-h2-support-ar);
+  line-height: 1.38;
+  letter-spacing: 0;
+}
+
+.accent {
+  color: var(--usp-accent);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-block-start: 36px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--usp-line);
+  border-radius: var(--bm-radius-xl);
+  background: var(--usp-card);
+  color: var(--bm-ink);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 12px 28px -18px rgba(0, 0, 0, 0.55);
+  transition: box-shadow 0.45s var(--bm-ease);
+}
+
+.card:hover {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.05),
+    0 22px 44px -20px rgba(0, 0, 0, 0.7);
+}
+
+.sheen {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(238, 238, 238, 0.045);
+  background: linear-gradient(180deg, rgba(238, 238, 238, 0.045), transparent 34%);
+}
+
+.art {
+  position: relative;
+  width: 100%;
+  block-size: 204px;
+  overflow: hidden;
+}
+
+.artWide {
+  block-size: 214px;
+}
+
+.copy {
+  position: relative;
+  padding: 4px 24px 24px;
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--bm-display);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--bm-ink);
+}
+
+.cardText {
+  margin: 6px 0 0;
+  font-size: var(--bm-body-sm);
+  line-height: 1.65;
+  color: var(--bm-muted);
+  text-wrap: pretty;
+}
+
+html[lang='ar'] .cardTitle {
+  line-height: 1.5;
+}
+
+html[lang='ar'] .cardText {
+  line-height: 1.75;
+}
+
+@media (min-width: 640px) {
+  .panel {
+    padding: 56px 36px 36px;
+    border-radius: 36px;
+  }
+
+  .grid {
+    margin-block-start: 48px;
+  }
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    grid-column: span 2;
+  }
+
+  .cardWide {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 420px) {
+  .copy {
+    padding: 4px 20px 22px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Connect — a conveyor of disciplines feeding one mark.               */
+/* ------------------------------------------------------------------ */
+
+.fill {
+  position: absolute;
+  inset: 0;
+}
+
+.trackMask {
+  position: absolute;
+  inset: 0;
+}
+
+.trackViewport {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+
+.track {
+  display: flex;
+  animation: usp-track 11.4s cubic-bezier(0.7, 0, 0.25, 1) infinite;
+}
+
+.tile {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(238, 238, 238, 0.1);
+  border-radius: 15px;
+  background: var(--usp-art);
+  box-shadow:
+    0 6px 14px -6px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.icon {
+  width: 28px;
+  height: 28px;
+}
+
+.hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.haloOuter {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 132px;
+  height: 132px;
+  margin-left: -66px;
+  margin-top: -66px;
+  border-radius: 36px;
+  animation: usp-halo 3.2s ease-in-out infinite;
+}
+
+.haloInner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 108px;
+  height: 108px;
+  margin-left: -54px;
+  margin-top: -54px;
+  border-radius: 30px;
+  animation: usp-halo 3.2s ease-in-out 0.35s infinite;
+}
+
+.accentTile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hubMark {
+  width: 48%;
+  height: 48%;
+  object-fit: contain;
+}
+
+/* ------------------------------------------------------------------ */
+/* Gauge — the strategy readout.                                      */
+/* ------------------------------------------------------------------ */
+
+.gaugeLive {
+  position: absolute;
+  left: 20px;
+  top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(238, 238, 238, 0.8);
+}
+
+.dotWrap {
+  position: relative;
+  display: flex;
+  width: 10px;
+  height: 10px;
+}
+
+.dotPing {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  animation: usp-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.dotCore {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+}
+
+.gaugeChip {
+  position: absolute;
+  right: 20px;
+  top: 16px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.gaugeWrap {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.gaugeSvg {
+  width: 290px;
+  max-width: 94%;
+  color: var(--bm-ink);
+}
+
+/* On the tablet grid the cards are only ~200px wide: pull the two readouts
+   towards the edges and shrink them so they never collide. */
+@media (max-width: 900px) {
+  .gaugeLive {
+    left: 12px;
+    top: 12px;
+    gap: 6px;
+    font-size: 12.5px;
+  }
+
+  .gaugeChip {
+    right: 12px;
+    top: 12px;
+    padding: 2px 7px;
+    font-size: 11.5px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Action — one press, delivered.                                     */
+/* ------------------------------------------------------------------ */
+
+.actionArt {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.actionGlow {
+  position: absolute;
+  width: 176px;
+  height: 36px;
+  translate: 0 28px;
+  border-radius: 100%;
+  filter: blur(24px);
+  animation: usp-breathe 4.4s ease-in-out infinite;
+}
+
+.actionWrap {
+  position: relative;
+}
+
+.ripple {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--usp-accent);
+  border-radius: 999px;
+  animation: usp-ripple 4.4s ease-out infinite;
+}
+
+.actionBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--bm-on-yellow);
+  white-space: nowrap;
+  user-select: none;
+  animation: usp-press 4.4s ease-in-out infinite;
+}
+
+.actionIcon {
+  width: 18px;
+  height: 18px;
+}
+
+.cursor {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  transform-origin: 2px 2px;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.3));
+  animation: usp-cursor 4.4s cubic-bezier(0.5, 0, 0.2, 1) infinite;
+}
+
+/* ------------------------------------------------------------------ */
+/* Assets — value compounding out of the vault.                       */
+/* ------------------------------------------------------------------ */
+
+.assetsMask {
+  position: absolute;
+  inset: 0;
+}
+
+.vaultGlow {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  animation: usp-breathe 6s ease-in-out infinite;
+}
+
+.glowA,
+.glowB,
+.glowC {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  border-radius: 999px;
+  transform: translate(-50%, 50%);
+}
+
+.glowA {
+  width: 420px;
+  height: 420px;
+}
+
+.glowB {
+  width: 330px;
+  height: 330px;
+}
+
+.glowC {
+  width: 236px;
+  height: 236px;
+  background: var(--usp-card);
+}
+
+.coins {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  z-index: 10;
+}
+
+/* In the 3-up tablet grid the wide card is only ~305px, so the outermost
+   coin would be shaved by the card edge. Pull the spread in a touch. */
+@media (min-width: 768px) and (max-width: 900px) {
+  .coins {
+    transform: scale(0.9);
+  }
+}
+
+.coinOuter {
+  position: absolute;
+}
+
+.coinInner {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-family: var(--bm-display);
+  font-weight: 700;
+  color: var(--bm-ink);
+  box-shadow:
+    0 0 0 3px var(--usp-card),
+    0 8px 16px -6px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.28);
+  animation: usp-float var(--coin-d, 5s) ease-in-out var(--coin-delay, 0s) infinite;
+}
+
+.vaultSvg {
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  z-index: 20;
+  width: 236px;
+  transform: translateX(-50%);
+  color: var(--bm-ink);
+}
+
+/* ------------------------------------------------------------------ */
+/* Flow — the local market wired back to the mark.                    */
+/* ------------------------------------------------------------------ */
+
+.flowArt {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 12px;
+}
+
+.flowSvg {
+  width: 100%;
+  max-width: 470px;
+  color: var(--bm-ink);
+}
+
+/* Chip labels are SVG text, so they scale with the drawing. The reference
+   size (11.5) is right at 470px; on the narrow tablet grid the card is much
+   smaller, so the labels grow in user units to stay legible. */
+.flowChipText {
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .flowChipText {
+    font-size: 15px;
+    font-weight: 600;
+  }
+}
+
+.flowDash {
+  animation: usp-dash var(--dash-d, 3s) linear var(--dash-delay, 0s) infinite;
+}
+
+.flowHalo {
+  animation: usp-halo 3.2s ease-in-out infinite;
+}
+
+.svgOrigin {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.flowCenter {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.flowMark {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+/* Pause every loop while the section is off-screen. Kept last so the
+   play-state wins over each animation shorthand above. */
+.anim {
+  animation-play-state: var(--usp-play);
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion                                                             */
+/* ------------------------------------------------------------------ */
+
+@keyframes usp-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  75%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes usp-halo {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.09);
+    opacity: 0.55;
+  }
+}
+
+@keyframes usp-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--bf-r, 0deg));
+  }
+  50% {
+    transform: translateY(-7px) rotate(calc(var(--bf-r, 0deg) + 5deg));
+  }
+}
+
+@keyframes usp-dash {
+  from {
+    stroke-dashoffset: 116;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes usp-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.8;
+  }
+}
+
+@keyframes usp-cursor {
+  0% {
+    transform: translate(124px, 86px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  38%,
+  42% {
+    transform: translate(50px, 9px) scale(1);
+  }
+  46% {
+    transform: translate(50px, 9px) scale(0.84);
+  }
+  52%,
+  68% {
+    transform: translate(50px, 9px) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(130px, 78px);
+    opacity: 0;
+  }
+}
+
+@keyframes usp-press {
+  0%,
+  43% {
+    transform: scale(1);
+  }
+  47% {
+    transform: scale(0.95);
+  }
+  57%,
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes usp-ripple {
+  0%,
+  45% {
+    transform: scale(1);
+    opacity: 0;
+  }
+  47% {
+    opacity: 0.6;
+  }
+  72%,
+  100% {
+    transform: scale(1.32, 1.85);
+    opacity: 0;
+  }
+}
+
+/* Six icons, 92px apart: the conveyor steps one tile every 10% and holds
+   for the next 10%, so the eye can read each discipline before it moves. */
+@keyframes usp-track {
+  0%,
+  10% {
+    transform: translateX(0);
+  }
+  16.667%,
+  26.667% {
+    transform: translateX(-92px);
+  }
+  33.333%,
+  43.333% {
+    transform: translateX(-184px);
+  }
+  50%,
+  60% {
+    transform: translateX(-276px);
+  }
+  66.667%,
+  76.667% {
+    transform: translateX(-368px);
+  }
+  83.333%,
+  93.333% {
+    transform: translateX(-460px);
+  }
+  100% {
+    transform: translateX(-552px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root .anim {
+    animation: none !important;
+  }
+
+  .root [data-bf-enter] {
+    transition: none !important;
+  }
+}

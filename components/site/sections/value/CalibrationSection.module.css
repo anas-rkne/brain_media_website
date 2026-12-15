@@ -1,0 +1,562 @@
+/* The Calibration Grid — five services set as a Swiss typographic poster.
+   Out of register, the lines sit shifted and tilted over outlined ghost
+   plates; pulled into register, they lock onto strict columns — step, name,
+   reading, cross — inside a solid yellow field. The aligned poster is the
+   natural layout; GSAP only misregisters it with fixed offsets, then scrubs
+   it home. Flat ink on flat colour: no shadows, no rounding, no glow. */
+
+.value {
+  --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+
+  position: relative;
+  overflow-x: clip;
+  padding-block: clamp(96px, 12vh, 160px) clamp(72px, 10vh, 120px);
+  background-color: #060606;
+  color: var(--bm-ink);
+  font-family: var(--bm-body);
+}
+
+/* Subtle blueprint grid, faded at both ends so the section never terminates
+   on a hard ruled edge against its neighbours. */
+.value::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 72px 72px;
+  background-position: 50% 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2 * var(--bm-gutter), var(--bm-container));
+  margin-inline: auto;
+}
+
+/* ---------------- heading ---------------- */
+
+.heading {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 24px);
+  margin-block-start: clamp(48px, 8vh, 88px);
+}
+
+.title {
+  grid-column: 1 / span 9;
+  margin: 0;
+  font-family: var(--bm-display);
+  font-size: clamp(34px, 4.4vw, 68px);
+  font-weight: 700;
+  line-height: 0.99;
+  letter-spacing: -0.03em;
+  color: var(--bm-ink);
+  text-wrap: balance;
+}
+
+html[lang='ar'] .title {
+  font-size: clamp(30px, 4vw, 58px);
+  line-height: 1.24;
+  letter-spacing: 0;
+}
+
+.accent {
+  color: var(--bm-yellow);
+}
+
+/* ---------------- stage ---------------- */
+
+.stage {
+  position: relative;
+  margin-block-start: clamp(40px, 6vh, 72px);
+}
+
+/* ---------------- register readout ---------------- */
+
+.telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 12px;
+  border-block-start: 1px solid var(--bm-line);
+  border-block-end: 1px solid var(--bm-line-soft);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bm-muted);
+}
+
+.telemetryStatus {
+  display: block;
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.statusBefore,
+.statusAfter {
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+}
+
+.statusBefore {
+  display: none;
+  color: var(--bm-muted-2);
+}
+
+.statusAfter {
+  display: inline-flex;
+  color: var(--bm-yellow);
+}
+
+.statusMark {
+  flex: 0 0 auto;
+  inline-size: 7px;
+  block-size: 7px;
+  border: 1px solid currentColor;
+}
+
+.telemetryTol {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.tolLabel {
+  color: var(--bm-muted-2);
+}
+
+.tolValue {
+  color: #ededed;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+}
+
+.tolUnit {
+  color: var(--bm-muted-2);
+}
+
+html[lang='ar'] .telemetry {
+  font-family: var(--bm-body);
+  font-size: 11.5px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Cross-fading states share one cell, but only once GSAP has taken over.
+   Without it the resolved status is simply the one on the page. */
+.isAnimated .telemetryStatus {
+  display: grid;
+}
+
+.isAnimated .statusBefore,
+.isAnimated .statusAfter {
+  grid-area: 1 / 1;
+}
+
+.isAnimated .statusBefore {
+  display: inline-flex;
+}
+
+.isAnimated .statusAfter {
+  opacity: 0;
+}
+
+/* ---------------- the poster ---------------- */
+
+.poster {
+  margin: clamp(22px, 3vh, 34px) 0 0;
+}
+
+.frame {
+  position: relative;
+  border: 1px solid rgba(7, 7, 7, 0.35);
+  background: var(--bm-yellow);
+  color: #070707;
+}
+
+/* Registration crosses in the four corners of the sheet. */
+.cornerMark,
+.regMark {
+  position: absolute;
+  inline-size: 13px;
+  block-size: 13px;
+  color: rgba(7, 7, 7, 0.5);
+  pointer-events: none;
+}
+
+.cornerMark::before,
+.regMark::before,
+.cornerMark::after,
+.regMark::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  background: currentColor;
+  translate: -50% -50%;
+}
+
+.cornerMark::before,
+.regMark::before {
+  inline-size: 100%;
+  block-size: 1px;
+}
+
+.cornerMark::after,
+.regMark::after {
+  inline-size: 1px;
+  block-size: 100%;
+}
+
+.cTL {
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+}
+
+.cTR {
+  inset-block-start: 12px;
+  inset-inline-end: 12px;
+}
+
+.cBL {
+  inset-block-end: 12px;
+  inset-inline-start: 12px;
+}
+
+.cBR {
+  inset-block-end: 12px;
+  inset-inline-end: 12px;
+}
+
+/* ---------------- the lines ---------------- */
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) minmax(180px, 300px) 32px;
+  grid-template-areas: 'step name desc reg';
+  align-items: stretch;
+  padding-inline: clamp(18px, 3vw, 44px);
+  border-block-end: 1px solid rgba(7, 7, 7, 0.18);
+}
+
+.rows .row:last-child {
+  border-block-end: 0;
+}
+
+/* The step column rule runs unbroken through every row — the grid made
+   visible. Its segments only line up once the rows are in register. */
+.rowStep {
+  grid-area: step;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline-end: 10px;
+  border-inline-end: 1px solid rgba(7, 7, 7, 0.18);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: rgba(7, 7, 7, 0.55);
+  direction: ltr;
+}
+
+.linkCell {
+  grid-area: name;
+  align-self: center;
+  min-inline-size: 0;
+  padding-inline-start: clamp(16px, 2vw, 28px);
+  padding-block: clamp(16px, 2.4vw, 26px);
+}
+
+.nameWrap {
+  position: relative;
+}
+
+.linkName {
+  margin: 0;
+  font-family: var(--bm-display);
+  font-size: clamp(24px, 3.2vw, 42px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #070707;
+}
+
+/* The misregistered plate: the same word, outlined, sitting off its solid. */
+.ghostEcho {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(7, 7, 7, 0.4);
+  opacity: 0;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+html[lang='ar'] .linkName {
+  font-size: clamp(23px, 3.2vw, 40px);
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+.rowDesc {
+  grid-area: desc;
+  align-self: center;
+  margin: 0;
+  max-inline-size: 30ch;
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(7, 7, 7, 0.62);
+}
+
+html[lang='ar'] .rowDesc {
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.regCell {
+  grid-area: reg;
+  align-self: center;
+  justify-self: center;
+}
+
+.regMark {
+  position: relative;
+  display: block;
+  inline-size: 11px;
+  block-size: 11px;
+  color: rgba(7, 7, 7, 0.7);
+}
+
+.isAnimated .row {
+  will-change: transform;
+}
+
+/* ---------------- caption ---------------- */
+
+.caption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: clamp(16px, 1.8vw, 22px) 0 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bm-muted);
+}
+
+.caption::before {
+  content: '';
+  flex: 0 0 auto;
+  inline-size: 22px;
+  block-size: 1px;
+  background: var(--bm-yellow);
+}
+
+html[lang='ar'] .caption {
+  font-family: var(--bm-body);
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---------------- argument copy ---------------- */
+
+.copy {
+  display: grid;
+  row-gap: clamp(22px, 2.6vw, 32px);
+  max-inline-size: 640px;
+  margin-block-start: clamp(28px, 4vh, 44px);
+}
+
+.copyBlock {
+  min-inline-size: 0;
+}
+
+.kicker {
+  margin: 0 0 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bm-muted-2);
+}
+
+.kickerAfter {
+  color: var(--bm-yellow);
+}
+
+.copyTitle {
+  margin: 0;
+  font-family: var(--bm-display);
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  color: var(--bm-muted);
+  text-wrap: balance;
+}
+
+.copyLine {
+  margin: 10px 0 0;
+  max-inline-size: 52ch;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--bm-muted-2);
+}
+
+/* The resolved side carries the weight. */
+.copyBlock:last-child .copyTitle {
+  color: var(--bm-ink);
+}
+
+.copyBlock:last-child .copyLine {
+  color: var(--bm-muted);
+}
+
+html[lang='ar'] .kicker {
+  font-family: var(--bm-body);
+  font-size: 11.5px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[lang='ar'] .copyTitle {
+  font-size: clamp(20px, 2.2vw, 27px);
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+html[lang='ar'] .copyLine {
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* The two readings share one cell only while the scroll drives the swap. */
+.isAnimated .copy {
+  row-gap: 0;
+}
+
+.isAnimated .copyBlock {
+  grid-area: 1 / 1;
+}
+
+.isAnimated .copyBlock:last-child {
+  opacity: 0;
+}
+
+/* ---------------- closing line ---------------- */
+
+.quote {
+  max-inline-size: 28ch;
+  margin: clamp(56px, 8vh, 96px) 0 0;
+  padding-inline-start: clamp(16px, 2vw, 28px);
+  border-inline-start: 2px solid var(--bm-yellow);
+  font-family: var(--bm-display);
+  font-size: clamp(26px, 3.2vw, 46px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--bm-ink);
+  text-wrap: balance;
+}
+
+html[lang='ar'] .quote {
+  font-size: clamp(24px, 3vw, 42px);
+  line-height: 1.36;
+  letter-spacing: 0;
+}
+
+/* ---------------- compact ---------------- */
+
+@media (max-width: 1023.98px) {
+  .row {
+    grid-template-columns: 46px minmax(0, 1fr) 24px;
+    grid-template-areas:
+      'step name reg'
+      'step desc reg';
+    column-gap: 0;
+    padding-inline: 18px;
+  }
+
+  .linkCell {
+    padding-inline-start: 16px;
+    padding-block: 18px 2px;
+  }
+
+  .rowDesc {
+    padding-inline-start: 16px;
+    padding-block-end: 18px;
+    max-inline-size: none;
+  }
+
+  .regCell {
+    align-self: start;
+    margin-block-start: 24px;
+  }
+
+  /* No flight on small screens, so no second reading: the resolved copy
+     follows the poster. */
+  .copyBefore {
+    display: none;
+  }
+
+  .copy {
+    margin-block-start: clamp(24px, 4vw, 36px);
+  }
+}
+
+@media (max-width: 639.98px) {
+  .telemetry {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .rowStep {
+    font-size: 10px;
+  }
+
+  .linkName {
+    font-size: 21px;
+  }
+
+  html[lang='ar'] .linkName {
+    font-size: 20px;
+  }
+
+  .copyLine {
+    font-size: 13px;
+  }
+
+  .quote {
+    max-inline-size: none;
+  }
+}

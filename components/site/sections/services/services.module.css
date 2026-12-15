@@ -1,0 +1,481 @@
+/* ------------------------------------------------------------------ */
+/* Services — the Brain Media mark at the centre of a circuit board,    */
+/* five station cards wired back to it by orthogonal traces.           */
+/* ------------------------------------------------------------------ */
+
+.services {
+  --node-edge: rgba(238, 238, 238, 0.08);
+  --node-fill: var(--bm-bg-2);
+  --node-edge-hot: rgba(240, 197, 25, 0.32);
+  --chamfer: 20px;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo,
+    Consolas, monospace;
+
+  position: relative;
+  padding-block: var(--bm-section-y);
+  /* the section is the page: no band, no gradient, no seam */
+  background: var(--bm-bg);
+  color: var(--bm-ink);
+  font-family: var(--bm-body);
+  overflow: hidden;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2 * var(--bm-gutter), var(--bm-container));
+  margin-inline: auto;
+}
+
+/* ---------------- heading ---------------- */
+
+.heading {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 24px);
+  margin-block-start: var(--bm-section-head-gap);
+  align-items: end;
+}
+
+.title {
+  grid-column: 1 / span 7;
+  margin: 0;
+  font-family: var(--bm-display);
+  font-size: var(--bm-h2);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--bm-ink);
+  text-wrap: balance;
+}
+
+html[lang='ar'] .title {
+  font-size: var(--bm-h2-ar);
+  line-height: 1.32;
+  letter-spacing: 0;
+}
+
+.accent {
+  color: var(--bm-yellow);
+}
+
+.lead {
+  grid-column: 9 / span 4;
+  margin: 0;
+  font-size: var(--bm-lead);
+  line-height: 1.65;
+  color: var(--bm-muted);
+  text-wrap: pretty;
+}
+
+html[lang='ar'] .lead {
+  line-height: 1.8;
+}
+
+/* ---------------- stage ---------------- */
+
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto auto auto;
+  row-gap: clamp(22px, 2.6vw, 38px);
+  column-gap: clamp(14px, 1.6vw, 22px);
+  margin-block-start: clamp(52px, 7vh, 84px);
+  padding-block: 44px 0;
+  isolation: isolate;
+}
+
+/* the mark owns the middle row, so the air above and below is one value */
+.processor {
+  position: relative;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  justify-self: center;
+  inline-size: min(22%, 290px);
+  aspect-ratio: 1 / 1;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ring {
+  position: absolute;
+  inset: 6%;
+  color: var(--bm-yellow);
+  pointer-events: none;
+}
+
+.ring svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+.ringA {
+  animation: ring-cw 70s linear infinite;
+}
+
+.ringB {
+  animation: ring-ccw 110s linear infinite;
+}
+
+@keyframes ring-cw {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ring-ccw {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+/* the brand mark sits inside the ring: line art, so it is inset further than
+   the ring itself to keep a clear band of air between the two */
+.mark {
+  position: absolute;
+  inset: 14%;
+  inline-size: 72%;
+  block-size: 72%;
+  z-index: 1;
+  overflow: visible;
+}
+
+.markInk {
+  fill: var(--bm-yellow);
+  filter: drop-shadow(0 0 9px rgba(240, 197, 25, 0.42))
+    drop-shadow(0 0 26px rgba(240, 197, 25, 0.16));
+}
+
+/* ---------------- traces ---------------- */
+
+.wires {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  z-index: 2;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.wireBase {
+  fill: none;
+  stroke: rgba(238, 238, 238, 0.1);
+  stroke-width: 1;
+}
+
+.wirePulse {
+  fill: none;
+  stroke: var(--bm-yellow);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-dasharray: 12 100;
+  animation: wire-run 4s linear infinite;
+  animation-delay: calc(var(--k) * 0.8s);
+}
+
+@keyframes wire-run {
+  from {
+    stroke-dashoffset: 12;
+  }
+  to {
+    stroke-dashoffset: -88;
+  }
+}
+
+.dotCore {
+  fill: var(--bm-yellow);
+}
+
+.dotHalo {
+  fill: var(--bm-yellow);
+  opacity: 0.16;
+}
+
+/* ---------------- station cards ---------------- */
+
+.node {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  padding: clamp(16px, 1.5vw, 22px) clamp(16px, 1.5vw, 22px)
+    clamp(14px, 1.3vw, 18px);
+
+  /* the element itself is the hairline: a 1px edge, then a fill laid over it */
+  background: var(--node-edge);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--chamfer)) 0,
+    100% var(--chamfer),
+    100% 100%,
+    0 100%
+  );
+
+  transition: background-color 0.35s var(--bm-ease);
+}
+
+.node::before,
+.node::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: 0;
+  pointer-events: none;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--chamfer) + 1px) 0,
+    100% calc(var(--chamfer) - 1px),
+    100% 100%,
+    0 100%
+  );
+}
+
+.node::before {
+  background: var(--node-fill);
+}
+
+.node::after {
+  background: linear-gradient(
+    158deg,
+    rgba(240, 197, 25, 0.13),
+    rgba(240, 197, 25, 0) 62%
+  );
+  opacity: 0;
+  transition: opacity 0.35s var(--bm-ease);
+}
+
+.node > * {
+  position: relative;
+  z-index: 1;
+}
+
+.node:hover {
+  --node-edge: var(--node-edge-hot);
+}
+
+.node:hover::after {
+  opacity: 1;
+}
+
+.nodeCorner {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 11px;
+  inset-inline-start: 11px;
+  inline-size: 3px;
+  block-size: 3px;
+  background: var(--bm-yellow);
+  opacity: 0.35;
+  transition: opacity 0.35s var(--bm-ease);
+}
+
+.node:hover .nodeCorner {
+  opacity: 1;
+}
+
+/* placement — a mirrored composition in both directions */
+.node[data-node='1'] {
+  grid-column: 1 / span 4;
+  grid-row: 1;
+}
+
+.node[data-node='2'] {
+  grid-column: 9 / span 4;
+  grid-row: 1;
+}
+
+.node[data-node='3'] {
+  grid-column: 1 / span 4;
+  grid-row: 3;
+}
+
+.node[data-node='4'] {
+  grid-column: 5 / span 4;
+  grid-row: 3;
+}
+
+.node[data-node='5'] {
+  grid-column: 9 / span 4;
+  grid-row: 3;
+}
+
+.nodeTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: clamp(14px, 1.4vw, 20px);
+}
+
+.nodeStep {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+  /* the index steps back so the yellow title is the only bright mark */
+  color: var(--bm-muted);
+}
+
+.nodeIcon {
+  display: flex;
+  color: var(--bm-muted-2);
+  transition: color 0.35s var(--bm-ease);
+}
+
+.nodeIcon svg {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.node:hover .nodeIcon {
+  color: var(--bm-yellow);
+}
+
+.nodeName {
+  margin: 0 0 8px;
+  font-family: var(--bm-display);
+  font-size: clamp(16px, 1.25vw, 19px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--bm-yellow);
+  text-wrap: balance;
+}
+
+html[lang='ar'] .nodeName {
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.nodeSummary {
+  margin: 0 0 clamp(14px, 1.4vw, 18px);
+  font-size: var(--bm-body-sm);
+  line-height: 1.65;
+  color: var(--bm-muted);
+  text-wrap: pretty;
+}
+
+html[lang='ar'] .nodeSummary {
+  line-height: 1.85;
+}
+
+.nodeIncludes {
+  margin: auto 0 0;
+  padding-block-start: 14px;
+  border-block-start: 1px solid var(--bm-line-soft);
+  font-family: var(--mono);
+  font-size: var(--bm-small);
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+  color: var(--bm-muted);
+}
+
+html[lang='ar'] .nodeIncludes {
+  font-size: var(--bm-small);
+  line-height: 1.95;
+}
+
+.visuallyHidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------------- closing note ---------------- */
+
+.note {
+  max-inline-size: 26ch;
+  margin: clamp(64px, 10vh, 120px) auto 0;
+  padding-block-start: clamp(28px, 4vh, 44px);
+  border-block-start: 1px solid var(--bm-line);
+  font-family: var(--bm-display);
+  font-size: clamp(24px, 3.2vw, 48px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--bm-ink);
+  text-align: center;
+  text-wrap: balance;
+}
+
+html[lang='ar'] .note {
+  line-height: 1.38;
+  letter-spacing: 0;
+}
+
+/* ---------------- responsive ---------------- */
+
+@media (max-width: 1023px) {
+  .title,
+  .lead {
+    grid-column: 1 / -1;
+  }
+
+  .lead {
+    margin-block-start: 24px;
+  }
+
+  .stage {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-block-size: 0;
+    padding-block: 0;
+    margin-block-start: clamp(40px, 7vh, 64px);
+  }
+
+  .processor {
+    position: relative;
+    inset: auto;
+    margin: clamp(8px, 3vw, 20px) auto clamp(30px, 6vw, 44px);
+    inline-size: min(60vw, 250px);
+    block-size: min(60vw, 250px);
+  }
+
+  .wires {
+    display: none;
+  }
+
+  .node {
+    inline-size: 100%;
+    --chamfer: 16px;
+  }
+
+  .node[data-node] {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ringA,
+  .ringB,
+  .wirePulse {
+    animation: none;
+  }
+
+  .wirePulse {
+    stroke-dasharray: none;
+    opacity: 0.5;
+  }
+
+  .node,
+  .node::after,
+  .nodeCorner,
+  .nodeIcon {
+    transition: none;
+  }
+}

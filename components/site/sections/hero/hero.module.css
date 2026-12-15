@@ -1,0 +1,516 @@
+/* Hero — dark editorial opening scene. All positioning is logical so the
+   Arabic (RTL) layout mirrors without duplicate rules. */
+
+.hero {
+  --floor-bar-h: clamp(72px, 7vw, 100px);
+  --floor-inset: clamp(16px, 2.6vh, 30px);
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: calc(100svh / var(--z, 1));
+  overflow: clip;
+  padding-block: calc(var(--bm-header-h) + clamp(28px, 5.5vh, 64px))
+    calc(var(--floor-bar-h) + var(--floor-inset) + clamp(10px, 1.8vh, 20px));
+  color: var(--bm-ink);
+  background: var(--bm-bg);
+  font-family: var(--bm-body);
+}
+
+/* Faint plotter grid behind the composition. */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--bm-line-soft) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bm-line-soft) 1px, transparent 1px);
+  background-size: 120px 120px;
+  mask-image: radial-gradient(80% 70% at 60% 35%, #000 0%, transparent 78%);
+  opacity: 0.5;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.inner {
+  /* Deliberately not positioned: the hero floor is a child of this grid but
+     must anchor to .hero so it can sit on the scene's bottom edge. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: clamp(24px, 3.4vw, 64px);
+  width: min(100% - 2 * var(--bm-gutter), var(--bm-container));
+  margin-inline: auto;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: var(--bm-eyebrow-size);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--bm-muted);
+}
+
+.eyebrow::before {
+  content: '';
+  inline-size: 30px;
+  block-size: 2px;
+  background: var(--bm-yellow);
+  border-radius: 2px;
+}
+
+html[lang='ar'] .eyebrow {
+  letter-spacing: 0;
+  font-size: var(--bm-eyebrow-size);
+  font-family: var(--bm-font-ar-body);
+}
+
+.title {
+  inline-size: 100%;
+  margin: clamp(18px, 2.6vh, 30px) 0 0;
+  font-family: var(--bm-display);
+  font-size: clamp(44px, 6.6vw, 96px);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--bm-ink);
+  text-wrap: balance;
+}
+
+html[lang='ar'] .title {
+  font-size: clamp(40px, 6vw, 86px);
+  line-height: 1.14;
+  letter-spacing: 0;
+  font-weight: 700;
+}
+
+.line {
+  display: block;
+  will-change: transform, opacity;
+  animation: bm-rise 0.95s var(--bm-ease) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 120ms);
+}
+
+.lineAccent {
+  color: var(--bm-yellow);
+}
+
+.description {
+  max-inline-size: 44ch;
+  margin: clamp(20px, 3vh, 30px) 0 0;
+  font-size: clamp(16px, 1.15vw, 19px);
+  line-height: 1.62;
+  color: var(--bm-muted);
+  text-wrap: pretty;
+}
+
+html[lang='ar'] .description {
+  max-inline-size: 40ch;
+  line-height: 1.8;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-block-start: clamp(26px, 4vh, 40px);
+}
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 54px;
+  padding-inline: 26px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform 0.45s var(--bm-ease),
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--bm-yellow);
+  outline-offset: 4px;
+}
+
+.primary {
+  composes: button;
+  background: var(--bm-yellow);
+  color: var(--bm-on-yellow);
+}
+
+.primary:hover {
+  transform: translateY(-2px);
+  background: var(--bm-yellow-soft);
+}
+
+.secondary {
+  composes: button;
+  border: 1px solid var(--bm-line);
+  color: var(--bm-ink);
+}
+
+.secondary:hover {
+  transform: translateY(-2px);
+  border-color: var(--bm-yellow);
+  color: var(--bm-yellow);
+}
+
+.icon {
+  inline-size: 20px;
+  block-size: 20px;
+  flex: none;
+}
+
+.arrow {
+  inline-size: 17px;
+  block-size: 17px;
+  flex: none;
+  transition: transform 0.45s var(--bm-ease);
+}
+
+.primary:hover .arrow {
+  transform: translateX(3px);
+}
+
+html[lang='ar'] .arrow,
+[dir='rtl'] .arrow {
+  transform: scaleX(-1);
+}
+
+html[lang='ar'] .primary:hover .arrow,
+[dir='rtl'] .primary:hover .arrow {
+  transform: scaleX(-1) translateX(-3px);
+}
+
+/* ---------------- media ---------------- */
+
+.media {
+  position: relative;
+  justify-self: end;
+  /* 🔥 ضبط الحجم ليكون كبيراً وطاغياً لكن متوازن */
+  inline-size: 100%;
+  max-inline-size: 800px; 
+  aspect-ratio: 658 / 911;
+  min-inline-size: 0;
+  
+  /* 🔥 إزاحة أقل لتجنب القص الزائد */
+  margin-block-end: -5svh;
+  margin-inline-end: 0;
+}
+
+/* 🔥 إخفاء التوهج الأصفر */
+.mediaGlow {
+  display: none;
+}
+
+/* 🔥 إخفاء الإطار الدائري */
+.mediaFrame {
+  display: none;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  mix-blend-mode: screen;
+  animation: bm-fade 1.6s var(--bm-ease-soft) 0.35s both;
+}
+
+/* ---------------- hero floor ---------------- */
+
+/* Yellow stadium that closes the scene. The ticker lives inside it, and on
+   desktop it sits absolutely so it passes in front of the 3D object. */
+.floor {
+  position: absolute;
+  inset-block-end: var(--floor-inset);
+  inset-inline: 0;
+  z-index: 3;
+  inline-size: min(100% - 2 * var(--bm-gutter), var(--bm-container));
+  margin-inline: auto;
+  pointer-events: none;
+}
+
+.floorBar {
+  position: relative;
+  block-size: var(--floor-bar-h);
+  border-radius: 999px;
+  background: var(--bm-yellow);
+  box-shadow:
+    0 30px 70px -32px color-mix(in srgb, var(--bm-yellow) 60%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  animation: floor-rise 1.05s var(--bm-ease) 0.5s both;
+}
+
+.floorViewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 40px,
+    #000 calc(100% - 40px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 40px,
+    #000 calc(100% - 40px),
+    transparent 100%
+  );
+}
+
+.floorRail {
+  display: flex;
+  block-size: 100%;
+  inline-size: max-content;
+  animation: floor-marquee 70s linear infinite;
+  will-change: transform;
+}
+
+/* In Arabic the ticker drifts with the reading direction. */
+html[lang='ar'] .floorRail {
+  animation-direction: reverse;
+}
+
+.floorGroup {
+  display: flex;
+  flex: none;
+  align-items: center;
+  block-size: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.floorItem {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  color: var(--bm-on-yellow);
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.floorItem::after {
+  content: '';
+  flex: none;
+  inline-size: 3px;
+  block-size: 3px;
+  margin-inline: clamp(20px, 2vw, 34px);
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.32;
+}
+
+.floorIcon {
+  flex: none;
+  inline-size: clamp(18px, 1.5vw, 22px);
+  block-size: clamp(18px, 1.5vw, 22px);
+  color: currentColor;
+}
+
+html[lang='ar'] .floorItem {
+  gap: 8px;
+  font-family: var(--bm-font-ar-body);
+  font-size: clamp(12.5px, 1.05vw, 14.5px);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---------------- responsive ---------------- */
+
+@media (max-width: 1023px) {
+  .hero {
+    --floor-bar-h: clamp(58px, 9vw, 84px);
+
+    min-height: auto;
+    padding-block-end: clamp(20px, 4vw, 32px);
+  }
+
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(24px, 5vh, 44px);
+  }
+
+  .media {
+    inline-size: min(82%, 400px);
+    max-inline-size: none;
+    aspect-ratio: 1 / 1.02;
+    order: -1;
+    margin-block-start: 8px;
+    margin-block-end: 0;
+    margin-inline-end: 0;
+    justify-self: center;
+  }
+
+  /* The floor joins the flow once the layout stacks, directly beneath the
+     3D object and above the heading, so it can never cover the CTA. The
+     negative offset cancels the grid gap and tucks the bar into the base of
+     the model, the way it overlaps the scene on desktop. */
+  .floor {
+    position: relative;
+    inset: auto;
+    z-index: 3;
+    order: -1;
+    align-self: start;
+    inline-size: 100%;
+    margin-block-start: calc(
+      -1 * clamp(24px, 5vh, 44px) - clamp(6px, 1.6vw, 12px)
+    );
+  }
+}
+
+@media (max-width: 639px) {
+  .title {
+    font-size: clamp(40px, 11.5vw, 58px);
+  }
+
+  html[lang='ar'] .title {
+    font-size: clamp(36px, 10.2vw, 52px);
+  }
+
+  .media {
+    inline-size: min(94%, 340px);
+    aspect-ratio: 1 / 0.92;
+  }
+
+  .actions {
+    inline-size: 100%;
+  }
+
+  .primary,
+  .secondary {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .hero {
+    --floor-bar-h: 56px;
+  }
+
+  .floorItem {
+    gap: 8px;
+    font-size: 11.5px;
+  }
+
+  .floorItem::after {
+    margin-inline: 16px;
+  }
+
+  .floorIcon {
+    inline-size: 17px;
+    block-size: 17px;
+  }
+
+  .floorViewport {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 24px,
+      #000 calc(100% - 24px),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 24px,
+      #000 calc(100% - 24px),
+      transparent 100%
+    );
+  }
+}
+
+/* ---------------- motion ---------------- */
+
+@keyframes bm-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.42em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bm-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes floor-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scaleX(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scaleX(1);
+  }
+}
+
+@keyframes floor-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line,
+  .canvas,
+  .floorBar,
+  .floorRail {
+    animation: none;
+  }
+
+  .button,
+  .arrow {
+    transition: none;
+  }
+
+  .primary:hover,
+  .secondary:hover {
+    transform: none;
+  }
+}
