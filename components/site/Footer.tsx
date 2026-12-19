@@ -72,6 +72,7 @@ export default function Footer({
   /* Section hashes belong to the home page. On the archive and the case pages
      they have to travel back through it; "Work" goes to the archive itself. */
   const resolveHref = (href: string) => {
+    if (href.startsWith('/')) return `/${locale}${href}`;
     if (isHome || href === '#top') return href;
     if (href === '#work') return `${home}/work`;
     return `${home}${href}`;
@@ -222,6 +223,12 @@ export default function Footer({
         <div className={styles.bas}>
           <div className={styles.basLeft}>
             <span className={styles.rights}>{footer.rights}</span>
+            <a className={styles.legalLink} href={`/${locale}/privacy`}>
+              {footer.privacy}
+            </a>
+            <a className={styles.legalLink} href={`/${locale}/terms`}>
+              {footer.terms}
+            </a>
             <div className={styles.lang} role="group" aria-label={dict.nav.language}>
               <a
                 className={locale === 'en' ? styles.langActive : styles.langLink}

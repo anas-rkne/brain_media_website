@@ -333,17 +333,20 @@ html[dir='rtl'] .card:hover .cardArrow {
   gap: 6px;
 }
 
-.langLink {
+.langLink,
+.legalLink {
   color: var(--bm-muted);
   text-decoration: none;
   transition: color 0.3s var(--bm-ease);
 }
 
-.langLink:hover {
+.langLink:hover,
+.legalLink:hover {
   color: var(--bm-yellow);
 }
 
 .langLink:focus-visible,
+.legalLink:focus-visible,
 .toTop:focus-visible {
   border-radius: 3px;
   outline: 2px solid var(--bm-yellow);

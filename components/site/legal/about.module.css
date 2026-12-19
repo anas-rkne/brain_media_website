@@ -1,0 +1,407 @@
+/* ------------------------------------------------------------------ */
+/* About Us — editorial story page.                                   */
+/* Dark canvas, statement title, sticky brain-mark rail, and the       */
+/* connected five-stage system card below the narrative.               */
+/* ------------------------------------------------------------------ */
+
+.page {
+  position: relative;
+  min-height: 100svh;
+  padding-block-start: calc(var(--bm-header-h) + clamp(48px, 6.5vw, 96px));
+  padding-block-end: clamp(72px, 8vw, 128px);
+  color: var(--bm-ink);
+  background:
+    radial-gradient(58% 34% at 82% 4%, rgba(240, 197, 25, 0.075), transparent 72%),
+    var(--bm-bg);
+  font-family: var(--bm-body);
+}
+
+.container {
+  width: min(100% - 2 * var(--bm-gutter), 1240px);
+  margin-inline: auto;
+}
+
+/* Hero ------------------------------------------------------------- */
+
+.hero {
+  padding-block-start: 15px;
+  border-block-start: 1px solid var(--bm-line);
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.eyebrow,
+.brandTag,
+.systemEyebrow {
+  margin: 0;
+  color: var(--bm-muted);
+  font-size: var(--bm-eyebrow-size);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+html[lang='ar'] .eyebrow,
+html[lang='ar'] .systemEyebrow {
+  letter-spacing: 0;
+  font-family: var(--bm-font-ar-body);
+}
+
+.brandTag {
+  color: var(--bm-yellow);
+  letter-spacing: 0.12em;
+}
+
+.title {
+  margin: clamp(24px, 3.2vw, 46px) 0 0;
+  max-inline-size: 19ch;
+  font-family: var(--bm-display);
+  font-size: clamp(44px, 7.2vw, 102px);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  color: var(--bm-ink);
+  text-wrap: balance;
+}
+
+html[lang='ar'] .title {
+  max-inline-size: 18ch;
+  font-size: clamp(40px, 6.6vw, 90px);
+  line-height: 1.2;
+  letter-spacing: 0;
+  font-weight: 700;
+}
+
+.titleAccent {
+  color: var(--bm-yellow);
+}
+
+/* Story ------------------------------------------------------------ */
+
+.storyLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 210px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(32px, 6.4vw, 104px);
+  margin-block-start: clamp(44px, 5.4vw, 82px);
+}
+
+.aside {
+  position: sticky;
+  top: calc(var(--bm-header-h) + 32px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.asideMark {
+  inline-size: clamp(40px, 3.6vw, 54px);
+  block-size: auto;
+  color: var(--bm-yellow);
+  margin-block-end: 6px;
+}
+
+.asideBrand {
+  margin: 0;
+  color: var(--bm-ink);
+  font-family: var(--bm-display);
+  font-size: clamp(18px, 1.4vw, 22px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.asideRule {
+  inline-size: 34px;
+  block-size: 2px;
+  background: var(--bm-yellow);
+  border-radius: 2px;
+}
+
+.asideMeta {
+  margin: 2px 0 0;
+  max-inline-size: 18ch;
+  color: var(--bm-muted-2);
+  font-size: 12.5px;
+  line-height: 1.65;
+  letter-spacing: 0.02em;
+}
+
+html[lang='ar'] .asideMeta {
+  letter-spacing: 0;
+  line-height: 1.8;
+  font-size: 13px;
+}
+
+.story {
+  min-width: 0;
+  max-inline-size: 78ch;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 1.8vw, 24px);
+}
+
+.paragraphLead,
+.paragraph {
+  margin: 0;
+  color: var(--bm-muted);
+  font-size: clamp(16px, 0.95rem + 0.25vw, 18.5px);
+  line-height: 1.85;
+  text-wrap: pretty;
+}
+
+.paragraphLead {
+  color: var(--bm-ink);
+  font-size: clamp(18px, 1.05rem + 0.35vw, 21px);
+  line-height: 1.75;
+}
+
+html[lang='ar'] .paragraphLead {
+  line-height: 1.95;
+}
+
+html[lang='ar'] .paragraph {
+  line-height: 2;
+}
+
+.strong {
+  color: var(--bm-ink);
+  font-weight: 600;
+}
+
+.highlight {
+  margin: clamp(8px, 1.2vw, 16px) 0;
+  padding-inline-start: clamp(18px, 2vw, 28px);
+  border-inline-start: 2px solid var(--bm-yellow);
+  color: var(--bm-ink);
+  font-family: var(--bm-display);
+  font-size: clamp(21px, 1.1rem + 0.9vw, 30px);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+html[lang='ar'] .highlight {
+  font-family: var(--bm-display);
+  font-size: clamp(20px, 1.05rem + 0.8vw, 28px);
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+
+.signature {
+  margin: clamp(8px, 1.4vw, 18px) 0 0;
+  color: var(--bm-yellow);
+  font-family: var(--bm-display);
+  font-size: clamp(17px, 1rem + 0.4vw, 22px);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+}
+
+html[lang='ar'] .signature {
+  letter-spacing: 0;
+  line-height: 1.7;
+}
+
+/* Integrated system ------------------------------------------------ */
+
+.system {
+  margin-block-start: clamp(72px, 8vw, 132px);
+  padding-block-start: clamp(40px, 5vw, 72px);
+  border-block-start: 1px solid var(--bm-line);
+}
+
+.systemHead {
+  max-inline-size: 52rem;
+}
+
+.systemEyebrow {
+  color: var(--bm-muted-2);
+}
+
+.systemTitle {
+  margin: clamp(16px, 2vw, 24px) 0 0;
+  color: var(--bm-ink);
+  font-family: var(--bm-display);
+  font-size: clamp(32px, 4.2vw, 58px);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+html[lang='ar'] .systemTitle {
+  font-size: clamp(30px, 3.8vw, 52px);
+  line-height: 1.32;
+  letter-spacing: 0;
+  font-weight: 700;
+}
+
+.systemLead {
+  margin: clamp(16px, 1.8vw, 24px) 0 0;
+  max-inline-size: 62ch;
+  color: var(--bm-muted);
+  font-size: clamp(15.5px, 0.9rem + 0.25vw, 18px);
+  line-height: 1.85;
+  text-wrap: pretty;
+}
+
+html[lang='ar'] .systemLead {
+  line-height: 2;
+}
+
+.steps {
+  --step-gap: clamp(20px, 2.4vw, 30px);
+  display: flex;
+  flex-direction: column;
+  margin: clamp(30px, 4vw, 56px) 0 0;
+  padding: clamp(8px, 1vw, 14px) clamp(18px, 3vw, 44px);
+  border: 1px solid var(--bm-line);
+  border-radius: 28px;
+  background:
+    linear-gradient(155deg, rgba(238, 238, 238, 0.05), transparent 52%),
+    var(--bm-bg-2);
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(14px, 2.2vw, 28px);
+  padding-block: var(--step-gap);
+}
+
+.step + .step {
+  border-block-start: 1px solid var(--bm-line-soft);
+}
+
+.stepNum {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  border: 1px solid rgba(240, 197, 25, 0.38);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--bm-bg-2) 88%, transparent);
+  color: var(--bm-yellow);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+/* Connector between the numbered nodes. */
+.step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 15.5px;
+  inset-block-start: calc(var(--step-gap) + 44px);
+  inset-block-end: calc(-1 * var(--step-gap) - 8px);
+  inline-size: 1px;
+  background: linear-gradient(
+    to bottom,
+    rgba(240, 197, 25, 0.45),
+    var(--bm-line-soft) 42%,
+    var(--bm-line-soft)
+  );
+}
+
+.stepBody {
+  min-width: 0;
+  padding-block-start: 1px;
+}
+
+.stepTitle {
+  margin: 0;
+  color: var(--bm-ink);
+  font-family: var(--bm-display);
+  font-size: clamp(19px, 1rem + 0.5vw, 25px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+html[lang='ar'] .stepTitle {
+  letter-spacing: 0;
+  font-weight: 700;
+}
+
+.stepText {
+  margin: 8px 0 0;
+  color: var(--bm-muted);
+  font-size: clamp(15px, 0.88rem + 0.2vw, 17px);
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+html[lang='ar'] .stepText {
+  line-height: 1.95;
+}
+
+/* Responsive ------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .storyLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .aside {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+  }
+
+  .asideMark {
+    inline-size: 34px;
+    margin-block-end: 0;
+  }
+
+  .asideRule {
+    display: none;
+  }
+
+  .asideMeta {
+    flex-basis: 100%;
+    max-inline-size: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .steps {
+    border-radius: 22px;
+    padding-inline: 16px;
+  }
+
+  .step {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .stepNum {
+    inline-size: 28px;
+    block-size: 28px;
+    font-size: 10px;
+  }
+
+  .step:not(:last-child)::before {
+    inset-inline-start: 13.5px;
+    inset-block-start: calc(var(--step-gap) + 38px);
+  }
+}

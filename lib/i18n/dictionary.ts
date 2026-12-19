@@ -206,6 +206,7 @@ export interface Dictionary {
     primary: string;
     services: string;
     work: string;
+    about: string;
     packages: string;
     faq: string;
     contact: string;
@@ -558,5 +559,8 @@ export interface Dictionary {
     rights: string;
     colophon: string;
     backToTop: string;
+    /** Bottom-bar links to the legal pages. */
+    privacy: string;
+    terms: string;
   };
 }

@@ -12,6 +12,7 @@ const ar: Dictionary = {
     primary: 'التنقل الرئيسي',
     services: 'الخدمات',
     work: 'أعمالنا',
+    about: 'من نحن',
     packages: 'الباقات',
     faq: 'الأسئلة',
     contact: 'تواصل',
@@ -675,6 +676,7 @@ const ar: Dictionary = {
     explore: [
       { label: 'الخدمات', href: '#services' },
       { label: 'أعمالنا', href: '#work' },
+      { label: 'من نحن', href: '/about' },
       { label: 'الباقات', href: '#packages' },
       { label: 'الأسئلة', href: '#faq' },
       { label: 'تواصل', href: '#contact' },
@@ -693,6 +695,8 @@ const ar: Dictionary = {
     rights: '© 2026 برين ميديا.',
     colophon: 'BRAIN MEDIA · ED. 2026',
     backToTop: 'للأعلى',
+    privacy: 'سياسة الخصوصية',
+    terms: 'الشروط والأحكام',
   },
 };
 

@@ -12,6 +12,7 @@ const en: Dictionary = {
     primary: 'Primary',
     services: 'Services',
     work: 'Work',
+    about: 'About',
     packages: 'Packages',
     faq: 'FAQ',
     contact: 'Contact',
@@ -682,6 +683,7 @@ const en: Dictionary = {
     explore: [
       { label: 'Services', href: '#services' },
       { label: 'Work', href: '#work' },
+      { label: 'About', href: '/about' },
       { label: 'Packages', href: '#packages' },
       { label: 'FAQ', href: '#faq' },
       { label: 'Contact', href: '#contact' },
@@ -700,6 +702,8 @@ const en: Dictionary = {
     rights: '© 2026 Brain Media.',
     colophon: 'BRAIN MEDIA · ED. 2026',
     backToTop: 'Back to top',
+    privacy: 'Privacy Policy',
+    terms: 'Terms & Conditions',
   },
 };
 

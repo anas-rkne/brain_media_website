@@ -99,12 +99,14 @@ export default function Header({ locale, nav, whatsappMessage }: HeaderProps) {
   const home = `/${locale}`;
   const isHome = pathname === home;
   const isWorkArea = pathname === `${home}/work` || pathname.startsWith(`${home}/work/`);
+  const isAbout = pathname === `${home}/about`;
   /* Sections live on the home page; from the archive they have to be reached
      through it, while on the home page a bare hash keeps the smooth scroll. */
   const sectionHref = (hash: string) => (isHome ? hash : `${home}${hash}`);
   const servicesHref = sectionHref('#services');
   const links = [
     { key: 'work', href: `${home}/work`, current: isWorkArea },
+    { key: 'about', href: `${home}/about`, current: isAbout },
     { key: 'faq', href: sectionHref('#faq'), current: false },
     { key: 'contact', href: sectionHref('#contact'), current: false },
   ] as const;
