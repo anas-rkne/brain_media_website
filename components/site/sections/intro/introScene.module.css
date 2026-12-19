@@ -850,12 +850,59 @@ html[lang='ar'] .metaValue {
 
 @media (max-width: 767px) {
   .stage {
-    padding-block: calc(var(--bm-header-h) + 34px) var(--bm-section-y-sm);
+    min-block-size: 0;
+    padding-block: var(--bm-section-y);
+  }
+
+  .poster {
+    gap: 20px;
+  }
+
+  .posterMain {
+    gap: 20px;
+    text-align: center;
   }
 
   .posterTitle {
     font-size: clamp(34px, 10vw, 50px);
     line-height: 1.02;
+    text-align: center;
+  }
+
+  .posterLead {
+    max-inline-size: 44ch;
+    margin: 14px auto 0;
+    text-align: center;
+  }
+
+  .posterAside {
+    justify-items: center;
+    gap: 16px;
+    padding-block-start: 18px;
+    text-align: center;
+  }
+
+  .posterNote {
+    max-inline-size: 44ch;
+    margin-inline: auto;
+  }
+
+  .posterNote::before {
+    margin-inline: auto;
+  }
+
+  .posterMeta {
+    justify-items: center;
+    gap: 10px;
+  }
+
+  .metaRow {
+    justify-items: center;
+  }
+
+  .metaValue {
+    max-inline-size: 42ch;
+    text-align: center;
   }
 }
 

@@ -295,6 +295,39 @@ html[lang='ar'] .primary:hover .arrow,
   }
 }
 
+/* ---------------- mobile consistency ---------------- */
+
+@media (max-width: 767px) {
+  .hero {
+    padding-block-end: var(--bm-section-y);
+  }
+
+  .content {
+    align-items: center;
+    margin-block-start: 22px;
+    text-align: center;
+  }
+
+  .eyebrow {
+    justify-content: center;
+  }
+
+  .title {
+    margin-block-start: 16px;
+    text-align: center;
+  }
+
+  .description {
+    margin: 16px auto 0;
+    text-align: center;
+  }
+
+  .actions {
+    justify-content: center;
+    margin-block-start: 22px;
+  }
+}
+
 /* ---------------- motion ---------------- */
 
 @keyframes bm-rise {

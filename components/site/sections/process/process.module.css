@@ -261,3 +261,25 @@ html[lang='ar'] .title {
     left: calc(50% + 517px);
   }
 }
+
+/* ---------------- mobile consistency ---------------- */
+
+@media (max-width: 767px) {
+  .inner {
+    gap: 16px;
+  }
+
+  .title,
+  .aside {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .aside {
+    max-inline-size: 44ch;
+  }
+
+  .root :global(.mt-12) {
+    margin-block-start: 28px;
+  }
+}

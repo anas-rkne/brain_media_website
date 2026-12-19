@@ -726,3 +726,23 @@ html[lang='ar'] .helperCta {
     transform: none;
   }
 }
+
+/* ---------------- mobile consistency ---------------- */
+
+@media (max-width: 767px) {
+  .tabs {
+    margin-block-start: 22px;
+  }
+
+  .panel {
+    margin-block-start: 22px;
+  }
+
+  .groupIntro {
+    margin-block-end: 22px;
+  }
+
+  .helper {
+    margin-block-start: 28px;
+  }
+}

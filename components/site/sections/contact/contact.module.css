@@ -384,3 +384,65 @@ html[lang='ar'] .rowValue {
     transform: scaleX(-1);
   }
 }
+
+/* ---------------- mobile consistency ---------------- */
+
+@media (max-width: 767px) {
+  .root {
+    padding-block: var(--bm-section-y-sm);
+  }
+
+  .grid {
+    row-gap: 28px;
+  }
+
+  .copy {
+    align-items: center;
+    text-align: center;
+  }
+
+  .eyebrow {
+    justify-content: center;
+    margin-block-end: 14px;
+  }
+
+  .title,
+  .lead {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .lead {
+    max-inline-size: 42ch;
+    margin-block-start: 16px;
+  }
+
+  .action {
+    align-items: center;
+    margin-block-start: 22px;
+    text-align: center;
+  }
+
+  .primary {
+    justify-content: center;
+    padding-inline: 22px 18px;
+  }
+
+  .primaryArrow {
+    margin-inline-start: 6px;
+  }
+
+  .note {
+    margin-block-start: 11px;
+  }
+
+  .direct {
+    padding-block-end: 0;
+    text-align: start;
+  }
+
+  .directLabel,
+  .location {
+    text-align: center;
+  }
+}

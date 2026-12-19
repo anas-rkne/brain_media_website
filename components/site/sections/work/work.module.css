@@ -161,7 +161,7 @@ html[lang='ar'] .badge {
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: 0.002em;
-  color: var(--bm-ink);
+  color: var(--bm-yellow);
 }
 
 .description {
@@ -345,5 +345,27 @@ html[lang='ar'] .all span {
 
   .card:hover .image {
     transform: none;
+  }
+}
+
+/* ---------------- mobile consistency ---------------- */
+
+@media (max-width: 767px) {
+  .title {
+    margin-block-start: 0;
+  }
+
+  .grid {
+    gap: 28px;
+    margin-block-start: 28px;
+  }
+
+  .caption {
+    padding-block-start: 14px;
+  }
+
+  .all {
+    margin-block-start: 40px;
+    padding-block-start: 20px;
   }
 }

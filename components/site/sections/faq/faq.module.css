@@ -472,3 +472,36 @@ html[lang='ar'] .answer {
     transition: none;
   }
 }
+
+/* ---------------- mobile consistency ---------------- */
+
+@media (max-width: 767px) {
+  .head {
+    align-items: center;
+    gap: 14px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .eyebrow {
+    justify-content: center;
+  }
+
+  .title,
+  .aside {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .aside {
+    max-inline-size: 44ch;
+  }
+
+  .list {
+    margin-block-start: 24px;
+  }
+
+  .helper {
+    margin-block-start: 28px;
+  }
+}

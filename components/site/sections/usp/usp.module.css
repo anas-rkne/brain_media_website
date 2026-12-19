@@ -715,3 +715,17 @@ html[lang='ar'] .cardText {
     transition: none !important;
   }
 }
+
+/* ---------------- mobile consistency ---------------- */
+
+@media (max-width: 767px) {
+  .panel {
+    padding: 28px 14px 14px;
+    border-radius: var(--bm-radius-lg);
+  }
+
+  .grid {
+    gap: 12px;
+    margin-block-start: 24px;
+  }
+}

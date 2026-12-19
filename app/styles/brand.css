@@ -103,10 +103,11 @@
   --bm-label: 12px;
   --bm-leading: 1.65;
 
-  /* Section rhythm — every band shares the same breathing room. */
-  --bm-section-y: clamp(80px, 8vw, 118px);
-  --bm-section-y-sm: clamp(64px, 6.4vw, 96px);
-  --bm-section-head-gap: clamp(36px, 4.5vw, 64px);
+  /* Section rhythm — every band shares the same breathing room.
+     Desktop editorial standard: ~128–176px between adjacent bands. */
+  --bm-section-y: clamp(56px, 4.5vw, 88px);
+  --bm-section-y-sm: clamp(48px, 4vw, 72px);
+  --bm-section-head-gap: clamp(28px, 3.4vw, 52px);
   --bm-anchor-offset: calc(var(--bm-header-h) + 24px);
 
   /* Layout */
@@ -192,4 +193,17 @@ main section[id]:not(#top, #value, #production) {
       transparent 1px
     );
   background-size: auto, 120px 120px, 120px 120px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Mobile rhythm — phones only (≤767px)                                */
+/* Halves the stacked section spacing and tightens heading gaps while  */
+/* tablet and desktop keep the existing editorial rhythm.              */
+/* ------------------------------------------------------------------ */
+@media (max-width: 767px) {
+  :root {
+    --bm-section-y: 40px;
+    --bm-section-y-sm: 40px;
+    --bm-section-head-gap: 24px;
+  }
 }
