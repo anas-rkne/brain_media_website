@@ -645,6 +645,18 @@ const en: Dictionary = {
     whatsapp: 'WhatsApp',
     location: 'ABU DHABI · UAE',
   },
+  instagram: {
+    eyebrow: 'Instagram',
+    titleLead: 'Behind the scenes,',
+    titleAccent: 'before everyone else.',
+    lead:
+      'New work, shoots and brand stories go live on Instagram first. Follow along to see it as it happens.',
+    cta: 'Follow on Instagram',
+    postsLabel: 'posts',
+    followersLabel: 'followers',
+    followingLabel: 'following',
+    galleryLabel: 'Our latest Instagram posts',
+  },
   footer: {
     homeAria: 'Brain Media — back to top',
     studioLabel: 'The studio',

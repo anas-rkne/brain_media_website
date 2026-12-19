@@ -518,6 +518,24 @@ export interface Dictionary {
     location: string;
   };
   /**
+   * §14 — the Instagram window: a static profile card and a grid of the
+   * latest posts, closing the page after the contact move.
+   */
+  instagram: {
+    eyebrow: string;
+    titleLead: string;
+    titleAccent: string;
+    lead: string;
+    /** Primary follow button. */
+    cta: string;
+    /** Stat labels; the numbers live in `lib/instagram.ts`. */
+    postsLabel: string;
+    followersLabel: string;
+    followingLabel: string;
+    /** Accessible name for the post grid. */
+    galleryLabel: string;
+  };
+  /**
    * The footer: the studio's three tracks, a four-column map of the page,
    * the live city clocks and the closing wordmark. Every link points at a
    * real anchor — no pages that do not exist yet.

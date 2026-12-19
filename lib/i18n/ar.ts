@@ -638,6 +638,18 @@ const ar: Dictionary = {
     whatsapp: 'واتساب',
     location: 'أبوظبي · الإمارات',
   },
+  instagram: {
+    eyebrow: 'إنستغرام',
+    titleLead: 'خلف الكواليس،',
+    titleAccent: 'قبل الجميع.',
+    lead:
+      'أعمال جديدة، جلسات تصوير، وقصص براندات تُنشر أولًا على إنستغرام. تابعنا لتشوف كل شيء لحظة حدوثه.',
+    cta: 'تابعنا على إنستغرام',
+    postsLabel: 'منشور',
+    followersLabel: 'متابع',
+    followingLabel: 'متابَعون',
+    galleryLabel: 'أحدث منشوراتنا على إنستغرام',
+  },
   footer: {
     homeAria: 'برين ميديا — للأعلى',
     studioLabel: 'الاستوديو',

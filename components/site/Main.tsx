@@ -11,6 +11,7 @@ import PackagesSection from './sections/packages/PackagesSection';
 import PartnersSection from './sections/partners/PartnersSection';
 import FaqSection from './sections/faq/FaqSection';
 import ContactSection from './sections/contact/ContactSection';
+import InstagramSection from './sections/instagram/InstagramSection';
 
 export default function Main({
   dict,
@@ -43,6 +44,8 @@ export default function Main({
       <FaqSection dict={dict} />
 
       <ContactSection dict={dict} />
+
+      <InstagramSection dict={dict} locale={locale} />
     </main>
   );
 }
