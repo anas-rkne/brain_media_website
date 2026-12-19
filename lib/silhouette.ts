@@ -9,6 +9,8 @@ import {
   PARTICLE_VERTEX,
   POST_FRAGMENT,
 } from './hero-shaders';
+import { COLLAR_Y, createHeroFigure } from './hero-figure';
+import { createHeroFloor, FLOOR_Y } from './hero-floor';
 
 export type SilhouetteMesh = {
   pos: Float32Array;
@@ -17,20 +19,54 @@ export type SilhouetteMesh = {
   idx: Uint16Array;
 };
 
-export type SilhouetteFrame = {
-  halfH: number;
-  target: [number, number];
-  boxAspect: number | null;
-};
-
 export type SilhouetteOptions = {
   reduced?: boolean;
   light?: boolean;
-  frame?: SilhouetteFrame;
   appear?: boolean;
   glitch?: boolean;
   onGlitch?: (on: boolean) => void;
 };
+
+/* The original head stays whole. Only the upper cranium around the brain
+ * fades into a clear, glassy shell so the yellow brain inside reads through
+ * it. Skin below the collar is hidden by the jacket. */
+const GLASS_WINDOW = {
+  center: new THREE.Vector3(0.008, 0.886, 0.012),
+  radii: new THREE.Vector3(0.118, 0.074, 0.110),
+};
+
+const SKIN_FRAGMENT = MESH_FRAGMENT.replace(
+  'void main(){',
+  `uniform float uCollarY;
+uniform vec3 uWindowC, uWindowR;
+void main(){
+  if (vObj.y < uCollarY) discard;`,
+).replace(
+  'gl_FragColor = vec4(col, 1.0);',
+  `float outAlpha = 1.0;
+  vec3 wd = (vObj - uWindowC) / uWindowR;
+  float wOpen = 1.0 - smoothstep(0.68, 1.03, length(wd));
+  if (wOpen > 0.001) {
+    float wEdge = pow(1.0 - max(dot(N, V), 0.0), 2.0);
+    float wRim = smoothstep(0.28, 0.92, wEdge);
+    vec3 glass = mix(vec3(0.022, 0.023, 0.027), vec3(0.42, 0.43, 0.45), 0.16 + 0.84 * wRim);
+    glass *= 0.72 + 0.55 * (0.5 + 0.5 * dot(N, normalize(vec3(-0.38, 0.62, 0.72))));
+    glass += vec3(0.45, 0.47, 0.50) * pow(wRim, 2.2) * 0.30;
+    float speck = 0.92 + 0.16 * hash(vObj * 430.0);
+    col = mix(col, glass * speck, wOpen);
+    outAlpha = mix(1.0, mix(0.035, 0.46, wRim) * speck, wOpen);
+  }
+  gl_FragColor = vec4(col, outAlpha);`,
+);
+
+/* Tight pixel margins around the figure's full motion envelope. */
+const FRAME_SIDE_MARGIN = 8;
+const FRAME_TOP_MARGIN = 8;
+const FRAME_BOTTOM_MARGIN = 1;
+const FRAME_FOV_TAN = Math.tan(THREE.MathUtils.degToRad(14));
+const NECK_LO = 0.56;
+const NECK_HI = 0.76;
+const HEAD_PIVOT: [number, number, number] = [0, 0.66, 0.012];
 
 export function parseMesh(buffer: ArrayBuffer): SilhouetteMesh {
   const view = new DataView(buffer);
@@ -60,9 +96,6 @@ export function parseMesh(buffer: ArrayBuffer): SilhouetteMesh {
 }
 
 const CONFIG = {
-  frameHalfH: 0.325,
-  target: [0.06, 0.667] as [number, number],
-  boxAspect: 658 / 911,
   baseYaw: -0.7,
   headMaxYaw: 0.85,
   lookYaw: 1,
@@ -89,7 +122,7 @@ const CONFIG = {
   flakes: 1328,
   pecFlakes: 700,
   pecBox: [0.04, 0.26, 0.4, 0.62] as [number, number, number, number],
-  lime: [0.871, 0.559, 0.01] as [number, number, number],
+  lime: [0.941, 0.773, 0.098] as [number, number, number],
   limeShare: 0.05,
   mouseRepel: 1,
   particleSize: 1.1,
@@ -120,8 +153,8 @@ const CONFIG = {
   flakeGap: 0.016,
 };
 
-const HEAD_CHUNK = `#define CFG_NECK_LO ${CONFIG.neckLo.toFixed(3)}
-#define CFG_NECK_HI ${CONFIG.neckHi.toFixed(3)}
+const HEAD_CHUNK = `#define CFG_NECK_LO ${NECK_LO.toFixed(3)}
+#define CFG_NECK_HI ${NECK_HI.toFixed(3)}
 uniform float uYaw;
 uniform float uPitch;
 const vec3 PIVOT = vec3(0.0, 0.66, 0.012);
@@ -157,17 +190,11 @@ export function createSilhouette(
   {
     reduced = false,
     light = false,
-    frame,
     appear = false,
     glitch = false,
     onGlitch,
   }: SilhouetteOptions = {},
 ) {
-  const view = frame ?? {
-    halfH: CONFIG.frameHalfH,
-    target: [CONFIG.target[0], CONFIG.target[1]] as [number, number],
-    boxAspect: CONFIG.boxAspect as number | null,
-  };
   const quality = light ? 0.45 : 1;
 
   const renderer = new THREE.WebGLRenderer({
@@ -180,7 +207,7 @@ export function createSilhouette(
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(28, 1, 0.05, 10);
-  const target = new THREE.Vector3(view.target[0], view.target[1], 0);
+  const target = new THREE.Vector3(0, 0.64, 0);
   const root = new THREE.Group();
   scene.add(root);
 
@@ -210,6 +237,7 @@ export function createSilhouette(
 
   const material = new THREE.ShaderMaterial({
     side: THREE.DoubleSide,
+    transparent: true,
     uniforms: {
       uTime: uniforms.uTime,
       uYaw: uniforms.uYaw,
@@ -232,14 +260,52 @@ export function createSilhouette(
       uChest: { value: CONFIG.chestGrain },
       uLightA: { value: CONFIG.lightAlpha },
       uRimA: { value: CONFIG.rimAlpha },
+      uCollarY: { value: COLLAR_Y },
+      uWindowC: { value: GLASS_WINDOW.center },
+      uWindowR: { value: GLASS_WINDOW.radii },
     },
     vertexShader: MESH_VERTEX,
-    fragmentShader: MESH_FRAGMENT,
+    fragmentShader: SKIN_FRAGMENT,
   });
 
   const body = new THREE.Mesh(geometry, material);
   body.frustumCulled = false;
   root.add(body);
+
+  const figure = createHeroFigure(
+    mesh,
+    {
+      geometry,
+      uniforms: { uTime: uniforms.uTime, uYaw: uniforms.uYaw, uPitch: uniforms.uPitch },
+      light,
+    },
+    HEAD_CHUNK,
+  );
+  root.add(figure.group);
+
+  // Thought-field floor: obsidian ink plane that intersects the lower jacket.
+  const floor = createHeroFloor({ time: uniforms.uTime, reduced });
+  scene.add(floor.mesh);
+
+  // Lightweight mirrored proxy of just the figure meshes for the planar
+  // reflection pass sampled by the floor shader.
+  const reflectionRoot = new THREE.Group();
+  reflectionRoot.add(body.clone());
+  for (const child of figure.group.children) {
+    if ((child as THREE.Mesh).isMesh) reflectionRoot.add(child.clone());
+  }
+  reflectionRoot.scale.y = -1;
+  reflectionRoot.position.y = 2 * FLOOR_Y;
+  reflectionRoot.visible = false;
+  scene.add(reflectionRoot);
+
+  const reflectionTarget = new THREE.WebGLRenderTarget(1, 1, {
+    minFilter: THREE.LinearFilter,
+    magFilter: THREE.LinearFilter,
+    depthBuffer: true,
+  });
+  floor.uniforms.uReflection.value = reflectionTarget.texture;
+  floor.uniforms.uHasReflection.value = 1;
 
   const speed = reduced ? 0.3 : 1;
   const lime = new THREE.Vector3(...CONFIG.lime);
@@ -592,6 +658,157 @@ export function createSilhouette(
   let halfH = 0.3;
   let halfW = 0.3;
 
+  /* Safe framing: every vertex of the figure (scan, garments, skull rim and
+   * brain) is projected through every extreme head/body pose. The camera
+   * target and distance are solved analytically so the whole envelope stays
+   * inside the canvas at any aspect ratio — nothing clips while it turns. */
+  const mixValue = (a: number, b: number, t: number) => a + (b - a) * t;
+  const smooth = (edge0: number, edge1: number, x: number) => {
+    const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+    return t * t * (3 - 2 * t);
+  };
+  const samplePoints: number[] = [];
+  const sampleSeen = new Set<string>();
+  const pushSample = (x: number, y: number, z: number) => {
+    const key = `${Math.round(x * 200)},${Math.round(y * 200)},${Math.round(z * 200)}`;
+    if (sampleSeen.has(key)) return;
+    sampleSeen.add(key);
+    samplePoints.push(x, y, z);
+  };
+  /* Only skin above the collar survives SKIN_FRAGMENT; adding the discarded
+   * lower scan would overstate the frame and leave a visible gap under the
+   * bust. The jacket and brain points come in through figure.extraPoints. */
+  for (let i = 0; i < vertexCount; i++) {
+    const y = pos[3 * i + 1];
+    if (y >= COLLAR_Y) pushSample(pos[3 * i], y, pos[3 * i + 2]);
+  }
+  for (let i = 0; i < figure.extraPoints.length; i += 3) {
+    const y = figure.extraPoints[i + 1];
+    // Geometry under the floor plane is hidden by the ink surface; framing
+    // only the visible figure keeps the bust planted right at the field.
+    if (y >= FLOOR_Y - 0.01) {
+      pushSample(figure.extraPoints[i], y, figure.extraPoints[i + 2]);
+    }
+  }
+
+  const posePoints: number[] = [];
+  /* Idle sway reaches slightly past headMaxYaw around baseYaw. */
+  const yawLow = Math.min(-CONFIG.headMaxYaw, CONFIG.baseYaw - 0.19);
+  const yawHigh = Math.max(CONFIG.headMaxYaw, CONFIG.baseYaw + 0.19);
+  const bodyYaws = [
+    CONFIG.baseYaw + CONFIG.bodyFollow * (yawLow - CONFIG.baseYaw),
+    CONFIG.baseYaw,
+    CONFIG.baseYaw + CONFIG.bodyFollow * (yawHigh - CONFIG.baseYaw),
+  ];
+  const headYaws = [-CONFIG.headMaxYaw, -0.4, 0, 0.5, CONFIG.headMaxYaw];
+  const headPitches = [-0.35, 0, 0.35];
+  for (const bodyYaw of bodyYaws) {
+    for (const relYaw of headYaws) {
+      for (const pitch of headPitches) {
+        const cb = Math.cos(bodyYaw);
+        const sb = Math.sin(bodyYaw);
+        for (let i = 0; i < samplePoints.length; i += 3) {
+          const x = samplePoints[i];
+          const y = samplePoints[i + 1];
+          const z = samplePoints[i + 2];
+          const wy = smooth(NECK_LO, NECK_HI, y);
+          const wx = mixValue(1 - smooth(0.05, 0.11, Math.abs(x)), 1, smooth(0.69, 0.74, y));
+          const w = wy * wx;
+          let qx = x - HEAD_PIVOT[0];
+          let qy = y - HEAD_PIVOT[1];
+          let qz = z - HEAD_PIVOT[2];
+          const cp = Math.cos(pitch * w);
+          const sp = Math.sin(pitch * w);
+          const py = cp * qy - sp * qz;
+          const pz = sp * qy + cp * qz;
+          qy = py;
+          qz = pz;
+          const cy = Math.cos(relYaw * w);
+          const sy = Math.sin(relYaw * w);
+          const rx = cy * qx + sy * qz;
+          qz = -sy * qx + cy * qz;
+          qx = rx;
+          const dx = qx + HEAD_PIVOT[0];
+          const dy = qy + HEAD_PIVOT[1];
+          const dz = qz + HEAD_PIVOT[2];
+          posePoints.push(cb * dx + sb * dz, dy, -sb * dx + cb * dz);
+        }
+      }
+    }
+  }
+
+  type Fit = { tx: number; ty: number; distance: number };
+  type FitView = {
+    width: number;
+    height: number;
+    aspect: number;
+    left: number;
+    top: number;
+    stageW: number;
+    stageH: number;
+  };
+  const fitCache = new Map<string, Fit>();
+  /* The canvas spans the whole hero (so the field stretches across it), while
+   * the figure is framed inside the stage rectangle reported by its parent.
+   * Pixel bounds of that rectangle become asymmetric safe NDC bounds. */
+  const solveFit = (view: FitView): Fit => {
+    const key = `${Math.round(view.width)}x${Math.round(view.height)}x${Math.round(
+      view.left,
+    )}x${Math.round(view.top)}x${Math.round(view.stageW)}x${Math.round(view.stageH)}`;
+    const cached = fitCache.get(key);
+    if (cached) return cached;
+
+    const marginX = Math.min(FRAME_SIDE_MARGIN, view.stageW * 0.05);
+    const marginTop = Math.min(FRAME_TOP_MARGIN, view.stageH * 0.05);
+    const marginBottom = Math.min(FRAME_BOTTOM_MARGIN, view.stageH * 0.02);
+    const L = view.left + marginX;
+    const R = view.left + view.stageW - marginX;
+    const T = view.top + marginTop;
+    const B = view.top + view.stageH - marginBottom;
+
+    const safeLeft = (2 * L) / view.width - 1;
+    const safeRight = (2 * R) / view.width - 1;
+    const safeTop = 1 - (2 * T) / view.height;
+    const safeBot = 1 - (2 * B) / view.height;
+
+    const aL = safeLeft * FRAME_FOV_TAN * view.aspect;
+    const aR = safeRight * FRAME_FOV_TAN * view.aspect;
+    const kTop = safeTop * FRAME_FOV_TAN;
+    const kBot = safeBot * FRAME_FOV_TAN;
+
+    let maxAx = -Infinity;
+    let minAx = Infinity;
+    let maxAy = -Infinity;
+    let minBy = Infinity;
+    let maxZ = -Infinity;
+    for (let i = 0; i < posePoints.length; i += 3) {
+      const x = posePoints[i];
+      const y = posePoints[i + 1];
+      const z = posePoints[i + 2];
+      const ax = x + aR * z;
+      const bx = x + aL * z;
+      const ay = y + kTop * z;
+      const by = y + kBot * z;
+      if (ax > maxAx) maxAx = ax;
+      if (bx < minAx) minAx = bx;
+      if (ay > maxAy) maxAy = ay;
+      if (by < minBy) minBy = by;
+      if (z > maxZ) maxZ = z;
+    }
+    const limitX = (maxAx - minAx) / (aR - aL);
+    const limitY = (maxAy - minBy) / (kTop - kBot);
+    const distance = Math.max(limitX, limitY, maxZ + 0.25) * 1.0005;
+    const fit = {
+      tx: (maxAx + minAx) / 2 - ((aR + aL) * distance) / 2,
+      // Keep the base planted on the lower edge of the stage. Any vertical
+      // slack from a width-limited frame goes above the head, never below.
+      ty: minBy - kBot * distance,
+      distance,
+    };
+    fitCache.set(key, fit);
+    return fit;
+  };
+
   function resize() {
     const width = canvas.clientWidth || 1;
     const height = canvas.clientHeight || 1;
@@ -607,26 +824,78 @@ export function createSilhouette(
       );
     }
 
+    // The stage rect is the layout placeholder (.media); the canvas itself
+    // stretches over the whole hero on desktop and exactly over .media on
+    // stacked mobile layouts.
+    const canvasRect = canvas.getBoundingClientRect();
+    const hostRect = canvas.parentElement?.getBoundingClientRect() ?? canvasRect;
+    let left = hostRect.left - canvasRect.left;
+    let top = hostRect.top - canvasRect.top;
+    let stageW = hostRect.width;
+    let stageH = hostRect.height;
+    if (!(stageW > 1 && stageH > 1)) {
+      left = 0;
+      top = 0;
+      stageW = width;
+      stageH = height;
+    }
+
     const aspect = width / height;
     camera.aspect = aspect;
-    const tan = Math.tan(THREE.MathUtils.degToRad(14));
-    const distance = view.halfH / tan;
-
-    target.x =
-      view.target[0] - (view.boxAspect === null ? 0 : view.halfH * (aspect - view.boxAspect));
-    camera.position.set(target.x, target.y, distance);
+    const fit = solveFit({ width, height, aspect, left, top, stageW, stageH });
+    target.set(fit.tx, fit.ty, 0);
+    camera.position.set(fit.tx, fit.ty, fit.distance);
     camera.lookAt(target);
     camera.updateProjectionMatrix();
 
-    halfW = (halfH = distance * tan) * aspect;
-    uniforms.uScale.value = (height * dpr) / (2 * tan);
-    uniforms.uCellFreq.value = uniforms.uScale.value / distance / CONFIG.grainPx;
-    uniforms.uCorner.value.set(tan * aspect * CONFIG.cornerAim[0], tan * CONFIG.cornerAim[1]);
+    halfH = fit.distance * FRAME_FOV_TAN;
+    halfW = halfH * aspect;
+    uniforms.uScale.value = (height * dpr) / (2 * FRAME_FOV_TAN);
+    uniforms.uCellFreq.value = uniforms.uScale.value / fit.distance / CONFIG.grainPx;
+    const stageAspect = stageW / stageH;
+    uniforms.uCorner.value.set(
+      FRAME_FOV_TAN * stageAspect * CONFIG.cornerAim[0],
+      FRAME_FOV_TAN * CONFIG.cornerAim[1],
+    );
+
+    floor.uniforms.uResolution.value.set(
+      Math.max(1, canvas.width),
+      Math.max(1, canvas.height),
+    );
+    const reflW = light
+      ? Math.min(320, Math.max(160, Math.round(width * 0.34)))
+      : Math.min(720, Math.max(360, Math.round(width * 0.55)));
+    const reflH = Math.max(1, Math.round((reflW * height) / width));
+    reflectionTarget.setSize(reflW, reflH);
   }
 
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(canvas);
   resize();
+
+  /* ------------------------- interactive ripples ------------------------- */
+  const floorRipples = floor.uniforms.uRipples.value;
+  let rippleCursor = 0;
+  let simulationTime = 0;
+  let lastPointerRippleAt = -999;
+  let lastCenterRipple = 0;
+  const rayNdc = new THREE.Vector3();
+  const rayDir = new THREE.Vector3();
+
+  const floorPointFromPointer = (px: number, py: number) => {
+    rayNdc.set(px, py, 0.5).unproject(camera);
+    rayDir.copy(rayNdc).sub(camera.position);
+    if (Math.abs(rayDir.y) < 1e-5) return null;
+    const t = (FLOOR_Y - camera.position.y) / rayDir.y;
+    if (t <= 0) return null;
+    return { x: camera.position.x + rayDir.x * t, z: camera.position.z + rayDir.z * t };
+  };
+
+  const addFloorRipple = (x: number, z: number, strength: number, birth: number) => {
+    const ripple = floorRipples[rippleCursor];
+    rippleCursor = (rippleCursor + 1) % floorRipples.length;
+    ripple.set(x, z, birth, strength);
+  };
 
   const pointer = { x: 0, y: 0, active: false, last: -999 };
 
@@ -636,6 +905,17 @@ export function createSilhouette(
     pointer.y = -(((event.clientY - rect.top) / rect.height) * 2 - 1);
     pointer.active = true;
     pointer.last = performance.now() / 1000;
+
+    if (!reduced) {
+      const nowSec = performance.now() / 1000;
+      if (nowSec - lastPointerRippleAt > 0.11) {
+        const hit = floorPointFromPointer(pointer.x, pointer.y);
+        if (hit && Math.hypot(hit.x, hit.z) < 1.45) {
+          addFloorRipple(hit.x, hit.z, 0.85, simulationTime);
+          lastPointerRippleAt = nowSec;
+        }
+      }
+    }
   };
   const onPointerLeave = () => {
     pointer.active = false;
@@ -678,6 +958,7 @@ export function createSilhouette(
     const delta = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 0.016;
     lastTime = now;
     time += delta;
+    simulationTime = time;
     uniforms.uTime.value = time;
 
     const looking = pointer.active && now / 1000 - pointer.last < CONFIG.idleAfter;
@@ -711,6 +992,25 @@ export function createSilhouette(
     mouseOn += (+looking - mouseOn) * (1 - Math.exp(-(4 * delta)));
     uniforms.uMouseOn.value = mouseOn;
     uniforms.uMouse.value.set(pointer.x * halfW, pointer.y * halfH);
+
+    if (!reduced && time - lastCenterRipple > 2.8) {
+      addFloorRipple(0.015, -0.02, 0.3, time);
+      lastCenterRipple = time;
+    }
+
+    /* Planar reflection pass: only the mirrored figure meshes are rendered
+     * into a small off-screen target, then sampled by the floor shader. */
+    reflectionRoot.rotation.y = bodyYaw;
+    reflectionRoot.visible = true;
+    root.visible = false;
+    floor.mesh.visible = false;
+    renderer.setRenderTarget(reflectionTarget);
+    renderer.clear();
+    renderer.render(scene, camera);
+    renderer.setRenderTarget(null);
+    reflectionRoot.visible = false;
+    root.visible = true;
+    floor.mesh.visible = true;
 
     if (canGlitch) {
       if (glitchOn && now - glitchUpdateAt >= 1000 / 31) {
@@ -813,6 +1113,7 @@ export function createSilhouette(
         if (Array.isArray(material)) material.forEach((entry) => entry.dispose());
         else material?.dispose();
       });
+      reflectionTarget.dispose();
       renderTarget?.dispose();
       postScene.traverse((object) => {
         (object as THREE.Mesh).geometry?.dispose();

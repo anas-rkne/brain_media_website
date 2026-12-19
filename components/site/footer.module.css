@@ -33,27 +33,13 @@
   background: rgba(238, 238, 238, 0.3);
 }
 
-.sepShape {
+.sepBrain {
   flex: none;
   display: block;
-  inline-size: clamp(24px, 2.4vw, 34px);
+  inline-size: clamp(26px, 2.6vw, 38px);
   block-size: auto;
-}
-
-.sepShape1 {
-  animation: turn 18s linear infinite;
-}
-
-.sepShape2 {
-  animation: turn 24s linear infinite reverse;
-}
-
-.sepShape3 {
+  color: var(--bm-yellow);
   animation: turn 30s linear infinite;
-}
-
-.sepShape4 {
-  animation: turn 36s linear infinite reverse;
 }
 
 @keyframes turn {
@@ -484,10 +470,7 @@ html[lang='ar'] .location {
 /* ---------------- reduced motion ---------------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .sepShape1,
-  .sepShape2,
-  .sepShape3,
-  .sepShape4 {
+  .sepBrain {
     animation: none;
   }
 

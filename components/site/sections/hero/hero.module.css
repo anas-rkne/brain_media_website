@@ -2,8 +2,7 @@
    Arabic (RTL) layout mirrors without duplicate rules. */
 
 .hero {
-  --floor-bar-h: clamp(72px, 7vw, 100px);
-  --floor-inset: clamp(16px, 2.6vh, 30px);
+  --hero-stage-aspect: 0.7595;
 
   position: relative;
   isolation: isolate;
@@ -11,8 +10,8 @@
   grid-template-rows: minmax(0, 1fr) auto;
   min-height: calc(100svh / var(--z, 1));
   overflow: clip;
-  padding-block: calc(var(--bm-header-h) + clamp(28px, 5.5vh, 64px))
-    calc(var(--floor-bar-h) + var(--floor-inset) + clamp(10px, 1.8vh, 20px));
+  padding-block: calc(var(--bm-header-h) + clamp(4px, 1.2vh, 14px))
+    clamp(84px, 15vh, 168px);
   color: var(--bm-ink);
   background: var(--bm-bg);
   font-family: var(--bm-body);
@@ -34,8 +33,6 @@
 }
 
 .inner {
-  /* Deliberately not positioned: the hero floor is a child of this grid but
-     must anchor to .hero so it can sit on the scene's bottom edge. */
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
   align-items: center;
@@ -45,10 +42,13 @@
 }
 
 .content {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   min-width: 0;
+  pointer-events: auto;
 }
 
 .eyebrow {
@@ -208,17 +208,16 @@ html[lang='ar'] .primary:hover .arrow,
 /* ---------------- media ---------------- */
 
 .media {
-  position: relative;
+  /* Layout-only stage placeholder: its rect frames the bust inside the
+     full-hero canvas, whose floor stretches across the whole section. */
+  position: static;
+  align-self: end;
   justify-self: end;
-  /* 🔥 ضبط الحجم ليكون كبيراً وطاغياً لكن متوازن */
   inline-size: 100%;
-  max-inline-size: 800px; 
-  aspect-ratio: 658 / 911;
+  max-inline-size: 800px;
+  aspect-ratio: var(--hero-stage-aspect);
   min-inline-size: 0;
-  
-  /* 🔥 إزاحة أقل لتجنب القص الزائد */
-  margin-block-end: -5svh;
-  margin-inline-end: 0;
+  pointer-events: none;
 }
 
 /* 🔥 إخفاء التوهج الأصفر */
@@ -237,160 +236,37 @@ html[lang='ar'] .primary:hover .arrow,
   z-index: 1;
   inline-size: 100%;
   block-size: 100%;
-  mix-blend-mode: screen;
-  animation: bm-fade 1.6s var(--bm-ease-soft) 0.35s both;
-}
-
-/* ---------------- hero floor ---------------- */
-
-/* Yellow stadium that closes the scene. The ticker lives inside it, and on
-   desktop it sits absolutely so it passes in front of the 3D object. */
-.floor {
-  position: absolute;
-  inset-block-end: var(--floor-inset);
-  inset-inline: 0;
-  z-index: 3;
-  inline-size: min(100% - 2 * var(--bm-gutter), var(--bm-container));
-  margin-inline: auto;
   pointer-events: none;
-}
-
-.floorBar {
-  position: relative;
-  block-size: var(--floor-bar-h);
-  border-radius: 999px;
-  background: var(--bm-yellow);
-  box-shadow:
-    0 30px 70px -32px color-mix(in srgb, var(--bm-yellow) 60%, transparent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  animation: floor-rise 1.05s var(--bm-ease) 0.5s both;
-}
-
-.floorViewport {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border-radius: inherit;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0,
-    #000 40px,
-    #000 calc(100% - 40px),
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0,
-    #000 40px,
-    #000 calc(100% - 40px),
-    transparent 100%
-  );
-}
-
-.floorRail {
-  display: flex;
-  block-size: 100%;
-  inline-size: max-content;
-  animation: floor-marquee 70s linear infinite;
-  will-change: transform;
-}
-
-/* In Arabic the ticker drifts with the reading direction. */
-html[lang='ar'] .floorRail {
-  animation-direction: reverse;
-}
-
-.floorGroup {
-  display: flex;
-  flex: none;
-  align-items: center;
-  block-size: 100%;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.floorItem {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: 10px;
-  color: var(--bm-on-yellow);
-  font-size: clamp(12px, 1vw, 14px);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.floorItem::after {
-  content: '';
-  flex: none;
-  inline-size: 3px;
-  block-size: 3px;
-  margin-inline: clamp(20px, 2vw, 34px);
-  border-radius: 50%;
-  background: currentColor;
-  opacity: 0.32;
-}
-
-.floorIcon {
-  flex: none;
-  inline-size: clamp(18px, 1.5vw, 22px);
-  block-size: clamp(18px, 1.5vw, 22px);
-  color: currentColor;
-}
-
-html[lang='ar'] .floorItem {
-  gap: 8px;
-  font-family: var(--bm-font-ar-body);
-  font-size: clamp(12.5px, 1.05vw, 14.5px);
-  font-weight: 500;
-  letter-spacing: 0;
-  text-transform: none;
+  animation: bm-fade 1.6s var(--bm-ease-soft) 0.35s both;
 }
 
 /* ---------------- responsive ---------------- */
 
 @media (max-width: 1023px) {
   .hero {
-    --floor-bar-h: clamp(58px, 9vw, 84px);
-
     min-height: auto;
     padding-block-end: clamp(20px, 4vw, 32px);
   }
 
   .inner {
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(24px, 5vh, 44px);
+    row-gap: 0;
+    column-gap: 0;
   }
 
+  .content {
+    order: 1;
+    margin-block-start: clamp(24px, 5vh, 40px);
+  }
+
+  /* Stacked layout: the bust emerging from the field comes first, then copy. */
   .media {
-    inline-size: min(82%, 400px);
-    max-inline-size: none;
-    aspect-ratio: 1 / 1.02;
-    order: -1;
-    margin-block-start: 8px;
-    margin-block-end: 0;
-    margin-inline-end: 0;
+    order: -2;
+    align-self: auto;
     justify-self: center;
-  }
-
-  /* The floor joins the flow once the layout stacks, directly beneath the
-     3D object and above the heading, so it can never cover the CTA. The
-     negative offset cancels the grid gap and tucks the bar into the base of
-     the model, the way it overlaps the scene on desktop. */
-  .floor {
-    position: relative;
-    inset: auto;
-    z-index: 3;
-    order: -1;
-    align-self: start;
-    inline-size: 100%;
-    margin-block-start: calc(
-      -1 * clamp(24px, 5vh, 44px) - clamp(6px, 1.6vw, 12px)
-    );
+    inline-size: min(100%, 520px);
+    block-size: auto;
+    aspect-ratio: var(--hero-stage-aspect);
   }
 }
 
@@ -404,8 +280,8 @@ html[lang='ar'] .floorItem {
   }
 
   .media {
-    inline-size: min(94%, 340px);
-    aspect-ratio: 1 / 0.92;
+    inline-size: 100%;
+    block-size: auto;
   }
 
   .actions {
@@ -416,41 +292,6 @@ html[lang='ar'] .floorItem {
   .secondary {
     flex: 1 1 100%;
     justify-content: center;
-  }
-
-  .hero {
-    --floor-bar-h: 56px;
-  }
-
-  .floorItem {
-    gap: 8px;
-    font-size: 11.5px;
-  }
-
-  .floorItem::after {
-    margin-inline: 16px;
-  }
-
-  .floorIcon {
-    inline-size: 17px;
-    block-size: 17px;
-  }
-
-  .floorViewport {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent 0,
-      #000 24px,
-      #000 calc(100% - 24px),
-      transparent 100%
-    );
-    mask-image: linear-gradient(
-      to right,
-      transparent 0,
-      #000 24px,
-      #000 calc(100% - 24px),
-      transparent 100%
-    );
   }
 }
 
@@ -476,31 +317,9 @@ html[lang='ar'] .floorItem {
   }
 }
 
-@keyframes floor-rise {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 26px, 0) scaleX(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scaleX(1);
-  }
-}
-
-@keyframes floor-marquee {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .line,
-  .canvas,
-  .floorBar,
-  .floorRail {
+  .canvas {
     animation: none;
   }
 
