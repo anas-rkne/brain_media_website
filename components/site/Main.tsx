@@ -22,7 +22,7 @@ export default function Main({
 }) {
   return (
     <main className="relative">
-      <HeroSection dict={dict} />
+      <HeroSection dict={dict} locale={locale} />
       <IntroSection dict={dict} locale={locale} />
       <div className="relative mx-2 max-w-content md:mx-4 lg:mx-auto">
         <ServicesSection dict={dict} />

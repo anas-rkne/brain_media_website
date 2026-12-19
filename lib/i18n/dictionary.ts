@@ -235,6 +235,7 @@ export interface Dictionary {
     description: string;
     primaryCta: string;
     secondaryCta: string;
+    workCta: string;
     /** Prefilled WhatsApp text, kept per locale. */
     whatsappMessage: string;
     location: string;

@@ -42,6 +42,7 @@ const en: Dictionary = {
       'We build brands, content, and digital experiences that move people — from the first idea to the final frame.',
     primaryCta: 'Start on WhatsApp',
     secondaryCta: 'Instagram',
+    workCta: 'Explore the work',
     whatsappMessage: 'Hi Brain Media, I would like to talk about a new project.',
     location: 'Abu Dhabi, United Arab Emirates',
     year: '2026',

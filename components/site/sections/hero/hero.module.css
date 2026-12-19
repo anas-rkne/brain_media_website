@@ -168,14 +168,89 @@ html[lang='ar'] .description {
 
 .secondary {
   composes: button;
-  border: 1px solid var(--bm-line);
+  --sweep-from: -140%;
+  --sweep-to: 140%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* The same smoked glass as the collapsed header pill. */
+  background: rgba(17, 20, 25, 0.74);
+  border: 1px solid rgba(238, 238, 238, 0.12);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
   color: var(--bm-ink);
+  /* The pill draws itself in from the reading side after the title lands. */
+  clip-path: inset(0 100% 0 0);
+  animation: bm-btn-reveal 0.9s var(--bm-ease) 0.5s both;
+}
+
+html[lang='ar'] .secondary {
+  clip-path: inset(0 0 0 100%);
+  animation-name: bm-btn-reveal-rtl;
+  --sweep-from: 140%;
+  --sweep-to: -140%;
+}
+
+/* Gold fill that wipes across the pill on hover. */
+.fill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--bm-yellow);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--bm-ease);
+}
+
+html[lang='ar'] .fill {
+  transform-origin: right;
+}
+
+/* Periodic diagonal sheen — the "light pass" of a physical sign. */
+.secondary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    115deg,
+    transparent 40%,
+    rgba(240, 197, 25, 0.18) 50%,
+    transparent 60%
+  );
+  transform: translateX(var(--sweep-from));
+  animation: bm-btn-sweep 5.5s var(--bm-ease-soft) 2.6s infinite;
+  pointer-events: none;
+}
+
+.label {
+  position: relative;
+  z-index: 1;
+  animation: bm-rise 0.7s var(--bm-ease) 0.72s both;
+}
+
+.secondary .arrow {
+  position: relative;
+  z-index: 1;
 }
 
 .secondary:hover {
   transform: translateY(-2px);
   border-color: var(--bm-yellow);
-  color: var(--bm-yellow);
+  color: var(--bm-on-yellow);
+}
+
+.secondary:hover .fill {
+  transform: scaleX(1);
+}
+
+.secondary:hover .arrow {
+  transform: translateX(3px);
+}
+
+html[lang='ar'] .secondary:hover .arrow,
+[dir='rtl'] .secondary:hover .arrow {
+  transform: scaleX(-1) translateX(-3px);
 }
 
 .icon {
@@ -350,14 +425,49 @@ html[lang='ar'] .primary:hover .arrow,
   }
 }
 
+@keyframes bm-btn-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes bm-btn-reveal-rtl {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes bm-btn-sweep {
+  from {
+    transform: translateX(var(--sweep-from));
+  }
+  to {
+    transform: translateX(var(--sweep-to));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .line,
-  .canvas {
+  .canvas,
+  .secondary,
+  .secondary::after,
+  .label {
     animation: none;
   }
 
+  .secondary {
+    clip-path: none;
+  }
+
   .button,
-  .arrow {
+  .arrow,
+  .fill {
     transition: none;
   }
 
