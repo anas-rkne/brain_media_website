@@ -12,12 +12,12 @@ import manifest from '@/docs/work/manifest.json';
  * sizes below are only used to reserve the box and pick a srcset candidate.
  */
 const ORDER = [
-  'rimth',
+  'shahe',
   'ad-cafe',
   '3weeq-web',
-  'raayb',
-  'zumurod',
+  'crumbs',
   'tedx-alfalah',
+  'ultra-car-care',
 ] as const;
 
 export type WorkSlug = (typeof ORDER)[number];
@@ -47,6 +47,22 @@ export interface WorkProject {
   website: string | null;
 }
 
+/**
+ * Editorial cover swaps: the homepage sometimes shows a different image than
+ * the case page's cover. Keys use the same src/srcLarge/wxh contract.
+ */
+const COVER_OVERRIDES: Partial<Record<WorkSlug, WorkCover>> = {
+  'ultra-car-care': {
+    src: '/work/ultra-car-care/03-1400.webp',
+    width: 1080,
+    height: 1350,
+    srcLarge: '/work/ultra-car-care/03-1400.webp',
+    widthLarge: 1080,
+    heightLarge: 1350,
+    shape: 'portrait',
+  },
+};
+
 export const WORK_PROJECTS: readonly WorkProject[] = ORDER.map((slug) => {
   const project = manifest.projects.find((entry) => entry.slug === slug);
 
@@ -56,17 +72,19 @@ export const WORK_PROJECTS: readonly WorkProject[] = ORDER.map((slug) => {
 
   const { cover, website } = project;
 
+  const resolvedCover = COVER_OVERRIDES[slug] ?? {
+    src: cover.src,
+    srcLarge: cover.srcLarge,
+    width: cover.width,
+    height: cover.height,
+    widthLarge: cover.widthLarge,
+    heightLarge: cover.heightLarge,
+    shape: cover.width < cover.height ? 'portrait' : 'landscape',
+  };
+
   return {
     slug,
     website: website ?? null,
-    cover: {
-      src: cover.src,
-      srcLarge: cover.srcLarge,
-      width: cover.width,
-      height: cover.height,
-      widthLarge: cover.widthLarge,
-      heightLarge: cover.heightLarge,
-      shape: cover.width < cover.height ? 'portrait' : 'landscape',
-    },
+    cover: resolvedCover,
   };
 });

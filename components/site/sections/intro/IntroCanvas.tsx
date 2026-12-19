@@ -342,7 +342,10 @@ async function markTarget(
       image.src = objectUrl;
     });
 
-    const size = Math.min(width * 0.62, height * 0.62, 560);
+    // Sized to the poster's reserved centre column (`min(32vw, 50svh, 520px)`
+    // in introScene.module.css) and centred on the stage so it sits exactly
+    // between the two poster text columns.
+    const size = Math.min(width * 0.32, height * 0.5, 520);
     const markWidth = Math.max(1, Math.round(size));
     const markHeight = Math.max(1, Math.round((markWidth * 480) / 468));
 
@@ -362,7 +365,7 @@ async function markTarget(
     if (points.length < 400) return fallback;
 
     const offsetX = width / 2 - markWidth / 2;
-    const offsetY = height * 0.47 - markHeight / 2;
+    const offsetY = height / 2 - markHeight / 2;
 
     for (let index = 0; index < points.length; index += 2) {
       points[index] += offsetX;
@@ -405,8 +408,9 @@ async function buildTargets(
  * between two different targets the shader interpolates on scroll progress.
  */
 const KEYS = [
-  { at: 0, target: 0 },
-  { at: 0.135, target: 0 },
+  // The gallery owns the opening title, so the dust enters already scattered
+  // and only gathers into the six columns once the wall has handed off.
+  { at: 0, target: 1 },
   { at: 0.2, target: 1 },
   { at: 0.26, target: 1 },
   { at: 0.305, target: 2 },
@@ -446,20 +450,17 @@ function segmentFor(progress: number) {
 /**
  * The discipline chapter is deliberately type-and-icon only: the dust clears
  * out as the map leaves, stays gone behind the six marks, then returns as the
- * brain mark once the rack has fully exited. Nothing decorative ever crosses
- * readable copy.
+ * brain mark once the rack has fully exited. The brain stays through the final
+ * poster, in the open centre column between the two text columns.
  */
 function particlesGate(progress: number) {
   const hideForMarks = 1 - smoothstep((progress - 0.695) / 0.045);
   const showForMark = smoothstep((progress - 0.845) / 0.045);
-  const fadeForPoster = 1 - smoothstep((progress - 0.9) / 0.025);
-  return Math.max(hideForMarks, showForMark * fadeForPoster);
+  return Math.max(hideForMarks, showForMark);
 }
 
 function opacityFor(progress: number) {
-  const enter = smoothstep((progress - 0.072) / 0.05);
-  const leave = 1 - smoothstep((progress - 0.93) / 0.055);
-  return enter * leave * particlesGate(progress);
+  return smoothstep((progress - 0.072) / 0.05) * particlesGate(progress);
 }
 
 const VERTEX = /* glsl */ `
@@ -681,18 +682,21 @@ export default function IntroCanvas({
 
       let visible = true;
       let active = false;
-      const intersection = new IntersectionObserver(
-        ([entry]) => {
-          visible = entry.isIntersecting;
-        },
-        { rootMargin: '15% 0px' },
-      );
-      intersection.observe(canvas);
-
       const syncActive = () => {
         active = visible && !document.hidden;
       };
       const onVisibility = () => syncActive();
+      const intersection = new IntersectionObserver(
+        ([entry]) => {
+          visible = entry.isIntersecting;
+          // Re-sync here as well: if the tab became visible while the canvas
+          // was off-screen, `active` would otherwise stay false and the
+          // ticker would keep showing its last frame when scrolling back.
+          syncActive();
+        },
+        { rootMargin: '15% 0px' },
+      );
+      intersection.observe(canvas);
       document.addEventListener('visibilitychange', onVisibility);
       syncActive();
 

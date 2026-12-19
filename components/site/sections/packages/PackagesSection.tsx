@@ -270,15 +270,27 @@ function ArrowIcon() {
  * untouched; the card takes the reference's anatomy: name, micro-label,
  * big value, rule, icon rows, handwritten signature and a booking CTA.
  */
+/* Display order for the packages section: Brand Identity (identity) first,
+   then Web Development (websites), then Social Media Content (video). The
+   dictionaries keep their original authoring order. */
+const GROUP_ORDER = ['identity', 'websites', 'video'] as const;
+const orderOf = (id: string) => {
+  const index = GROUP_ORDER.indexOf(id as (typeof GROUP_ORDER)[number]);
+  return index === -1 ? GROUP_ORDER.length : index;
+};
+
 export default function PackagesSection({ dict }: { dict: Dictionary }) {
   const pkg = dict.packages;
-  const [activeId, setActiveId] = useState(pkg.groups[0].id);
+  const groups = [...pkg.groups].sort(
+    (a, b) => orderOf(a.id) - orderOf(b.id),
+  );
+  const [activeId, setActiveId] = useState(groups[0].id);
   const rootRef = useRef<HTMLElement | null>(null);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const activeIndex = Math.max(
     0,
-    pkg.groups.findIndex((group) => group.id === activeId),
+    groups.findIndex((group) => group.id === activeId),
   );
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -288,14 +300,14 @@ export default function PackagesSection({ dict }: { dict: Dictionary }) {
     event.preventDefault();
 
     if (event.key === 'Home') {
-      setActiveId(pkg.groups[0].id);
+      setActiveId(groups[0].id);
       tabRefs.current[0]?.focus();
       return;
     }
 
     if (event.key === 'End') {
-      const last = pkg.groups.length - 1;
-      setActiveId(pkg.groups[last].id);
+      const last = groups.length - 1;
+      setActiveId(groups[last].id);
       tabRefs.current[last]?.focus();
       return;
     }
@@ -305,10 +317,10 @@ export default function PackagesSection({ dict }: { dict: Dictionary }) {
       getComputedStyle(rootRef.current).direction === 'rtl';
     const forward = event.key === 'ArrowRight' ? !rtl : rtl;
     const next =
-      (activeIndex + (forward ? 1 : -1) + pkg.groups.length) %
-      pkg.groups.length;
+      (activeIndex + (forward ? 1 : -1) + groups.length) %
+      groups.length;
 
-    setActiveId(pkg.groups[next].id);
+    setActiveId(groups[next].id);
     tabRefs.current[next]?.focus();
   };
 
@@ -340,7 +352,7 @@ export default function PackagesSection({ dict }: { dict: Dictionary }) {
           aria-label={pkg.tablistLabel}
           onKeyDown={handleKeyDown}
         >
-          {pkg.groups.map((group, index) => {
+          {groups.map((group, index) => {
             const selected = group.id === activeId;
 
             return (
@@ -365,7 +377,7 @@ export default function PackagesSection({ dict }: { dict: Dictionary }) {
           })}
         </div>
 
-        {pkg.groups.map((group) => {
+        {groups.map((group) => {
           const selected = group.id === activeId;
 
           return (

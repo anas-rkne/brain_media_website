@@ -18,6 +18,7 @@ const en: Dictionary = {
     whatsapp: 'WhatsApp',
     whatsappAria: 'Start a project on WhatsApp',
     instagram: 'Brain Media on Instagram',
+    pinterest: 'Brain Media on Pinterest',
     menu: 'Open menu',
     close: 'Close menu',
     language: 'Language',
@@ -202,17 +203,17 @@ const en: Dictionary = {
   },
   work: {
     label: 'Selected work',
-    aside: '6 of 54',
+    aside: '6 of 55',
     titleLead: 'We create beautiful, functional,',
     titleAccent: 'technology-forward work',
     titleTail: 'that elevates and unifies experiences across all brand surfaces.',
     openProject: 'Open project',
     viewAll: 'View all {count} projects',
     projects: {
-      rimth: {
-        name: 'RIMTH',
-        description: 'Tea and a bite — an identity from the letter to the cup.',
-        meta: 'Tea & sweets · UAE',
+      shahe: {
+        name: 'HIKAYAT SHAHI',
+        description: 'From the warmth of traditional gatherings — an identity that tells the story of tea.',
+        meta: 'Tea · UAE',
         scope: ['Identity', 'Packaging'],
       },
       'ad-cafe': {
@@ -227,17 +228,17 @@ const en: Dictionary = {
         meta: 'Fragrance · UAE',
         scope: ['Website', 'Online store', 'Digital experience'],
       },
-      raayb: {
-        name: 'RAAYB',
-        description: 'Frozen Greek yogurt that breaks the pattern.',
-        meta: 'Frozen yogurt · UAE',
-        scope: ['Identity', 'Character', 'Packaging'],
+      crumbs: {
+        name: 'CRUMBS',
+        description: 'A complete brand identity for a dessert brand — from crumb to craving.',
+        meta: 'Desserts · UAE',
+        scope: ['Identity', 'Packaging'],
       },
-      zumurod: {
-        name: 'Zumurod',
-        description: 'Zumurod — beauty with a colour of its own.',
-        meta: 'Beauty · UAE',
-        scope: ['Identity', 'Visual system', 'Applications'],
+      'ultra-car-care': {
+        name: 'ULTRA CAR CARE',
+        description: 'Car care that starts with the identity.',
+        meta: 'Automotive · UAE',
+        scope: ['Identity', 'Applications'],
       },
       'tedx-alfalah': {
         name: 'TEDx Al Falah Youth',
@@ -252,7 +253,7 @@ const en: Dictionary = {
     titleLead: 'Work',
     titleAccent: 'archive.',
     lead:
-      'Fifty-four projects, three disciplines, three years. Every identity, production and digital product we have shipped — in one place.',
+      'Fifty-five projects, three disciplines, three years. Every identity, production and digital product we have shipped — in one place.',
     statsProjects: 'projects',
     statsIdentities: 'identities',
     statsProductions: 'productions',
@@ -273,13 +274,13 @@ const en: Dictionary = {
     of: 'of',
     project: 'project',
     projects: 'projects',
-    noscript: 'The filters need JavaScript. All 54 projects are listed below.',
+    noscript: 'The filters need JavaScript. All 55 projects are listed below.',
     openProject: 'Open project',
     featuredLabel: 'Featured',
     formatLabel: 'Format',
     metaTitle: 'Work archive — Brain Media',
     metaDescription:
-      'Fifty-four brand identities, productions and digital products made by Brain Media between 2024 and 2026.',
+      'Fifty-five brand identities, productions and digital products made by Brain Media between 2024 and 2026.',
   },
   workCase: {
     back: 'All work',
@@ -419,7 +420,7 @@ const en: Dictionary = {
         cards: [
           {
             id: 'store',
-            number: '01',
+            number: '03',
             name: 'Professional Online Store',
             note: 'WordPress + WooCommerce',
             items: [
@@ -436,7 +437,7 @@ const en: Dictionary = {
           },
           {
             id: 'custom-site',
-            number: '02',
+            number: '04',
             name: 'Custom Website',
             note: 'UI/UX + full development',
             items: [
@@ -463,7 +464,7 @@ const en: Dictionary = {
         cards: [
           {
             id: 'identity-essential',
-            number: '03',
+            number: '01',
             name: 'Essential Identity',
             note: 'For projects with a clear direction that need a complete, professional identity.',
             items: [
@@ -481,7 +482,7 @@ const en: Dictionary = {
           },
           {
             id: 'identity-full',
-            number: '04',
+            number: '02',
             name: 'Full Identity',
             note: 'More directions to explore, a wider identity and social.',
             items: [
@@ -592,7 +593,7 @@ const en: Dictionary = {
       {
         question: 'Which package fits my project — and how do we start?',
         answer:
-          'Start with a 15-minute call. We’ll tell you which package covers what you need, and if a custom scope makes more sense, we’ll say so.',
+          'Message us on WhatsApp and tell us about your project. We’ll recommend the package that fits your needs, and if your project needs a custom scope, we’ll prepare a clear, itemised proposal.',
       },
       {
         question: 'Do you work outside the UAE?',
@@ -622,25 +623,25 @@ const en: Dictionary = {
     ],
     helper: {
       title: 'Still have a question?',
-      body: 'A 15-minute call, or a message on WhatsApp — whichever is easier.',
+      body: 'Send your question on WhatsApp — we’ll reply within one working day.',
       whatsapp: 'Ask on WhatsApp',
       whatsappMessage: 'Hi Brain Media, I have a question about a project.',
-      callLabel: 'Call Brain Media',
     },
   },
   contact: {
     eyebrow: 'Start',
-    titleLead: 'Got a brand?',
-    titleAccent: 'Let’s build it — and run it.',
+    titleLead: 'Your next idea',
+    titleAccent: 'starts with a message.',
     lead:
-      'A 15-minute call. We listen, ask the right questions, and tell you honestly whether we can help.',
-    cta: 'Book a 15-minute call',
-    whatsappMessage: 'Hi Brain Media, I would like to book a 15-minute call.',
+      'Message us on WhatsApp and tell us about your project. We’ll look at the details and come back with a clear view of the next step — from first idea to launch.',
+    cta: 'Talk to us on WhatsApp',
+    whatsappMessage: 'Hi Brain Media, I have a project and I’d like to talk to you about it.',
     note: 'Replies within one working day.',
     directLabel: 'Or go direct',
     instagram: 'Instagram',
+    pinterest: 'Pinterest',
     email: 'Email',
-    phone: 'Phone',
+    whatsapp: 'WhatsApp',
     location: 'ABU DHABI · UAE',
   },
   footer: {
@@ -692,6 +693,7 @@ const en: Dictionary = {
     ],
     whatsapp: 'WhatsApp',
     instagram: 'Instagram',
+    pinterest: 'Pinterest',
     email: 'Email',
     phone: 'Phone',
     whatsappMessage: 'Hi Brain Media, I found you through the website.',

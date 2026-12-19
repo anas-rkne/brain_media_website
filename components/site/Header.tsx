@@ -5,7 +5,11 @@ import { usePathname } from 'next/navigation';
 import type { Dictionary, Locale } from '@/lib/i18n';
 import { localeShort, localizePath } from '@/lib/i18n/config';
 import { site, whatsappHref } from '@/lib/site';
-import { InstagramIcon, WhatsAppIcon } from '@/components/site/icons';
+import {
+  InstagramIcon,
+  PinterestIcon,
+  WhatsAppIcon,
+} from '@/components/site/icons';
 import styles from './Header.module.css';
 
 type HeaderProps = {
@@ -518,15 +522,26 @@ export default function Header({ locale, nav, whatsappMessage }: HeaderProps) {
           </div>
 
           <div className={styles.menuRow}>
-            <a
-              className={styles.menuInstagram}
-              href={site.instagram.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <InstagramIcon />
-              {site.instagram.handle}
-            </a>
+            <div className={styles.menuSocials}>
+              <a
+                className={styles.menuSocial}
+                href={site.instagram.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <InstagramIcon />
+                {site.instagram.handle}
+              </a>
+              <a
+                className={styles.menuSocial}
+                href={site.pinterest.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <PinterestIcon />
+                {site.pinterest.handle}
+              </a>
+            </div>
 
             <LangSwitch
               className={styles.menuLang}

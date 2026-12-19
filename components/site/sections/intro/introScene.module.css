@@ -1,8 +1,9 @@
 /* Intro — one continuous scroll scene.
-   Six chapters share a single sticky stage and one particle system. The final
-   poster is the canonical, readable copy; every earlier layer is decorative.
-   No gradients for light, no glow, no bloom: hairline rules, square ink points,
-   one yellow accent. */
+   The opening title hands off to a four-column wall of work, then six chapters
+   share one sticky stage and one particle system. The final poster is the
+   canonical, readable copy; every earlier layer is decorative. No gradients
+   for light, no glow, no bloom: hairline rules, square ink points, one yellow
+   accent. */
 
 .root {
   --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
@@ -23,8 +24,9 @@
   padding: calc(var(--bm-header-h) + 30px) var(--edge) var(--bm-section-y-sm);
 }
 
+/* 620svh keeps the script's 220svh wall + 300svh scene timeline in step. */
 .root[data-mode='full'] {
-  block-size: 400svh;
+  block-size: 620svh;
 }
 
 .root[data-mode='full'] .stage {
@@ -50,61 +52,6 @@
   opacity: 0.55;
 }
 
-/* ---------------- scroll HUD ---------------- */
-
-.hud {
-  position: absolute;
-  z-index: 7;
-  inset-block-start: calc(var(--bm-header-h) + 14px);
-  inset-inline: var(--edge);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--bm-muted-2);
-  font-family: var(--mono);
-  font-size: 10px;
-  line-height: 1;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  pointer-events: none;
-}
-
-.root[data-mode='static'] .hud {
-  display: none;
-}
-
-.hudIndex {
-  color: var(--bm-yellow);
-}
-
-.hudName {
-  min-inline-size: 9ch;
-  color: var(--bm-muted);
-}
-
-.hudTrack {
-  flex: 1;
-  block-size: 1px;
-  margin-inline-start: 12px;
-  background: var(--bm-line);
-}
-
-.hudBar {
-  display: block;
-  block-size: 1px;
-  inline-size: 100%;
-  background: var(--bm-yellow);
-  transform: scaleX(0);
-  transform-origin: left center;
-}
-
-html[lang='ar'] .hud {
-  font-family: var(--bm-body);
-  font-size: 11px;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
 /* ---------------- canvas ---------------- */
 
 .canvas {
@@ -127,21 +74,20 @@ html[lang='ar'] .hud {
 .opening {
   display: none;
   position: absolute;
-  z-index: 2;
+  z-index: 5;
   inset: 0;
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--edge);
+  pointer-events: none;
 }
 
 .root[data-mode='full'] .opening {
-  display: block;
+  display: flex;
 }
 
 .openingTitle {
-  position: absolute;
-  inset-inline: 0;
-  inset-block-start: 50%;
   margin: 0;
-  padding-inline: var(--edge);
-  translate: 0 -50%;
   text-align: center;
   font-family: var(--bm-display);
   font-size: clamp(54px, 8.4vw, 132px);
@@ -160,31 +106,87 @@ html[lang='ar'] .hud {
   color: var(--bm-yellow);
 }
 
-.openingFoot {
-  position: absolute;
-  inset-inline: var(--edge);
-  inset-block-end: var(--edge);
-  display: flex;
-  justify-content: space-between;
-  gap: 18px;
-  color: var(--bm-muted-2);
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
 html[lang='ar'] .openingTitle {
   font-size: clamp(40px, 6.2vw, 92px);
   line-height: 1.25;
   letter-spacing: 0;
 }
 
-html[lang='ar'] .openingFoot {
-  font-family: var(--bm-body);
-  font-size: 12px;
-  letter-spacing: 0;
-  text-transform: none;
+/* ---------------- scene 00a — work wall ---------------- */
+
+.gallery {
+  display: none;
+}
+
+.root[data-mode='full'] .gallery {
+  display: block;
+  position: absolute;
+  z-index: 3;
+  inset-inline: 0;
+  /* Begins below the lifted title, which reads as the wall's heading. */
+  inset-block-start: calc(var(--bm-header-h) + clamp(136px, 19vh, 176px));
+  inset-block-end: 0;
+  overflow: hidden;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.galleryColumns {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.3vw, 20px);
+  inline-size: min(100% - 2 * var(--edge), var(--bm-container));
+  margin-inline: auto;
+}
+
+.galleryColumn {
+  display: flex;
+  min-inline-size: 0;
+  flex-direction: column;
+  gap: clamp(10px, 1.3vw, 20px);
+  will-change: transform;
+}
+
+.galleryCard {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--bm-line-soft);
+  border-radius: clamp(10px, 0.9vw, 14px);
+  background: var(--bm-bg-2);
+  line-height: 0;
+  transition: border-color 0.35s ease;
+}
+
+.galleryCard:focus-visible {
+  outline: 2px solid var(--bm-yellow);
+  outline-offset: 4px;
+  border-color: rgba(240, 197, 25, 0.6);
+}
+
+.galleryImage {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  transition:
+    transform 0.9s var(--bm-ease),
+    filter 0.4s ease;
+}
+
+.galleryCard:focus-visible .galleryImage {
+  transform: scale(1.045);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .galleryCard:hover {
+    border-color: rgba(240, 197, 25, 0.6);
+  }
+
+  .galleryCard:hover .galleryImage {
+    transform: scale(1.045);
+  }
 }
 
 /* ---------------- shared scene layer ---------------- */
@@ -643,51 +645,13 @@ html[lang='ar'] .plateName {
 
 .root[data-mode='full'] .poster {
   position: absolute;
-  inset-block: calc(var(--bm-header-h) + 34px) var(--edge);
-  inset-inline: var(--edge);
+  /* Full stage height, so the poster and the centred brain share the same
+     vertical midpoint. Content is short enough to stay clear of the header. */
+  inset: 0 var(--edge);
   inline-size: auto;
   max-inline-size: none;
-  grid-template-rows: auto 1fr auto;
-  align-content: stretch;
   margin: 0;
   opacity: 0;
-}
-
-.posterTop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding-block-end: 12px;
-  border-block-end: 1px solid var(--bm-line);
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--bm-ink);
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.mark {
-  display: inline-block;
-  inline-size: 24px;
-  block-size: 24px;
-  background: var(--bm-ink);
-  -webkit-mask: url('/brand/brain-mark.svg') center / contain no-repeat;
-  mask: url('/brand/brain-mark.svg') center / contain no-repeat;
-}
-
-.posterCoords {
-  color: var(--bm-muted-2);
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  white-space: nowrap;
 }
 
 .posterMain {
@@ -695,6 +659,37 @@ html[lang='ar'] .plateName {
   grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.7fr);
   align-items: center;
   gap: clamp(28px, 5vw, 80px);
+}
+
+/* With the gallery's particle brain kept alive at the end, the poster opens a
+   centre column for it: statement on the start side, aside on the end side,
+   and nothing but the dust mark between them. */
+.root[data-mode='full'] .posterMain {
+  --poster-mark: min(32vw, 50svh, 520px);
+
+  grid-template-columns: minmax(0, 1fr) var(--poster-mark) minmax(0, 1fr);
+  grid-template-areas: 'statement mark aside';
+  gap: 16px clamp(16px, 2.2vw, 36px);
+}
+
+.root[data-mode='full'] .posterStatement {
+  grid-area: statement;
+}
+
+.root[data-mode='full'] .posterAside {
+  grid-area: aside;
+}
+
+.root[data-mode='full'] .posterTitle {
+  font-size: clamp(30px, 3.2vw, 60px);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+html[lang='ar'] .root[data-mode='full'] .posterTitle {
+  font-size: clamp(28px, 3.4vw, 60px);
+  line-height: 1.25;
+  letter-spacing: 0;
 }
 
 .posterStatement {
@@ -773,30 +768,10 @@ html[lang='ar'] .plateName {
   line-height: 1.55;
 }
 
-.posterFoot {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding-block-start: 12px;
-  border-block-start: 1px solid var(--bm-line);
-  color: var(--bm-muted-2);
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
 html[lang='ar'] .posterTitle {
   font-size: clamp(32px, 4.2vw, 64px);
   line-height: 1.22;
   letter-spacing: 0;
-}
-
-html[lang='ar'] .brand {
-  font-family: var(--bm-body);
-  font-size: 13px;
-  letter-spacing: 0;
-  text-transform: none;
 }
 
 html[lang='ar'] .posterLead,
@@ -813,13 +788,6 @@ html[lang='ar'] .metaTerm {
 
 html[lang='ar'] .metaValue {
   line-height: 1.7;
-}
-
-html[lang='ar'] .posterFoot {
-  font-family: var(--bm-body);
-  font-size: 11px;
-  letter-spacing: 0;
-  text-transform: none;
 }
 
 /* ---------------- responsive and fallbacks ---------------- */
@@ -889,26 +857,13 @@ html[lang='ar'] .posterFoot {
     font-size: clamp(34px, 10vw, 50px);
     line-height: 1.02;
   }
-
-  .posterCoords {
-    display: none;
-  }
-
-  .posterFoot {
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .posterTop {
-    align-items: flex-start;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .opening,
+  .gallery,
   .layer,
-  .canvas,
-  .hud {
+  .canvas {
     display: none !important;
   }
 

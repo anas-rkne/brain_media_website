@@ -11,6 +11,10 @@ export const site = {
     handle: '@brain_media.ae',
     url: 'https://instagram.com/brain_media.ae',
   },
+  pinterest: {
+    handle: '@brain_media_ae',
+    url: 'https://www.pinterest.com/brain_media_ae/',
+  },
 } as const;
 
 export function whatsappHref(message: string) {

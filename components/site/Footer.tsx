@@ -7,6 +7,7 @@ import { localeShort, localizePath } from '@/lib/i18n/config';
 import { site, whatsappHref } from '@/lib/site';
 import Shape from './Shapes';
 import type { ShapeName } from './Shapes';
+import BrainMark from './BrainMark';
 import FooterWordmark from './FooterWordmark';
 import { ArrowIcon } from './icons';
 import styles from './footer.module.css';
@@ -25,7 +26,6 @@ const SHAPE_TONE: Record<ShapeName, string> = {
   trefle: 'rgba(238, 238, 238, 0.55)',
 };
 
-const SEPARATOR_SHAPES: ShapeName[] = ['sceau', 'fleur', 'etoile', 'trefle'];
 const SERVICE_SHAPES: ShapeName[] = ['etoile', 'sceau', 'fleur', 'trefle', 'etoile'];
 
 /** `HH:MM` in the city's zone; Latin digits so the column stays aligned. */
@@ -83,14 +83,7 @@ export default function Footer({
       <div className={styles.inner}>
         <div className={styles.sep} aria-hidden="true">
           <span className={styles.sepRule} />
-          {SEPARATOR_SHAPES.map((name, index) => (
-            <Shape
-              key={name}
-              name={name}
-              className={`${styles.sepShape} ${styles[`sepShape${index + 1}`]}`}
-              style={{ color: SHAPE_TONE[name] }}
-            />
-          ))}
+          <BrainMark className={styles.sepBrain} />
           <span className={styles.sepRule} />
         </div>
 
@@ -184,13 +177,6 @@ export default function Footer({
             <p className={styles.colLabel}>{footer.contactLabel}</p>
             <ul className={styles.list}>
               <li>
-                <a className={styles.colLink} href={`tel:${site.phoneHref}`}>
-                  <span className={styles.contactValue} dir="ltr">
-                    {site.phone}
-                  </span>
-                </a>
-              </li>
-              <li>
                 <a
                   className={styles.colLink}
                   href={whatsappHref(footer.whatsappMessage)}
@@ -208,6 +194,16 @@ export default function Footer({
                   rel="noopener noreferrer"
                 >
                   <span>{footer.instagram}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  className={styles.colLink}
+                  href={site.pinterest.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>{footer.pinterest}</span>
                 </a>
               </li>
               <li>

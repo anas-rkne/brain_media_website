@@ -855,10 +855,20 @@
   margin-inline-start: auto;
 }
 
-.menuInstagram {
+.menuSocials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  min-width: 0;
+}
+
+.menuSocial {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  direction: ltr;
+  unicode-bidi: isolate;
   font-size: 0.9375rem;
   font-weight: 500;
   color: var(--nav-2);
@@ -866,11 +876,12 @@
   transition: color 0.3s;
 }
 
-.menuInstagram:hover {
+.menuSocial:hover {
   color: var(--bm-yellow);
 }
 
-.menuInstagram svg {
+.menuSocial svg {
+  flex: none;
   width: 18px;
   height: 18px;
 }
@@ -885,7 +896,7 @@
 .subList a:focus-visible,
 .menuLinks a:focus-visible,
 .menuPlus:focus-visible,
-.menuInstagram:focus-visible {
+.menuSocial:focus-visible {
   outline: 2px solid var(--bm-yellow);
   outline-offset: 3px;
   border-radius: 4px;

@@ -2,7 +2,6 @@ import type { Dictionary } from '@/lib/i18n';
 import type { Locale } from '@/lib/i18n/config';
 import HeroSection from './sections/hero/HeroSection';
 import IntroSection from './sections/intro/IntroSection';
-import ValueSection from './sections/value/ValueSection';
 import ServicesSection from './sections/services/ServicesSection';
 import WorkSection from './sections/work/WorkSection';
 import ProductionSection from './sections/production/ProductionSection';
@@ -23,8 +22,7 @@ export default function Main({
   return (
     <main className="relative">
       <HeroSection dict={dict} />
-      <IntroSection dict={dict} />
-      <ValueSection dict={dict} />
+      <IntroSection dict={dict} locale={locale} />
       <div className="relative mx-2 max-w-content md:mx-4 lg:mx-auto">
         <ServicesSection dict={dict} />
         <WorkSection dict={dict} locale={locale} />

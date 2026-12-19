@@ -6,6 +6,7 @@ import { site, whatsappHref } from '@/lib/site';
 import {
   ArrowIcon,
   InstagramIcon,
+  PinterestIcon,
   WhatsAppIcon,
 } from '@/components/site/icons';
 import styles from './faq.module.css';
@@ -55,9 +56,6 @@ export default function FaqSection({ dict }: { dict: Dictionary }) {
               </a>
 
               <div className={styles.helperLinks}>
-                <a href={`tel:${site.phoneHref}`} aria-label={faq.helper.callLabel}>
-                  {site.phone}
-                </a>
                 <a
                   href={site.instagram.url}
                   target="_blank"
@@ -66,6 +64,15 @@ export default function FaqSection({ dict }: { dict: Dictionary }) {
                 >
                   <InstagramIcon className={styles.helperIcon} />
                   {site.instagram.handle}
+                </a>
+                <a
+                  href={site.pinterest.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={dict.nav.pinterest}
+                >
+                  <PinterestIcon className={styles.helperIcon} />
+                  {site.pinterest.handle}
                 </a>
               </div>
             </aside>

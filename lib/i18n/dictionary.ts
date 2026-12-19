@@ -212,6 +212,7 @@ export interface Dictionary {
     whatsapp: string;
     whatsappAria: string;
     instagram: string;
+    pinterest: string;
     menu: string;
     close: string;
     language: string;
@@ -488,8 +489,6 @@ export interface Dictionary {
       whatsapp: string;
       /** Prefilled WhatsApp text, kept per locale. */
       whatsappMessage: string;
-      /** Accessible name for the written phone number. */
-      callLabel: string;
     };
   };
   /**
@@ -512,8 +511,9 @@ export interface Dictionary {
     directLabel: string;
     /** Row labels; the values themselves live in `lib/site.ts`. */
     instagram: string;
+    pinterest: string;
     email: string;
-    phone: string;
+    whatsapp: string;
     location: string;
   };
   /**
@@ -549,6 +549,7 @@ export interface Dictionary {
     /** Labels for the contact column; values live in `lib/site.ts`. */
     whatsapp: string;
     instagram: string;
+    pinterest: string;
     email: string;
     phone: string;
     /** Prefilled WhatsApp text. */

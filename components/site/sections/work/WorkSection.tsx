@@ -3,7 +3,6 @@ import type { Dictionary } from '@/lib/i18n';
 import type { Locale } from '@/lib/i18n/config';
 import { WORK_PROJECTS } from '@/lib/work';
 import { WORK_TOTAL } from '@/lib/work-archive';
-import SectionHead from '../shared/SectionHead';
 import styles from './work.module.css';
 
 /**
@@ -11,7 +10,7 @@ import styles from './work.module.css';
  * media cards, image edge to edge, caption underneath. The spans alternate
  * 8/4, 4/8, 8/4 on wide screens, collapse to equal halves on tablets, and to
  * a single column on phones. Every card opens its case page; the closing rule
- * opens the archive of all fifty-four.
+ * opens the archive of all fifty-five.
  */
 export default function WorkSection({
   dict,
@@ -26,15 +25,7 @@ export default function WorkSection({
 
   return (
     <section id="work" className={styles.work} aria-labelledby="work-title">
-      {/* The shared section rule fades in with the site's reveal script. When
-          scripting is off, keep this section's rule visible with its content. */}
-      <noscript>
-        <style>{'#work [data-reveal]{opacity:1 !important;transform:none !important;visibility:visible !important;}'}</style>
-      </noscript>
-
       <div className={styles.inner}>
-        <SectionHead label={work.label} aside={work.aside} />
-
         <h2 id="work-title" className={styles.title}>
           {work.titleLead}{' '}
           <span className={styles.accent}>{work.titleAccent}</span>{' '}

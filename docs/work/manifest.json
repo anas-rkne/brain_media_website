@@ -7,9 +7,9 @@
     "rows": 7
   },
   "counts": {
-    "projects": 54,
-    "featured": 15,
-    "identity": 35,
+    "projects": 55,
+    "featured": 16,
+    "identity": 36,
     "content": 17,
     "digital": 2
   },
@@ -19,19 +19,19 @@
       "id": "all",
       "ar": "الكل",
       "en": "All",
-      "count": 54
+      "count": 55
     },
     {
       "id": "featured",
       "ar": "مختارات",
       "en": "Featured",
-      "count": 15
+      "count": 16
     },
     {
       "id": "identity",
       "ar": "الهوية والبراندينغ",
       "en": "Identity & branding",
-      "count": 35
+      "count": 36
     },
     {
       "id": "content",
@@ -194,6 +194,118 @@
       "layout": {
         "x": 3153.4,
         "y": 231.9,
+        "z": 0.22,
+        "width": 452.7,
+        "opacity": 0.88
+      }
+    },
+    {
+      "slug": "shahe",
+      "name": "HIKAYAT SHAHI",
+      "nameAr": "حكاية شاهي",
+      "category": "identity",
+      "year": 2026,
+      "sector": "Tea",
+      "location": "UAE",
+      "services": [
+        "هوية بصرية",
+        "باكيجينغ"
+      ],
+      "featured": true,
+      "website": null,
+      "cover": {
+        "src": "/work/shahe/cover-512.webp",
+        "width": 512,
+        "height": 593,
+        "srcLarge": "/work/shahe/cover-1400.webp",
+        "widthLarge": 1165,
+        "heightLarge": 1350,
+        "alt": {
+          "ar": "حكاية شاهي — Tea",
+          "en": "HIKAYAT SHAHI — Tea"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/shahe/01.webp",
+          "width": 1165,
+          "height": 1350,
+          "alt": {
+            "ar": "حكاية شاهي — صورة 1",
+            "en": "HIKAYAT SHAHI — image 1"
+          }
+        },
+        {
+          "src": "/work/shahe/02.webp",
+          "width": 1165,
+          "height": 1350,
+          "alt": {
+            "ar": "حكاية شاهي — صورة 2",
+            "en": "HIKAYAT SHAHI — image 2"
+          }
+        },
+        {
+          "src": "/work/shahe/03.webp",
+          "width": 1165,
+          "height": 1350,
+          "alt": {
+            "ar": "حكاية شاهي — صورة 3",
+            "en": "HIKAYAT SHAHI — image 3"
+          }
+        },
+        {
+          "src": "/work/shahe/04.webp",
+          "width": 1165,
+          "height": 1350,
+          "alt": {
+            "ar": "حكاية شاهي — صورة 4",
+            "en": "HIKAYAT SHAHI — image 4"
+          }
+        },
+        {
+          "src": "/work/shahe/05.webp",
+          "width": 1080,
+          "height": 1251,
+          "alt": {
+            "ar": "حكاية شاهي — صورة 5",
+            "en": "HIKAYAT SHAHI — image 5"
+          }
+        },
+        {
+          "src": "/work/shahe/06.webp",
+          "width": 1080,
+          "height": 1251,
+          "alt": {
+            "ar": "حكاية شاهي — صورة 6",
+            "en": "HIKAYAT SHAHI — image 6"
+          }
+        },
+        {
+          "src": "/work/shahe/07.webp",
+          "width": 1165,
+          "height": 1350,
+          "alt": {
+            "ar": "حكاية شاهي — صورة 7",
+            "en": "HIKAYAT SHAHI — image 7"
+          }
+        },
+        {
+          "src": "/work/shahe/08.webp",
+          "width": 1165,
+          "height": 1350,
+          "alt": {
+            "ar": "حكاية شاهي — صورة 8",
+            "en": "HIKAYAT SHAHI — image 8"
+          }
+        }
+      ],
+      "story": {
+        "ar": "هوية بصرية متكاملة لـ حكاية شاهي في قطاع Tea — هوية بصرية، باكيجينغ. 2026 · UAE.",
+        "en": "A complete brand identity for HIKAYAT SHAHI, a Tea brand — هوية بصرية / باكيجينغ. 2026 · UAE."
+      },
+      "layout": {
+        "x": 3153.4,
+        "y": 511.9,
         "z": 0.22,
         "width": 452.7,
         "opacity": 0.88

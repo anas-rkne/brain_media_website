@@ -1,5 +1,4 @@
 import type { Dictionary } from '@/lib/i18n';
-import SectionHead from '../shared/SectionHead';
 import ServiceNode from './ServiceNode';
 import ServiceWires from './ServiceWires';
 import BrainMark from './BrainMark';
@@ -21,8 +20,6 @@ export default function ServicesSection({ dict }: { dict: Dictionary }) {
       aria-labelledby="services-title"
     >
       <div className={styles.inner}>
-        <SectionHead label={services.label} aside={services.aside} />
-
         <div className={styles.heading}>
           <h2 id="services-title" className={styles.title} data-reveal="up">
             {services.titleLead}{' '}

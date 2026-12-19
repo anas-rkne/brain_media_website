@@ -24,9 +24,11 @@
 .head {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 18px;
   max-width: 960px;
+  margin-inline: auto;
+  text-align: center;
 }
 
 .eyebrow {
@@ -96,10 +98,11 @@ html[lang='ar'] .aside {
 .tabs {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 6px;
   width: fit-content;
   max-width: 100%;
-  margin-block-start: clamp(28px, 4vh, 42px);
+  margin: clamp(28px, 4vh, 42px) auto 0;
   padding: 5px;
   border: 1px solid var(--bm-line-soft);
   border-radius: 999px;
@@ -186,10 +189,11 @@ html[lang='ar'] .tab {
 
 .groupIntro {
   max-inline-size: 780px;
-  margin: 0 0 30px;
+  margin: 0 auto 30px;
   color: var(--bm-muted);
   font-size: 15px;
   line-height: 1.65;
+  text-align: center;
   text-wrap: pretty;
 }
 
@@ -200,7 +204,7 @@ html[lang='ar'] .groupIntro {
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 296px), 372px));
-  justify-content: start;
+  justify-content: center;
   align-items: stretch;
   gap: 18px;
   padding-block-start: 10px;

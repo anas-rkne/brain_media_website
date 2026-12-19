@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type { Dictionary } from '@/lib/i18n';
+import type { Locale } from '@/lib/i18n/config';
+import type { IntroGalleryItem } from '@/lib/intro-gallery';
 import DisciplineIcon from './DisciplineIcon';
 import IntroCanvas from './IntroCanvas';
 import UaeMap from './UaeMap';
@@ -14,12 +16,61 @@ type Mode = 'static' | 'full';
 
 const OPENING_TITLE_ID = 'intro-opening-title';
 
-const CHAPTERS = ['intro', 'integrated', 'direct', 'location', 'disciplines', 'system'] as const;
-const CHAPTER_AT = [0, 0.18, 0.42, 0.58, 0.72, 0.9] as const;
+/**
+ * Timeline map. The full section is 620svh tall, so there are 520svh of
+ * travel: the first 220svh is the opening title + work wall, and the last
+ * 300svh replays the original scene timeline (old progress 0.2 → 1) at its
+ * original pace.
+ */
+const GALLERY_END = 220 / 520;
+const SCENE_HANDOFF = 0.2;
+/** Dust fades in during the last ~28svh before the wall hands off. */
+const DUST_LEAD = 0.055;
+
+const GALLERY_COLUMN_START = [0.05, 0.066, 0.058, 0.074] as const;
+const GALLERY_COLUMN_END = GALLERY_END - 0.012;
+const GALLERY_FADE_START = GALLERY_END - 0.03;
+const GALLERY_FADE_DURATION = 0.024;
+const TITLE_HOLD_END = 0.045;
+const TITLE_RISE_DURATION = 0.085;
+const TITLE_FADE_START = GALLERY_END - 0.032;
+const TITLE_FADE_DURATION = 0.025;
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 
-export default function IntroScene({ intro }: { intro: Intro }) {
+/** Old scene/canvas progress mapped onto the post-gallery part of the timeline. */
+const sceneTime = (progress: number) =>
+  GALLERY_END +
+  ((progress - SCENE_HANDOFF) / (1 - SCENE_HANDOFF)) * (1 - GALLERY_END);
+const sceneDuration = (duration: number) =>
+  duration * ((1 - GALLERY_END) / (1 - SCENE_HANDOFF));
+
+/**
+ * IntroCanvas progress. It sits at 0 (invisible) during the wall, eases into
+ * the old 0.2 scattered-dust hold as the last cards leave, then follows the
+ * mapped scene progress one-to-one to the poster.
+ */
+const canvasProgress = (progress: number) => {
+  if (progress >= GALLERY_END) {
+    return (
+      SCENE_HANDOFF +
+      ((progress - GALLERY_END) / (1 - GALLERY_END)) * (1 - SCENE_HANDOFF)
+    );
+  }
+  const leadStart = GALLERY_END - DUST_LEAD;
+  if (progress <= leadStart) return 0;
+  return ((progress - leadStart) / DUST_LEAD) * SCENE_HANDOFF;
+};
+
+export default function IntroScene({
+  intro,
+  locale,
+  gallery,
+}: {
+  intro: Intro;
+  locale: Locale;
+  gallery: readonly (readonly IntroGalleryItem[])[];
+}) {
   const rootRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef(0);
   const [mode, setMode] = useState<Mode>('static');
@@ -47,12 +98,13 @@ export default function IntroScene({ intro }: { intro: Intro }) {
       Array.from(root.querySelectorAll<HTMLElement>(`[data-el="${name}"]`));
 
     let killed = false;
-    let lastChapter = -1;
 
     const context = gsap.context(() => {
+      const stage = element('stage');
       const opening = element('opening');
       const openingTitle = element('opening-title');
-      const openingFoot = element('opening-foot');
+      const galleryEl = element('gallery');
+      const galleryColumns = elements('gallery-column');
       const integrated = element('integrated');
       const columns = element('columns');
       const column = elements('column');
@@ -75,7 +127,6 @@ export default function IntroScene({ intro }: { intro: Intro }) {
       const plateTitle = element('plate-title');
       const plateCards = elements('plate-card');
       const poster = element('poster');
-      const posterTop = element('poster-top');
       const posterTitle = element('poster-title');
       const posterTitleLines = posterTitle
         ? Array.from(posterTitle.querySelectorAll(':scope > span'))
@@ -83,38 +134,50 @@ export default function IntroScene({ intro }: { intro: Intro }) {
       const posterLead = element('poster-lead');
       const posterNote = element('poster-note');
       const posterMeta = element('poster-meta');
-      const posterFoot = element('poster-foot');
-      const hudBar = element('hud-bar');
-      const hudIndex = element('hud-index');
-      const hudName = element('hud-name');
-      const hud = element('hud');
 
       const isRtl = window.getComputedStyle(root).direction === 'rtl';
       const dir = isRtl ? -1 : 1;
 
-      const hudLabels = CHAPTERS.map((chapter) => intro.chapters[chapter]);
+      const headerHeight = () =>
+        Number.parseFloat(
+          window.getComputedStyle(root).getPropertyValue('--bm-header-h'),
+        ) || 72;
 
-      const syncHud = (progress: number) => {
-        let chapter = 0;
-        for (let index = CHAPTER_AT.length - 1; index >= 0; index -= 1) {
-          if (progress >= CHAPTER_AT[index]) {
-            chapter = index;
-            break;
-          }
-        }
-
-        if (chapter === lastChapter) return;
-        lastChapter = chapter;
-        if (hudIndex) hudIndex.textContent = String(chapter).padStart(2, '0');
-        if (hudName) hudName.textContent = hudLabels[chapter];
+      // The opening title starts centred at display size and ends as a compact
+      // top-centred section heading, clear of the wall below.
+      const titleEndScale = () => {
+        if (!openingTitle) return 0.5;
+        const startSize =
+          Number.parseFloat(window.getComputedStyle(openingTitle).fontSize) || 64;
+        const targetSize = Math.min(
+          56,
+          Math.max(
+            28,
+            Math.min(window.innerWidth * 0.042, window.innerHeight * 0.058),
+          ),
+        );
+        return Math.min(0.82, Math.max(0.34, targetSize / startSize));
       };
+
+      const titleRiseY = () => {
+        if (!openingTitle) return 0;
+        const stageHeight = stage?.clientHeight || window.innerHeight;
+        const scaledHeight = openingTitle.offsetHeight * titleEndScale();
+        const endCentre = headerHeight() + 20 + scaledHeight / 2;
+        return endCentre - stageHeight / 2;
+      };
+
+      const columnStartY = (index: number) =>
+        (galleryEl?.clientHeight || window.innerHeight) +
+        28 +
+        (index % 2) * 44;
 
       gsap.set(
         [integrated, corridor, location, plates, poster].filter(Boolean),
         { opacity: 0 },
       );
       if (opening) gsap.set(opening, { opacity: 1 });
-      if (hudBar) gsap.set(hudBar, { scaleX: 0, transformOrigin: isRtl ? 'right' : 'left' });
+      if (galleryEl) gsap.set(galleryEl, { autoAlpha: 1 });
 
       // GSAP only renders the first target of a staggered fromTo immediately;
       // later targets would show their base styles until their turn. Set every
@@ -135,10 +198,9 @@ export default function IntroScene({ intro }: { intro: Intro }) {
       gsap.set(mapNode, { opacity: 0, scale: 0.72 });
       gsap.set(plateTitle, { opacity: 0, y: 22 });
       gsap.set(plateCards, { opacity: 0, y: 42 });
-      gsap.set(posterTop, { opacity: 0, y: -10 });
       gsap.set(posterTitleLines, { opacity: 0, yPercent: 18 });
       gsap.set(
-        [posterLead, posterNote, posterMeta, posterFoot].filter(Boolean),
+        [posterLead, posterNote, posterMeta].filter(Boolean),
         { opacity: 0, y: 16 },
       );
 
@@ -155,14 +217,11 @@ export default function IntroScene({ intro }: { intro: Intro }) {
           invalidateOnRefresh: true,
         },
         onUpdate: () => {
-          const progress = timeline.progress();
-          progressRef.current = progress;
-          syncHud(progress);
+          progressRef.current = canvasProgress(timeline.progress());
         },
       });
 
       timeline.to({}, { duration: 1 }, 0);
-      if (hudBar) timeline.to(hudBar, { scaleX: 1, duration: 1 }, 0);
 
       (
         window as unknown as { __introST?: () => unknown }
@@ -179,200 +238,370 @@ export default function IntroScene({ intro }: { intro: Intro }) {
           : null;
       };
 
-      // 00 — the title stays type until the scroll takes it apart.
+      // 00 — the title holds centred, then lifts into the section heading as
+      // the first covers enter from below. It stays up for the whole wall.
       if (openingTitle) {
         timeline.to(
           openingTitle,
-          { opacity: 0, scale: 1.035, yPercent: -2, duration: 0.05 },
-          0.105,
+          {
+            y: titleRiseY,
+            scale: titleEndScale,
+            duration: TITLE_RISE_DURATION,
+            ease: 'power2.inOut',
+          },
+          TITLE_HOLD_END,
+        );
+        timeline.to(
+          openingTitle,
+          { opacity: 0, duration: TITLE_FADE_DURATION, ease: 'power1.in' },
+          TITLE_FADE_START,
         );
       }
-      if (openingFoot) {
-        timeline.to(openingFoot, { opacity: 0, y: 10, duration: 0.045 }, 0.085);
-      }
-      if (opening) {
-        timeline.to(opening, { opacity: 0, duration: 0.04 }, 0.15);
+
+      // 00a — four columns of five covers scroll past at slightly different
+      // offsets, each column travelling its own full length plus one viewport.
+      galleryColumns.forEach((galleryColumn, index) => {
+        const startAt =
+          GALLERY_COLUMN_START[index % GALLERY_COLUMN_START.length];
+        const endAt = (target: HTMLElement) =>
+          -(target.offsetHeight + 28 + ((index + 1) % 2) * 44);
+
+        timeline.fromTo(
+          galleryColumn,
+          { y: () => columnStartY(index) },
+          {
+            y: () => endAt(galleryColumn),
+            duration: GALLERY_COLUMN_END - startAt,
+            ease: 'none',
+          },
+          startAt,
+        );
+      });
+
+      if (galleryEl) {
+        timeline.to(
+          galleryEl,
+          {
+            autoAlpha: 0,
+            duration: GALLERY_FADE_DURATION,
+            ease: 'power1.in',
+          },
+          GALLERY_FADE_START,
+        );
       }
 
       // 01 — six columns, one passing slab, then a single yellow rule.
       if (integrated) {
-        timeline.to(integrated, { opacity: 1, duration: 0.035 }, 0.185);
+        timeline.to(
+          integrated,
+          { opacity: 1, duration: sceneDuration(0.035) },
+          sceneTime(0.185),
+        );
       }
       if (columns) {
         timeline.to(
           column,
-          { opacity: 1, y: 0, duration: 0.075, stagger: 0.006 },
-          0.19,
+          {
+            opacity: 1,
+            y: 0,
+            duration: sceneDuration(0.075),
+            stagger: sceneDuration(0.006),
+          },
+          sceneTime(0.19),
         );
       }
       if (word) {
         timeline.to(
           word,
-          { opacity: 0.9, scale: 1, duration: 0.085 },
-          0.2,
+          { opacity: 0.9, scale: 1, duration: sceneDuration(0.085) },
+          sceneTime(0.2),
         );
       }
       if (slab) {
         timeline.to(
           slab,
-          { xPercent: dir * 170, rotate: 9, opacity: 1, duration: 0.14 },
-          0.22,
+          {
+            xPercent: dir * 170,
+            rotate: 9,
+            opacity: 1,
+            duration: sceneDuration(0.14),
+          },
+          sceneTime(0.22),
         );
-        timeline.to(slab, { opacity: 0, duration: 0.03 }, 0.325);
+        timeline.to(
+          slab,
+          { opacity: 0, duration: sceneDuration(0.03) },
+          sceneTime(0.325),
+        );
       }
       if (lead) {
-        timeline.to(lead, { opacity: 1, y: 0, duration: 0.07 }, 0.235);
+        timeline.to(
+          lead,
+          { opacity: 1, y: 0, duration: sceneDuration(0.07) },
+          sceneTime(0.235),
+        );
       }
       if (collapse) {
-        timeline.to(collapse, { scaleX: 1, duration: 0.05 }, 0.29);
+        timeline.to(
+          collapse,
+          { scaleX: 1, duration: sceneDuration(0.05) },
+          sceneTime(0.29),
+        );
       }
       if (columns) {
         timeline.to(
           column,
-          { opacity: 0, y: -40, duration: 0.05, stagger: 0.004 },
-          0.315,
+          {
+            opacity: 0,
+            y: -40,
+            duration: sceneDuration(0.05),
+            stagger: sceneDuration(0.004),
+          },
+          sceneTime(0.315),
         );
       }
       if (word) {
-        timeline.to(word, { opacity: 0, duration: 0.05 }, 0.325);
+        timeline.to(
+          word,
+          { opacity: 0, duration: sceneDuration(0.05) },
+          sceneTime(0.325),
+        );
       }
       if (lead) {
-        timeline.to(lead, { opacity: 0, duration: 0.04 }, 0.35);
+        timeline.to(
+          lead,
+          { opacity: 0, duration: sceneDuration(0.04) },
+          sceneTime(0.35),
+        );
       }
       if (collapse) {
-        timeline.to(collapse, { opacity: 0, duration: 0.03 }, 0.34);
+        timeline.to(
+          collapse,
+          { opacity: 0, duration: sceneDuration(0.03) },
+          sceneTime(0.34),
+        );
       }
       if (integrated) {
-        timeline.to(integrated, { opacity: 0, duration: 0.035 }, 0.39);
+        timeline.to(
+          integrated,
+          { opacity: 0, duration: sceneDuration(0.035) },
+          sceneTime(0.39),
+        );
       }
 
       // 02 — two walls meet, then the note sits on one surface.
       if (corridor) {
-        timeline.to(corridor, { opacity: 1, duration: 0.035 }, 0.4);
+        timeline.to(
+          corridor,
+          { opacity: 1, duration: sceneDuration(0.035) },
+          sceneTime(0.4),
+        );
       }
       if (corridorWorld) {
-        timeline.to(corridorWorld, { z: 0, duration: 0.15 }, 0.4);
+        timeline.to(
+          corridorWorld,
+          { z: 0, duration: sceneDuration(0.15) },
+          sceneTime(0.4),
+        );
       }
       if (wallLeft) {
         timeline.to(
           wallLeft,
-          { xPercent: 0, rotateY: 4, opacity: 1, duration: 0.085 },
-          0.405,
+          {
+            xPercent: 0,
+            rotateY: 4,
+            opacity: 1,
+            duration: sceneDuration(0.085),
+          },
+          sceneTime(0.405),
         );
       }
       if (wallRight) {
         timeline.to(
           wallRight,
-          { xPercent: 0, rotateY: -4, opacity: 1, duration: 0.085 },
-          0.405,
+          {
+            xPercent: 0,
+            rotateY: -4,
+            opacity: 1,
+            duration: sceneDuration(0.085),
+          },
+          sceneTime(0.405),
         );
       }
       timeline.to(
         [wallLeft, wallRight].filter(Boolean),
-        { opacity: 0, duration: 0.035 },
-        0.44,
+        { opacity: 0, duration: sceneDuration(0.035) },
+        sceneTime(0.44),
       );
       if (corridorWhole) {
         timeline.to(
           corridorWhole,
-          { opacity: 1, scale: 1, y: 0, duration: 0.065 },
-          0.495,
+          {
+            opacity: 1,
+            scale: 1,
+            y: 0,
+            duration: sceneDuration(0.065),
+          },
+          sceneTime(0.495),
         );
       }
       if (corridorWhole) {
-        timeline.to(corridorWhole, { opacity: 0, y: -16, duration: 0.03 }, 0.545);
+        timeline.to(
+          corridorWhole,
+          { opacity: 0, y: -16, duration: sceneDuration(0.03) },
+          sceneTime(0.545),
+        );
       }
       if (corridor) {
-        timeline.to(corridor, { opacity: 0, duration: 0.03 }, 0.56);
+        timeline.to(
+          corridor,
+          { opacity: 0, duration: sceneDuration(0.03) },
+          sceneTime(0.56),
+        );
       }
 
       // 03 — coordinates, the UAE outline and one node. The old discipline
       // row is gone; geography replaces the repetition.
       if (location) {
-        timeline.to(location, { opacity: 1, duration: 0.035 }, 0.58);
+        timeline.to(
+          location,
+          { opacity: 1, duration: sceneDuration(0.035) },
+          sceneTime(0.58),
+        );
       }
       if (locationHead) {
         timeline.to(
           locationHead,
-          { opacity: 1, y: 0, duration: 0.04 },
-          0.585,
+          { opacity: 1, y: 0, duration: sceneDuration(0.04) },
+          sceneTime(0.585),
         );
       }
       if (coords) {
-        timeline.to(coords, { opacity: 1, y: 0, duration: 0.05 }, 0.59);
+        timeline.to(
+          coords,
+          { opacity: 1, y: 0, duration: sceneDuration(0.05) },
+          sceneTime(0.59),
+        );
       }
       if (locationMap) {
-        timeline.to(locationMap, { opacity: 1, duration: 0.055 }, 0.6);
+        timeline.to(
+          locationMap,
+          { opacity: 1, duration: sceneDuration(0.055) },
+          sceneTime(0.6),
+        );
       }
       if (mapOutline) {
         timeline.to(
           mapOutline,
-          { strokeDashoffset: 0, duration: 0.1 },
-          0.61,
+          { strokeDashoffset: 0, duration: sceneDuration(0.1) },
+          sceneTime(0.61),
         );
       }
       if (mapNode) {
         timeline.to(
           mapNode,
-          { opacity: 1, scale: 1, duration: 0.045, transformOrigin: '50% 50%' },
-          0.655,
+          {
+            opacity: 1,
+            scale: 1,
+            duration: sceneDuration(0.045),
+            transformOrigin: '50% 50%',
+          },
+          sceneTime(0.655),
         );
       }
       timeline.to(
         [locationHead, coords, locationMap].filter(Boolean),
-        { opacity: 0, duration: 0.03 },
-        0.682,
+        { opacity: 0, duration: sceneDuration(0.03) },
+        sceneTime(0.682),
       );
       if (location) {
-        timeline.to(location, { opacity: 0, duration: 0.025 }, 0.7);
+        timeline.to(
+          location,
+          { opacity: 0, duration: sceneDuration(0.025) },
+          sceneTime(0.7),
+        );
       }
 
       // 04 — six disciplines as one row of marks, never a deck of cards.
       if (plates) {
-        timeline.to(plates, { opacity: 1, duration: 0.03 }, 0.718);
+        timeline.to(
+          plates,
+          { opacity: 1, duration: sceneDuration(0.03) },
+          sceneTime(0.718),
+        );
       }
       if (plateTitle) {
-        timeline.to(plateTitle, { opacity: 1, y: 0, duration: 0.05 }, 0.722);
+        timeline.to(
+          plateTitle,
+          { opacity: 1, y: 0, duration: sceneDuration(0.05) },
+          sceneTime(0.722),
+        );
       }
       timeline.to(
         plateCards,
-        { opacity: 1, y: 0, duration: 0.06, stagger: 0.004 },
-        0.728,
+        {
+          opacity: 1,
+          y: 0,
+          duration: sceneDuration(0.06),
+          stagger: sceneDuration(0.004),
+        },
+        sceneTime(0.728),
       );
       timeline.to(
         plateCards,
-        { opacity: 0, y: -32, duration: 0.025, stagger: 0.003 },
-        0.83,
+        {
+          opacity: 0,
+          y: -32,
+          duration: sceneDuration(0.025),
+          stagger: sceneDuration(0.003),
+        },
+        sceneTime(0.83),
       );
       if (plateTitle) {
-        timeline.to(plateTitle, { opacity: 0, duration: 0.03 }, 0.83);
+        timeline.to(
+          plateTitle,
+          { opacity: 0, duration: sceneDuration(0.03) },
+          sceneTime(0.83),
+        );
       }
       if (plates) {
-        timeline.to(plates, { opacity: 0, duration: 0.02 }, 0.858);
+        timeline.to(
+          plates,
+          { opacity: 0, duration: sceneDuration(0.02) },
+          sceneTime(0.858),
+        );
       }
 
       // 05 — the poster settles. This block is the canonical, readable copy.
       // The particle mark is gone before the first title line becomes legible,
       // so no text ever sits over dust.
       if (poster) {
-        timeline.to(poster, { opacity: 1, duration: 0.045 }, 0.915);
-      }
-      if (posterTop) {
-        timeline.to(posterTop, { opacity: 1, y: 0, duration: 0.045 }, 0.92);
+        timeline.to(
+          poster,
+          { opacity: 1, duration: sceneDuration(0.045) },
+          sceneTime(0.915),
+        );
       }
       timeline.to(
         posterTitleLines,
-        { opacity: 1, yPercent: 0, duration: 0.06, stagger: 0.012 },
-        0.925,
+        {
+          opacity: 1,
+          yPercent: 0,
+          duration: sceneDuration(0.06),
+          stagger: sceneDuration(0.012),
+        },
+        sceneTime(0.925),
       );
       timeline.to(
-        [posterLead, posterNote, posterMeta, posterFoot].filter(Boolean),
-        { opacity: 1, y: 0, duration: 0.05, stagger: 0.008 },
-        0.932,
+        [posterLead, posterNote, posterMeta].filter(Boolean),
+        {
+          opacity: 1,
+          y: 0,
+          duration: sceneDuration(0.05),
+          stagger: sceneDuration(0.008),
+        },
+        sceneTime(0.932),
       );
-      if (hud) {
-        timeline.to(hud, { opacity: 0, duration: 0.03 }, 0.94);
-      }
 
       const debugParam = new URLSearchParams(window.location.search).get('intro');
       const debug = debugParam === null ? null : Number.parseFloat(debugParam);
@@ -381,8 +610,7 @@ export default function IntroScene({ intro }: { intro: Intro }) {
         const value = clamp01(debug);
         timeline.scrollTrigger?.disable(false);
         timeline.progress(value);
-        progressRef.current = value;
-        syncHud(value);
+        progressRef.current = canvasProgress(value);
       }
 
       document.fonts?.ready.then(() => {
@@ -395,27 +623,12 @@ export default function IntroScene({ intro }: { intro: Intro }) {
       context.revert();
       progressRef.current = 0;
     };
-  }, [mode, intro]);
-
-  const coordinateLine = intro.location.coordinates.join(' / ');
+  }, [mode, intro, locale, gallery]);
 
   return (
     <div ref={rootRef} className={styles.root} data-mode={mode}>
-      <div className={styles.stage}>
+      <div className={styles.stage} data-el="stage">
         <div className={styles.grid} aria-hidden="true" />
-
-        <div className={styles.hud} data-el="hud" aria-hidden="true">
-          <span className={styles.hudIndex} data-el="hud-index">
-            00
-          </span>
-          <span className={styles.hudTotal}>/ 05</span>
-          <span className={styles.hudName} data-el="hud-name">
-            {intro.chapters.intro}
-          </span>
-          <span className={styles.hudTrack}>
-            <span className={styles.hudBar} data-el="hud-bar" />
-          </span>
-        </div>
 
         {mode === 'full' ? (
           <IntroCanvas
@@ -432,9 +645,40 @@ export default function IntroScene({ intro }: { intro: Intro }) {
             <span>{intro.titleLead}</span>
             <span className={styles.accent}>{intro.titleAccent}</span>
           </p>
-          <div className={styles.openingFoot} data-el="opening-foot">
-            <span>{intro.wordmark}</span>
-            <span>{coordinateLine}</span>
+        </div>
+
+        {/* Scene 00a — the work wall: twenty covers, each opening its case. */}
+        <div className={styles.gallery} data-el="gallery">
+          <div className={styles.galleryColumns}>
+            {gallery.map((galleryColumn, columnIndex) => (
+              <div
+                className={styles.galleryColumn}
+                data-el="gallery-column"
+                key={columnIndex}
+              >
+                {galleryColumn.map((item) => (
+                  <a
+                    className={styles.galleryCard}
+                    data-el="gallery-card"
+                    href={`/${locale}/work/${item.slug}`}
+                    aria-label={locale === 'ar' ? item.nameAr : item.name}
+                    key={item.slug}
+                  >
+                    <img
+                      className={styles.galleryImage}
+                      src={item.src}
+                      srcSet={`${item.src} ${item.width}w, ${item.srcLarge} ${item.widthLarge}w`}
+                      sizes="(max-width: 1023px) 24vw, 330px"
+                      width={item.width}
+                      height={item.height}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </a>
+                ))}
+              </div>
+            ))}
           </div>
         </div>
 
@@ -543,14 +787,6 @@ export default function IntroScene({ intro }: { intro: Intro }) {
 
         {/* The canonical poster. Visible without JS, and settled at the end. */}
         <div className={styles.poster} data-el="poster">
-          <div className={styles.posterTop} data-el="poster-top">
-            <span className={styles.brand}>
-              <span className={styles.mark} aria-hidden="true" />
-              {intro.wordmark}
-            </span>
-            <span className={styles.posterCoords}>{coordinateLine}</span>
-          </div>
-
           <div className={styles.posterMain}>
             <div className={styles.posterStatement}>
               <h2 id="intro-title" className={styles.posterTitle} data-el="poster-title">
@@ -579,11 +815,6 @@ export default function IntroScene({ intro }: { intro: Intro }) {
                 ))}
               </dl>
             </div>
-          </div>
-
-          <div className={styles.posterFoot} data-el="poster-foot">
-            <span>{intro.wordmark}</span>
-            <span>{intro.location.city}</span>
           </div>
         </div>
       </div>

@@ -4,7 +4,7 @@ import {
   ArrowIcon,
   InstagramIcon,
   MailIcon,
-  PhoneIcon,
+  PinterestIcon,
   WhatsAppIcon,
 } from '@/components/site/icons';
 import styles from './contact.module.css';
@@ -76,6 +76,22 @@ export default function ContactSection({ dict }: { dict: Dictionary }) {
               </li>
 
               <li>
+                <a
+                  className={styles.row}
+                  href={site.pinterest.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <PinterestIcon className={styles.rowIcon} />
+                  <span className={styles.rowLabel}>{contact.pinterest}</span>
+                  <span className={styles.rowValue} dir="ltr">
+                    {site.pinterest.handle}
+                  </span>
+                  <ArrowIcon className={styles.rowArrow} />
+                </a>
+              </li>
+
+              <li>
                 <a className={styles.row} href={`mailto:${site.email}`}>
                   <MailIcon className={styles.rowIcon} />
                   <span className={styles.rowLabel}>{contact.email}</span>
@@ -87,9 +103,14 @@ export default function ContactSection({ dict }: { dict: Dictionary }) {
               </li>
 
               <li>
-                <a className={styles.row} href={`tel:${site.phoneHref}`}>
-                  <PhoneIcon className={styles.rowIcon} />
-                  <span className={styles.rowLabel}>{contact.phone}</span>
+                <a
+                  className={styles.row}
+                  href={whatsappHref(contact.whatsappMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <WhatsAppIcon className={styles.rowIcon} />
+                  <span className={styles.rowLabel}>{contact.whatsapp}</span>
                   <span className={styles.rowValue} dir="ltr">
                     {site.phone}
                   </span>

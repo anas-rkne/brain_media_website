@@ -8,13 +8,13 @@ const COPY = {
     code: '404 — Work archive',
     title: 'Project not found',
     body: 'This project is not in the archive. It may have moved, or the link is incomplete.',
-    cta: 'See all 54 projects',
+    cta: 'See all 55 projects',
   },
   ar: {
     code: '٤٠٤ — أرشيف الأعمال',
     title: 'المشروع غير موجود',
     body: 'هذا المشروع ليس في الأرشيف. ربما تم نقله، أو أن الرابط غير مكتمل.',
-    cta: 'شاهد كل المشاريع (54)',
+    cta: 'شاهد كل المشاريع (55)',
   },
 } as const;
 
