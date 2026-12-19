@@ -21,7 +21,7 @@ export interface IntroGalleryItem {
  * The assignment balances the native cover heights across the columns (the
  * tall 9:16 covers and the two wide website shots are spread out), so the
  * parallax columns travel similar distances. Only the server component
- * imports this module, which keeps the 55-project manifest out of the client
+ * imports this module, which keeps the 47-project manifest out of the client
  * bundle.
  */
 const COLUMN_SLUGS = [

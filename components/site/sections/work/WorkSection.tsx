@@ -10,7 +10,7 @@ import styles from './work.module.css';
  * media cards, image edge to edge, caption underneath. The spans alternate
  * 8/4, 4/8, 8/4 on wide screens, collapse to equal halves on tablets, and to
  * a single column on phones. Every card opens its case page; the closing rule
- * opens the archive of all fifty-five.
+ * opens the archive of all forty-seven.
  */
 export default function WorkSection({
   dict,

@@ -204,7 +204,7 @@ const en: Dictionary = {
   },
   work: {
     label: 'Selected work',
-    aside: '6 of 55',
+    aside: '6 of 47',
     titleLead: 'We create beautiful, functional,',
     titleAccent: 'technology-forward work',
     titleTail: 'that elevates and unifies experiences across all brand surfaces.',
@@ -254,7 +254,7 @@ const en: Dictionary = {
     titleLead: 'Work',
     titleAccent: 'archive.',
     lead:
-      'Fifty-five projects, three disciplines, three years. Every identity, production and digital product we have shipped — in one place.',
+      'Forty-seven projects, three disciplines, three years. Every identity, production and digital product we have shipped — in one place.',
     statsProjects: 'projects',
     statsIdentities: 'identities',
     statsProductions: 'productions',
@@ -275,13 +275,13 @@ const en: Dictionary = {
     of: 'of',
     project: 'project',
     projects: 'projects',
-    noscript: 'The filters need JavaScript. All 55 projects are listed below.',
+    noscript: 'The filters need JavaScript. All 47 projects are listed below.',
     openProject: 'Open project',
     featuredLabel: 'Featured',
     formatLabel: 'Format',
     metaTitle: 'Work archive — Brain Media',
     metaDescription:
-      'Fifty-five brand identities, productions and digital products made by Brain Media between 2024 and 2026.',
+      'Forty-seven brand identities, productions and digital products made by Brain Media between 2024 and 2026.',
   },
   workCase: {
     back: 'All work',

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T04:41:22.904Z",
+  "generatedAt": "2026-12-19T09:41:49.052Z",
   "ref": {
     "width": 5760,
     "height": 3100,
@@ -7,10 +7,10 @@
     "rows": 7
   },
   "counts": {
-    "projects": 55,
-    "featured": 16,
+    "projects": 47,
+    "featured": 15,
     "identity": 36,
-    "content": 17,
+    "content": 9,
     "digital": 2
   },
   "failures": [],
@@ -19,13 +19,13 @@
       "id": "all",
       "ar": "الكل",
       "en": "All",
-      "count": 55
+      "count": 47
     },
     {
       "id": "featured",
       "ar": "مختارات",
       "en": "Featured",
-      "count": 16
+      "count": 15
     },
     {
       "id": "identity",
@@ -37,7 +37,7 @@
       "id": "content",
       "ar": "المحتوى والإنتاج",
       "en": "Content & production",
-      "count": 17
+      "count": 9
     },
     {
       "id": "digital",
@@ -2663,7 +2663,7 @@
       },
       "gallery": [
         {
-          "src": "/work/de-marquee/01-1400.webp",
+          "src": "/work/de-marquee/01.webp",
           "width": 1400,
           "height": 1864,
           "alt": {
@@ -2672,36 +2672,63 @@
           }
         },
         {
-          "src": "/work/de-marquee/02-1400.webp",
-          "width": 1400,
-          "height": 1864,
+          "src": "/work/de-marquee/02.webp",
+          "width": 1080,
+          "height": 1437,
           "alt": {
             "ar": "دي ماركيه ووتش — صورة 2",
             "en": "De Marquée Watch — image 2"
           }
         },
         {
-          "src": "/work/de-marquee/03-1400.webp",
-          "width": 1400,
-          "height": 1862,
+          "src": "/work/de-marquee/03.webp",
+          "width": 1080,
+          "height": 1437,
           "alt": {
             "ar": "دي ماركيه ووتش — صورة 3",
             "en": "De Marquée Watch — image 3"
           }
         },
         {
-          "src": "/work/de-marquee/04-1400.webp",
+          "src": "/work/de-marquee/04.webp",
           "width": 1080,
           "height": 1437,
           "alt": {
             "ar": "دي ماركيه ووتش — صورة 4",
             "en": "De Marquée Watch — image 4"
           }
+        },
+        {
+          "src": "/work/de-marquee/05.webp",
+          "width": 1080,
+          "height": 1437,
+          "alt": {
+            "ar": "دي ماركيه ووتش — صورة 5",
+            "en": "De Marquée Watch — image 5"
+          }
+        },
+        {
+          "src": "/work/de-marquee/06.webp",
+          "width": 1080,
+          "height": 1437,
+          "alt": {
+            "ar": "دي ماركيه ووتش — صورة 6",
+            "en": "De Marquée Watch — image 6"
+          }
+        },
+        {
+          "src": "/work/de-marquee/07.webp",
+          "width": 1080,
+          "height": 1437,
+          "alt": {
+            "ar": "دي ماركيه ووتش — صورة 7",
+            "en": "De Marquée Watch — image 7"
+          }
         }
       ],
       "story": {
-        "ar": "الوقت يتلبّس الفخامة. محتوى بصري وحملات لـ دي ماركيه ووتش في قطاع Watches — إنتاج بصري، محتوى. 2026 · UAE.",
-        "en": "Visual content and campaigns for De Marquée Watch, a Watches brand — إنتاج بصري / محتوى. 2026 · UAE."
+        "ar": "من الفكرة إلى التنفيذ… أنتجنا محتوى بصريًا يبرز فخامة الساعات المتميزة، ويجسد هوية البراند، ليترك انطباعًا من أول نظرة.",
+        "en": "From idea to execution — we produced visual content that highlights the prestige of fine watches and embodies the brand identity, leaving an impression from the very first look."
       },
       "layout": {
         "x": 3931.7,
@@ -2731,8 +2758,8 @@
         "width": 512,
         "height": 640,
         "srcLarge": "/work/dho5r/cover-1400.webp",
-        "widthLarge": 1350,
-        "heightLarge": 1687,
+        "widthLarge": 1080,
+        "heightLarge": 1350,
         "alt": {
           "ar": "ذخور — F&B",
           "en": "Dho5r — F&B"
@@ -2740,16 +2767,16 @@
       },
       "gallery": [
         {
-          "src": "/work/dho5r/01-1400.webp",
-          "width": 1350,
-          "height": 1687,
+          "src": "/work/dho5r/01.webp",
+          "width": 1080,
+          "height": 1350,
           "alt": {
             "ar": "ذخور — صورة 1",
             "en": "Dho5r — image 1"
           }
         },
         {
-          "src": "/work/dho5r/02-1400.webp",
+          "src": "/work/dho5r/02.webp",
           "width": 1080,
           "height": 1350,
           "alt": {
@@ -2758,27 +2785,36 @@
           }
         },
         {
-          "src": "/work/dho5r/03-1400.webp",
+          "src": "/work/dho5r/03.webp",
           "width": 1080,
-          "height": 1920,
+          "height": 1350,
           "alt": {
             "ar": "ذخور — صورة 3",
             "en": "Dho5r — image 3"
           }
         },
         {
-          "src": "/work/dho5r/04-1400.webp",
+          "src": "/work/dho5r/04.webp",
           "width": 1080,
           "height": 1350,
           "alt": {
             "ar": "ذخور — صورة 4",
             "en": "Dho5r — image 4"
           }
+        },
+        {
+          "src": "/work/dho5r/05.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "ذخور — صورة 5",
+            "en": "Dho5r — image 5"
+          }
         }
       ],
       "story": {
-        "ar": "نكهة من corazón. محتوى بصري وحملات لـ ذخور في قطاع F&B — محتوى، تصوير، مونتاج. 2026 · UAE.",
-        "en": "Visual content and campaigns for Dho5r, a F&B brand — محتوى / تصوير / مونتاج. 2026 · UAE."
+        "ar": "نصنع محتوى يبرز التفاصيل، يحكي قصة البراند، ويحوّل المنتج إلى مشهد يجذب العين",
+        "en": "We create content that brings out the details, tells the brand story, and turns the product into a scene that draws the eye."
       },
       "layout": {
         "x": 3879.9,
@@ -2807,8 +2843,8 @@
         "width": 512,
         "height": 640,
         "srcLarge": "/work/floward/cover-1400.webp",
-        "widthLarge": 1400,
-        "heightLarge": 1750,
+        "widthLarge": 1170,
+        "heightLarge": 1462,
         "alt": {
           "ar": "فلوارد — Flowers",
           "en": "Floward — Flowers"
@@ -2816,45 +2852,72 @@
       },
       "gallery": [
         {
-          "src": "/work/floward/01-1400.webp",
-          "width": 1400,
-          "height": 1750,
+          "src": "/work/floward/01.webp",
+          "width": 1170,
+          "height": 1462,
           "alt": {
             "ar": "فلوارد — صورة 1",
             "en": "Floward — image 1"
           }
         },
         {
-          "src": "/work/floward/02-1400.webp",
-          "width": 1400,
-          "height": 1750,
+          "src": "/work/floward/02.webp",
+          "width": 1080,
+          "height": 1350,
           "alt": {
             "ar": "فلوارد — صورة 2",
             "en": "Floward — image 2"
           }
         },
         {
-          "src": "/work/floward/03-1400.webp",
-          "width": 1400,
-          "height": 1750,
+          "src": "/work/floward/03.webp",
+          "width": 1080,
+          "height": 1350,
           "alt": {
             "ar": "فلوارد — صورة 3",
             "en": "Floward — image 3"
           }
         },
         {
-          "src": "/work/floward/04-1400.webp",
+          "src": "/work/floward/04.webp",
           "width": 1080,
           "height": 1350,
           "alt": {
             "ar": "فلوارد — صورة 4",
             "en": "Floward — image 4"
           }
+        },
+        {
+          "src": "/work/floward/05.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "فلوارد — صورة 5",
+            "en": "Floward — image 5"
+          }
+        },
+        {
+          "src": "/work/floward/06.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "فلوارد — صورة 6",
+            "en": "Floward — image 6"
+          }
+        },
+        {
+          "src": "/work/floward/07.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "فلوارد — صورة 7",
+            "en": "Floward — image 7"
+          }
         }
       ],
       "story": {
-        "ar": "الورد يصل قبل الكلام. محتوى بصري وحملات لـ فلوارد في قطاع Flowers — تجربة رقمية، محتوى. 2026 · UAE.",
-        "en": "Visual content and campaigns for Floward, a Flowers brand — تجربة رقمية / محتوى. 2026 · UAE."
+        "ar": "تجربة رقمية صُممت لـ Floward… بمحتوى يليق باسمٍ أصبح جزءًا من تفاصيل اللحظات الأجمل",
+        "en": "A digital experience designed for Floward — content worthy of a name that has become part of life’s most beautiful moments."
       },
       "layout": {
         "x": 3851.7,
@@ -2862,82 +2925,6 @@
         "z": 0,
         "width": 304.7,
         "opacity": 0.79
-      }
-    },
-    {
-      "slug": "etoile-cafe",
-      "name": "Étoile Cafe",
-      "nameAr": "إيتوال كافيه",
-      "category": "content",
-      "year": 2026,
-      "sector": "Café",
-      "location": "UAE",
-      "services": [
-        "هوية بصرية",
-        "باكيجينغ"
-      ],
-      "featured": false,
-      "website": null,
-      "cover": {
-        "src": "/work/etoile-cafe/cover-512.webp",
-        "width": 512,
-        "height": 910,
-        "srcLarge": "/work/etoile-cafe/cover-1400.webp",
-        "widthLarge": 1080,
-        "heightLarge": 1920,
-        "alt": {
-          "ar": "إيتوال كافيه — Café",
-          "en": "Étoile Cafe — Café"
-        }
-      },
-      "gallery": [
-        {
-          "src": "/work/etoile-cafe/01-1400.webp",
-          "width": 1080,
-          "height": 1920,
-          "alt": {
-            "ar": "إيتوال كافيه — صورة 1",
-            "en": "Étoile Cafe — image 1"
-          }
-        },
-        {
-          "src": "/work/etoile-cafe/02-1400.webp",
-          "width": 1080,
-          "height": 1350,
-          "alt": {
-            "ar": "إيتوال كافيه — صورة 2",
-            "en": "Étoile Cafe — image 2"
-          }
-        },
-        {
-          "src": "/work/etoile-cafe/03-1400.webp",
-          "width": 1400,
-          "height": 1867,
-          "alt": {
-            "ar": "إيتوال كافيه — صورة 3",
-            "en": "Étoile Cafe — image 3"
-          }
-        },
-        {
-          "src": "/work/etoile-cafe/04-1400.webp",
-          "width": 1063,
-          "height": 1328,
-          "alt": {
-            "ar": "إيتوال كافيه — صورة 4",
-            "en": "Étoile Cafe — image 4"
-          }
-        }
-      ],
-      "story": {
-        "ar": "نجمة صغيرة في نهار المدينة. محتوى بصري وحملات لـ إيتوال كافيه في قطاع Café — هوية بصرية، باكيجينغ. 2026 · UAE.",
-        "en": "Visual content and campaigns for Étoile Cafe, a Café brand — هوية بصرية / باكيجينغ. 2026 · UAE."
-      },
-      "layout": {
-        "x": 3959.5,
-        "y": 1574.6,
-        "z": 0,
-        "width": 235.8,
-        "opacity": 0.45
       }
     },
     {
@@ -2949,19 +2936,19 @@
       "sector": "Fragrance",
       "location": "UAE",
       "services": [
-        "محتوى",
+        "إدارة سوشيال",
         "حملات",
-        "تصوير"
+        "محتوى"
       ],
       "featured": false,
       "website": null,
       "cover": {
         "src": "/work/vante/cover-512.webp",
         "width": 512,
-        "height": 683,
+        "height": 640,
         "srcLarge": "/work/vante/cover-1400.webp",
-        "widthLarge": 1400,
-        "heightLarge": 1867,
+        "widthLarge": 1080,
+        "heightLarge": 1350,
         "alt": {
           "ar": "فانتي — Fragrance",
           "en": "VANTÉ — Fragrance"
@@ -2969,16 +2956,16 @@
       },
       "gallery": [
         {
-          "src": "/work/vante/01-1400.webp",
-          "width": 1400,
-          "height": 1867,
+          "src": "/work/vante/01.webp",
+          "width": 1080,
+          "height": 1350,
           "alt": {
             "ar": "فانتي — صورة 1",
             "en": "VANTÉ — image 1"
           }
         },
         {
-          "src": "/work/vante/02-1400.webp",
+          "src": "/work/vante/02.webp",
           "width": 1080,
           "height": 1350,
           "alt": {
@@ -2987,27 +2974,72 @@
           }
         },
         {
-          "src": "/work/vante/03-1400.webp",
-          "width": 1400,
-          "height": 1867,
+          "src": "/work/vante/03.webp",
+          "width": 1080,
+          "height": 1350,
           "alt": {
             "ar": "فانتي — صورة 3",
             "en": "VANTÉ — image 3"
           }
         },
         {
-          "src": "/work/vante/04-1400.webp",
+          "src": "/work/vante/04.webp",
           "width": 1080,
           "height": 1350,
           "alt": {
             "ar": "فانتي — صورة 4",
             "en": "VANTÉ — image 4"
           }
+        },
+        {
+          "src": "/work/vante/05.webp",
+          "width": 1194,
+          "height": 1492,
+          "alt": {
+            "ar": "فانتي — صورة 5",
+            "en": "VANTÉ — image 5"
+          }
+        },
+        {
+          "src": "/work/vante/06.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "فانتي — صورة 6",
+            "en": "VANTÉ — image 6"
+          }
+        },
+        {
+          "src": "/work/vante/07.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "فانتي — صورة 7",
+            "en": "VANTÉ — image 7"
+          }
+        },
+        {
+          "src": "/work/vante/08.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "فانتي — صورة 8",
+            "en": "VANTÉ — image 8"
+          }
+        },
+        {
+          "src": "/work/vante/09.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "فانتي — صورة 9",
+            "en": "VANTÉ — image 9"
+          }
         }
       ],
       "story": {
-        "ar": "عطر… واسم يستحق أن يُلبس. محتوى بصري وحملات لـ فانتي في قطاع Fragrance — محتوى، حملات، تصوير. 2026 · UAE.",
-        "en": "Visual content and campaigns for VANTÉ, a Fragrance brand — محتوى / حملات / تصوير. 2026 · UAE."
+        "ar": "من أعمالنا في قطاع الـ Fragrance في بناء حضور مختلف للبراند من خلال محتوى راقي وحملات مدروسة",
+        "en": "From our work in fragrance — building a distinctive brand presence through refined content and well-crafted campaigns."
       },
       "layout": {
         "x": 3858,
@@ -3028,6 +3060,7 @@
       "services": [
         "إدارة سوشيال",
         "حملات",
+        "تصوير",
         "محتوى"
       ],
       "featured": false,
@@ -3035,10 +3068,10 @@
       "cover": {
         "src": "/work/sukkara-spa/cover-512.webp",
         "width": 512,
-        "height": 910,
+        "height": 640,
         "srcLarge": "/work/sukkara-spa/cover-1400.webp",
-        "widthLarge": 1044,
-        "heightLarge": 1856,
+        "widthLarge": 1080,
+        "heightLarge": 1350,
         "alt": {
           "ar": "سكارة سبا — Spa",
           "en": "Sukkara Spa — Spa"
@@ -3046,16 +3079,16 @@
       },
       "gallery": [
         {
-          "src": "/work/sukkara-spa/01-1400.webp",
-          "width": 1044,
-          "height": 1856,
+          "src": "/work/sukkara-spa/01.webp",
+          "width": 1080,
+          "height": 1350,
           "alt": {
             "ar": "سكارة سبا — صورة 1",
             "en": "Sukkara Spa — image 1"
           }
         },
         {
-          "src": "/work/sukkara-spa/02-1400.webp",
+          "src": "/work/sukkara-spa/02.webp",
           "width": 1080,
           "height": 1350,
           "alt": {
@@ -3064,27 +3097,81 @@
           }
         },
         {
-          "src": "/work/sukkara-spa/03-1400.webp",
-          "width": 1044,
-          "height": 1856,
+          "src": "/work/sukkara-spa/03.webp",
+          "width": 1080,
+          "height": 1350,
           "alt": {
             "ar": "سكارة سبا — صورة 3",
             "en": "Sukkara Spa — image 3"
           }
         },
         {
-          "src": "/work/sukkara-spa/04-1400.webp",
+          "src": "/work/sukkara-spa/04.webp",
           "width": 1080,
           "height": 1350,
           "alt": {
             "ar": "سكارة سبا — صورة 4",
             "en": "Sukkara Spa — image 4"
           }
+        },
+        {
+          "src": "/work/sukkara-spa/05.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "سكارة سبا — صورة 5",
+            "en": "Sukkara Spa — image 5"
+          }
+        },
+        {
+          "src": "/work/sukkara-spa/06.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "سكارة سبا — صورة 6",
+            "en": "Sukkara Spa — image 6"
+          }
+        },
+        {
+          "src": "/work/sukkara-spa/07.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "سكارة سبا — صورة 7",
+            "en": "Sukkara Spa — image 7"
+          }
+        },
+        {
+          "src": "/work/sukkara-spa/08.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "سكارة سبا — صورة 8",
+            "en": "Sukkara Spa — image 8"
+          }
+        },
+        {
+          "src": "/work/sukkara-spa/09.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "سكارة سبا — صورة 9",
+            "en": "Sukkara Spa — image 9"
+          }
+        },
+        {
+          "src": "/work/sukkara-spa/10.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "سكارة سبا — صورة 10",
+            "en": "Sukkara Spa — image 10"
+          }
         }
       ],
       "story": {
-        "ar": "هدوء يبدأ من الحواس. محتوى بصري وحملات لـ سكارة سبا في قطاع Spa — إدارة سوشيال، حملات، محتوى. 2026 · UAE.",
-        "en": "Visual content and campaigns for Sukkara Spa, a Spa brand — إدارة سوشيال / حملات / محتوى. 2026 · UAE."
+        "ar": "أحدث أعمالنا لـ Sukkara Spa في إدارة حسابات السوشيال ميديا | إدارة الحملات الاعلانية | تصوير وصناعة محتوى",
+        "en": "Our latest work for Sukkara Spa: social media management, ad campaign management, and content photography and creation."
       },
       "layout": {
         "x": 3919.2,
@@ -3092,83 +3179,6 @@
         "z": 0,
         "width": 267.4,
         "opacity": 0.79
-      }
-    },
-    {
-      "slug": "flavoro",
-      "name": "Flavoro",
-      "nameAr": "فلافورو",
-      "category": "content",
-      "year": 2026,
-      "sector": "Desserts",
-      "location": "UAE",
-      "services": [
-        "هوية بصرية",
-        "محتوى",
-        "تسويق"
-      ],
-      "featured": true,
-      "website": null,
-      "cover": {
-        "src": "/work/flavoro/cover-512.webp",
-        "width": 512,
-        "height": 910,
-        "srcLarge": "/work/flavoro/cover-1400.webp",
-        "widthLarge": 1400,
-        "heightLarge": 2489,
-        "alt": {
-          "ar": "فلافورو — Desserts",
-          "en": "Flavoro — Desserts"
-        }
-      },
-      "gallery": [
-        {
-          "src": "/work/flavoro/01-1400.webp",
-          "width": 1400,
-          "height": 2489,
-          "alt": {
-            "ar": "فلافورو — صورة 1",
-            "en": "Flavoro — image 1"
-          }
-        },
-        {
-          "src": "/work/flavoro/02-1400.webp",
-          "width": 1080,
-          "height": 1350,
-          "alt": {
-            "ar": "فلافورو — صورة 2",
-            "en": "Flavoro — image 2"
-          }
-        },
-        {
-          "src": "/work/flavoro/03-1400.webp",
-          "width": 1350,
-          "height": 1687,
-          "alt": {
-            "ar": "فلافورو — صورة 3",
-            "en": "Flavoro — image 3"
-          }
-        },
-        {
-          "src": "/work/flavoro/04-1400.webp",
-          "width": 720,
-          "height": 900,
-          "alt": {
-            "ar": "فلافورو — صورة 4",
-            "en": "Flavoro — image 4"
-          }
-        }
-      ],
-      "story": {
-        "ar": "حلا بلون المزاج. محتوى بصري وحملات لـ فلافورو في قطاع Desserts — هوية بصرية، محتوى، تسويق. 2026 · UAE.",
-        "en": "Visual content and campaigns for Flavoro, a Desserts brand — هوية بصرية / محتوى / تسويق. 2026 · UAE."
-      },
-      "layout": {
-        "x": 2383.8,
-        "y": 2922,
-        "z": 0.15,
-        "width": 504.3,
-        "opacity": 0.92
       }
     },
     {
@@ -3191,8 +3201,8 @@
         "width": 512,
         "height": 681,
         "srcLarge": "/work/hilos-de-oro/cover-1400.webp",
-        "widthLarge": 1351,
-        "heightLarge": 1798,
+        "widthLarge": 1015,
+        "heightLarge": 1351,
         "alt": {
           "ar": "هيلوس دي أورو — Fashion",
           "en": "Hilos De Oro — Fashion"
@@ -3200,45 +3210,90 @@
       },
       "gallery": [
         {
-          "src": "/work/hilos-de-oro/01-1400.webp",
-          "width": 1351,
-          "height": 1798,
+          "src": "/work/hilos-de-oro/01.webp",
+          "width": 1015,
+          "height": 1351,
           "alt": {
             "ar": "هيلوس دي أورو — صورة 1",
             "en": "Hilos De Oro — image 1"
           }
         },
         {
-          "src": "/work/hilos-de-oro/02-1400.webp",
-          "width": 1015,
-          "height": 1351,
+          "src": "/work/hilos-de-oro/02.webp",
+          "width": 1400,
+          "height": 1863,
           "alt": {
             "ar": "هيلوس دي أورو — صورة 2",
             "en": "Hilos De Oro — image 2"
           }
         },
         {
-          "src": "/work/hilos-de-oro/03-1400.webp",
-          "width": 1351,
-          "height": 1798,
+          "src": "/work/hilos-de-oro/03.webp",
+          "width": 1400,
+          "height": 1863,
           "alt": {
             "ar": "هيلوس دي أورو — صورة 3",
             "en": "Hilos De Oro — image 3"
           }
         },
         {
-          "src": "/work/hilos-de-oro/04-1400.webp",
-          "width": 1400,
-          "height": 1863,
+          "src": "/work/hilos-de-oro/04.webp",
+          "width": 1080,
+          "height": 1433,
           "alt": {
             "ar": "هيلوس دي أورو — صورة 4",
             "en": "Hilos De Oro — image 4"
           }
+        },
+        {
+          "src": "/work/hilos-de-oro/05.webp",
+          "width": 1400,
+          "height": 1863,
+          "alt": {
+            "ar": "هيلوس دي أورو — صورة 5",
+            "en": "Hilos De Oro — image 5"
+          }
+        },
+        {
+          "src": "/work/hilos-de-oro/06.webp",
+          "width": 1080,
+          "height": 1433,
+          "alt": {
+            "ar": "هيلوس دي أورو — صورة 6",
+            "en": "Hilos De Oro — image 6"
+          }
+        },
+        {
+          "src": "/work/hilos-de-oro/07.webp",
+          "width": 1080,
+          "height": 1433,
+          "alt": {
+            "ar": "هيلوس دي أورو — صورة 7",
+            "en": "Hilos De Oro — image 7"
+          }
+        },
+        {
+          "src": "/work/hilos-de-oro/08.webp",
+          "width": 1080,
+          "height": 1433,
+          "alt": {
+            "ar": "هيلوس دي أورو — صورة 8",
+            "en": "Hilos De Oro — image 8"
+          }
+        },
+        {
+          "src": "/work/hilos-de-oro/09.webp",
+          "width": 1080,
+          "height": 1433,
+          "alt": {
+            "ar": "هيلوس دي أورو — صورة 9",
+            "en": "Hilos De Oro — image 9"
+          }
         }
       ],
       "story": {
-        "ar": "خيوط من ذهب… وأزياء تحكي. محتوى بصري وحملات لـ هيلوس دي أورو في قطاع Fashion — إدارة سوشيال، حملات، محتوى. 2026 · UAE.",
-        "en": "Visual content and campaigns for Hilos De Oro, a Fashion brand — إدارة سوشيال / حملات / محتوى. 2026 · UAE."
+        "ar": "أحدث أعمالنا لـبراند Hilos De Oro في إدارة السوشيال ميديا | إدارة الحملات الاعلانية | صناعة محتوى",
+        "en": "Our latest work for Hilos De Oro: social media management, ad campaign management and content creation."
       },
       "layout": {
         "x": 3906.3,
@@ -3266,10 +3321,10 @@
       "cover": {
         "src": "/work/montero/cover-512.webp",
         "width": 512,
-        "height": 910,
+        "height": 640,
         "srcLarge": "/work/montero/cover-1400.webp",
         "widthLarge": 1080,
-        "heightLarge": 1920,
+        "heightLarge": 1350,
         "alt": {
           "ar": "مونتيرو — Watches",
           "en": "Montero — Watches"
@@ -3277,45 +3332,99 @@
       },
       "gallery": [
         {
-          "src": "/work/montero/01-1400.webp",
+          "src": "/work/montero/01.webp",
           "width": 1080,
-          "height": 1920,
+          "height": 1350,
           "alt": {
             "ar": "مونتيرو — صورة 1",
             "en": "Montero — image 1"
           }
         },
         {
-          "src": "/work/montero/02-1400.webp",
-          "width": 1080,
-          "height": 1350,
+          "src": "/work/montero/02.webp",
+          "width": 1400,
+          "height": 1750,
           "alt": {
             "ar": "مونتيرو — صورة 2",
             "en": "Montero — image 2"
           }
         },
         {
-          "src": "/work/montero/03-1400.webp",
-          "width": 1080,
-          "height": 1920,
+          "src": "/work/montero/03.webp",
+          "width": 1400,
+          "height": 1749,
           "alt": {
             "ar": "مونتيرو — صورة 3",
             "en": "Montero — image 3"
           }
         },
         {
-          "src": "/work/montero/04-1400.webp",
+          "src": "/work/montero/04.webp",
           "width": 1400,
-          "height": 1750,
+          "height": 1749,
           "alt": {
             "ar": "مونتيرو — صورة 4",
             "en": "Montero — image 4"
           }
+        },
+        {
+          "src": "/work/montero/05.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "مونتيرو — صورة 5",
+            "en": "Montero — image 5"
+          }
+        },
+        {
+          "src": "/work/montero/06.webp",
+          "width": 1400,
+          "height": 1750,
+          "alt": {
+            "ar": "مونتيرو — صورة 6",
+            "en": "Montero — image 6"
+          }
+        },
+        {
+          "src": "/work/montero/07.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "مونتيرو — صورة 7",
+            "en": "Montero — image 7"
+          }
+        },
+        {
+          "src": "/work/montero/08.webp",
+          "width": 1400,
+          "height": 1750,
+          "alt": {
+            "ar": "مونتيرو — صورة 8",
+            "en": "Montero — image 8"
+          }
+        },
+        {
+          "src": "/work/montero/09.webp",
+          "width": 1400,
+          "height": 1750,
+          "alt": {
+            "ar": "مونتيرو — صورة 9",
+            "en": "Montero — image 9"
+          }
+        },
+        {
+          "src": "/work/montero/10.webp",
+          "width": 1080,
+          "height": 1350,
+          "alt": {
+            "ar": "مونتيرو — صورة 10",
+            "en": "Montero — image 10"
+          }
         }
       ],
       "story": {
-        "ar": "وقت، حركة، وحضور. محتوى بصري وحملات لـ مونتيرو في قطاع Watches — محتوى، تصميم، إنتاج فيديو. 2026 · UAE.",
-        "en": "Visual content and campaigns for Montero, a Watches brand — محتوى / تصميم / إنتاج فيديو. 2026 · UAE."
+        "ar": "بناء وجود وسائل التواصل الاجتماعي لـ Montero — إنشاء محتوى، تصميم منشورات، وإنتاج فيديو لتقديم العلامة التجارية بمظهر نظيف، حديث، ورفيع.",
+        "en": "Building Montero’s social media presence — content creation, post design and video production that present the brand with a clean, modern and refined look."
       },
       "layout": {
         "x": 4773.6,
@@ -3354,36 +3463,18 @@
       },
       "gallery": [
         {
-          "src": "/work/flowery/01-1400.webp",
+          "src": "/work/flowery/01.webp",
           "width": 1351,
           "height": 1798,
           "alt": {
             "ar": "فلاوري — صورة 1",
             "en": "Flowery — image 1"
           }
-        },
-        {
-          "src": "/work/flowery/02-1400.webp",
-          "width": 1351,
-          "height": 1798,
-          "alt": {
-            "ar": "فلاوري — صورة 2",
-            "en": "Flowery — image 2"
-          }
-        },
-        {
-          "src": "/work/flowery/03-1400.webp",
-          "width": 1351,
-          "height": 1798,
-          "alt": {
-            "ar": "فلاوري — صورة 3",
-            "en": "Flowery — image 3"
-          }
         }
       ],
       "story": {
-        "ar": "كل مناسبة لها وردها. محتوى بصري وحملات لـ فلاوري في قطاع Flowers — إدارة سوشيال، حملات، محتوى. 2026 · UAE.",
-        "en": "Visual content and campaigns for Flowery, a Flowers brand — إدارة سوشيال / حملات / محتوى. 2026 · UAE."
+        "ar": "أحدث أعمالنا لـبراند Flowery في إدارة السوشيال ميديا | إدارة الحملات الاعلانية | صناعة محتوى",
+        "en": "Our latest work for Flowery: social media management, ad campaign management and content creation."
       },
       "layout": {
         "x": 4690.2,
@@ -3402,9 +3493,9 @@
       "sector": "Burgers",
       "location": "UAE",
       "services": [
-        "محتوى",
         "تصوير",
-        "هوية"
+        "محتوى",
+        "مونتاج"
       ],
       "featured": false,
       "website": null,
@@ -3413,8 +3504,8 @@
         "width": 512,
         "height": 638,
         "srcLarge": "/work/she-burger/cover-1400.webp",
-        "widthLarge": 1347,
-        "heightLarge": 1679,
+        "widthLarge": 1080,
+        "heightLarge": 1346,
         "alt": {
           "ar": "شي برجر — Burgers",
           "en": "She Burger — Burgers"
@@ -3422,16 +3513,16 @@
       },
       "gallery": [
         {
-          "src": "/work/she-burger/01-1400.webp",
-          "width": 1347,
-          "height": 1679,
+          "src": "/work/she-burger/01.webp",
+          "width": 1080,
+          "height": 1346,
           "alt": {
             "ar": "شي برجر — صورة 1",
             "en": "She Burger — image 1"
           }
         },
         {
-          "src": "/work/she-burger/02-1400.webp",
+          "src": "/work/she-burger/02.webp",
           "width": 1080,
           "height": 1346,
           "alt": {
@@ -3440,27 +3531,72 @@
           }
         },
         {
-          "src": "/work/she-burger/03-1400.webp",
-          "width": 1347,
-          "height": 1679,
+          "src": "/work/she-burger/03.webp",
+          "width": 1080,
+          "height": 1346,
           "alt": {
             "ar": "شي برجر — صورة 3",
             "en": "She Burger — image 3"
           }
         },
         {
-          "src": "/work/she-burger/04-1400.webp",
+          "src": "/work/she-burger/04.webp",
           "width": 1080,
           "height": 1346,
           "alt": {
             "ar": "شي برجر — صورة 4",
             "en": "She Burger — image 4"
           }
+        },
+        {
+          "src": "/work/she-burger/05.webp",
+          "width": 1080,
+          "height": 1346,
+          "alt": {
+            "ar": "شي برجر — صورة 5",
+            "en": "She Burger — image 5"
+          }
+        },
+        {
+          "src": "/work/she-burger/06.webp",
+          "width": 1080,
+          "height": 1346,
+          "alt": {
+            "ar": "شي برجر — صورة 6",
+            "en": "She Burger — image 6"
+          }
+        },
+        {
+          "src": "/work/she-burger/07.webp",
+          "width": 1080,
+          "height": 1346,
+          "alt": {
+            "ar": "شي برجر — صورة 7",
+            "en": "She Burger — image 7"
+          }
+        },
+        {
+          "src": "/work/she-burger/08.webp",
+          "width": 1080,
+          "height": 1346,
+          "alt": {
+            "ar": "شي برجر — صورة 8",
+            "en": "She Burger — image 8"
+          }
+        },
+        {
+          "src": "/work/she-burger/09.webp",
+          "width": 1080,
+          "height": 1346,
+          "alt": {
+            "ar": "شي برجر — صورة 9",
+            "en": "She Burger — image 9"
+          }
         }
       ],
       "story": {
-        "ar": "برجر بجرأة أنثى. محتوى بصري وحملات لـ شي برجر في قطاع Burgers — محتوى، تصوير، هوية. 2026 · UAE.",
-        "en": "Visual content and campaigns for She Burger, a Burgers brand — محتوى / تصوير / هوية. 2026 · UAE."
+        "ar": "من الفكرة إلى التنفيذ، نشتغل على كل مشروع بأسلوب إبداعي يربط بين الهوية والمنتج والتجربة البصرية. نصنع محتوى يبرز التفاصيل، يحكي قصة البراند، ويحوّل المنتج إلى مشهد يجذب العين قبل الشهية",
+        "en": "From idea to execution, we work on every project with a creative approach that connects identity, product and visual experience. We create content that brings out the details, tells the brand story and turns the product into a scene that attracts the eye before the appetite."
       },
       "layout": {
         "x": 4618.5,
@@ -3468,390 +3604,6 @@
         "z": 0,
         "width": 199.1,
         "opacity": 0.69
-      }
-    },
-    {
-      "slug": "vox-cinemas",
-      "name": "VOX Cinemas",
-      "nameAr": "فوكس سينما",
-      "category": "content",
-      "year": 2025,
-      "sector": "Cinema",
-      "location": "UAE",
-      "services": [
-        "إنتاج بصري",
-        "تصوير"
-      ],
-      "featured": false,
-      "website": null,
-      "cover": {
-        "src": "/work/vox-cinemas/cover-512.webp",
-        "width": 512,
-        "height": 681,
-        "srcLarge": "/work/vox-cinemas/cover-1400.webp",
-        "widthLarge": 1351,
-        "heightLarge": 1798,
-        "alt": {
-          "ar": "فوكس سينما — Cinema",
-          "en": "VOX Cinemas — Cinema"
-        }
-      },
-      "gallery": [
-        {
-          "src": "/work/vox-cinemas/01-1400.webp",
-          "width": 1351,
-          "height": 1798,
-          "alt": {
-            "ar": "فوكس سينما — صورة 1",
-            "en": "VOX Cinemas — image 1"
-          }
-        },
-        {
-          "src": "/work/vox-cinemas/02-1400.webp",
-          "width": 1351,
-          "height": 1798,
-          "alt": {
-            "ar": "فوكس سينما — صورة 2",
-            "en": "VOX Cinemas — image 2"
-          }
-        },
-        {
-          "src": "/work/vox-cinemas/03-1400.webp",
-          "width": 1351,
-          "height": 1798,
-          "alt": {
-            "ar": "فوكس سينما — صورة 3",
-            "en": "VOX Cinemas — image 3"
-          }
-        }
-      ],
-      "story": {
-        "ar": "إنتاج بصري يحاكي عالم الأفلام. محتوى بصري وحملات لـ فوكس سينما في قطاع Cinema — إنتاج بصري، تصوير. 2025 · UAE.",
-        "en": "Visual content and campaigns for VOX Cinemas, a Cinema brand — إنتاج بصري / تصوير. 2025 · UAE."
-      },
-      "layout": {
-        "x": 4570,
-        "y": 1550.7,
-        "z": 0,
-        "width": 256.9,
-        "opacity": 0.77
-      }
-    },
-    {
-      "slug": "arabica",
-      "name": "%Arabica",
-      "nameAr": "٪ عربيكا",
-      "category": "content",
-      "year": 2025,
-      "sector": "Coffee",
-      "location": "UAE",
-      "services": [
-        "تصوير",
-        "إنتاج بصري"
-      ],
-      "featured": false,
-      "website": null,
-      "cover": {
-        "src": "/work/arabica/cover-512.webp",
-        "width": 512,
-        "height": 681,
-        "srcLarge": "/work/arabica/cover-1400.webp",
-        "widthLarge": 1351,
-        "heightLarge": 1798,
-        "alt": {
-          "ar": "٪ عربيكا — Coffee",
-          "en": "%Arabica — Coffee"
-        }
-      },
-      "gallery": [
-        {
-          "src": "/work/arabica/01-1400.webp",
-          "width": 1351,
-          "height": 1798,
-          "alt": {
-            "ar": "٪ عربيكا — صورة 1",
-            "en": "%Arabica — image 1"
-          }
-        },
-        {
-          "src": "/work/arabica/02-1400.webp",
-          "width": 1351,
-          "height": 1798,
-          "alt": {
-            "ar": "٪ عربيكا — صورة 2",
-            "en": "%Arabica — image 2"
-          }
-        },
-        {
-          "src": "/work/arabica/03-1400.webp",
-          "width": 1351,
-          "height": 1798,
-          "alt": {
-            "ar": "٪ عربيكا — صورة 3",
-            "en": "%Arabica — image 3"
-          }
-        }
-      ],
-      "story": {
-        "ar": "قهوة تبدأ من الحبة. محتوى بصري وحملات لـ ٪ عربيكا في قطاع Coffee — تصوير، إنتاج بصري. 2025 · UAE.",
-        "en": "Visual content and campaigns for %Arabica, a Coffee brand — تصوير / إنتاج بصري. 2025 · UAE."
-      },
-      "layout": {
-        "x": 4703.8,
-        "y": 2012.1,
-        "z": 0,
-        "width": 326.9,
-        "opacity": 0.62
-      }
-    },
-    {
-      "slug": "sharjah-book-fair",
-      "name": "Sharjah Book Fair",
-      "nameAr": "معرض الشارقة للكتاب",
-      "category": "content",
-      "year": 2024,
-      "sector": "Events",
-      "location": "Sharjah",
-      "services": [
-        "تصميم",
-        "تطبيقات"
-      ],
-      "featured": false,
-      "website": null,
-      "cover": {
-        "src": "/work/sharjah-book-fair/cover-512.webp",
-        "width": 512,
-        "height": 512,
-        "srcLarge": "/work/sharjah-book-fair/cover-1400.webp",
-        "widthLarge": 1400,
-        "heightLarge": 1400,
-        "alt": {
-          "ar": "معرض الشارقة للكتاب — Events",
-          "en": "Sharjah Book Fair — Events"
-        }
-      },
-      "gallery": [
-        {
-          "src": "/work/sharjah-book-fair/01-1400.webp",
-          "width": 1400,
-          "height": 1400,
-          "alt": {
-            "ar": "معرض الشارقة للكتاب — صورة 1",
-            "en": "Sharjah Book Fair — image 1"
-          }
-        },
-        {
-          "src": "/work/sharjah-book-fair/02-1400.webp",
-          "width": 1400,
-          "height": 1400,
-          "alt": {
-            "ar": "معرض الشارقة للكتاب — صورة 2",
-            "en": "Sharjah Book Fair — image 2"
-          }
-        },
-        {
-          "src": "/work/sharjah-book-fair/03-1400.webp",
-          "width": 1400,
-          "height": 1400,
-          "alt": {
-            "ar": "معرض الشارقة للكتاب — صورة 3",
-            "en": "Sharjah Book Fair — image 3"
-          }
-        }
-      ],
-      "story": {
-        "ar": "من قلب معرض الشارقة للكتاب. محتوى بصري وحملات لـ معرض الشارقة للكتاب في قطاع Events — تصميم، تطبيقات. 2024 · Sharjah.",
-        "en": "Visual content and campaigns for Sharjah Book Fair, a Events brand — تصميم / تطبيقات. 2024 · Sharjah."
-      },
-      "layout": {
-        "x": 4618.3,
-        "y": 2463.2,
-        "z": 0.09,
-        "width": 259.9,
-        "opacity": 0.54
-      }
-    },
-    {
-      "slug": "tabarak",
-      "name": "Tabarak",
-      "nameAr": "تبارك",
-      "category": "content",
-      "year": 2024,
-      "sector": "Gifts",
-      "location": "UAE",
-      "services": [
-        "تصميم",
-        "هوية"
-      ],
-      "featured": false,
-      "website": null,
-      "cover": {
-        "src": "/work/tabarak/cover-512.webp",
-        "width": 512,
-        "height": 512,
-        "srcLarge": "/work/tabarak/cover-1400.webp",
-        "widthLarge": 1400,
-        "heightLarge": 1400,
-        "alt": {
-          "ar": "تبارك — Gifts",
-          "en": "Tabarak — Gifts"
-        }
-      },
-      "gallery": [
-        {
-          "src": "/work/tabarak/01-1400.webp",
-          "width": 1400,
-          "height": 1400,
-          "alt": {
-            "ar": "تبارك — صورة 1",
-            "en": "Tabarak — image 1"
-          }
-        },
-        {
-          "src": "/work/tabarak/02-1400.webp",
-          "width": 1400,
-          "height": 1400,
-          "alt": {
-            "ar": "تبارك — صورة 2",
-            "en": "Tabarak — image 2"
-          }
-        },
-        {
-          "src": "/work/tabarak/03-1400.webp",
-          "width": 1400,
-          "height": 1400,
-          "alt": {
-            "ar": "تبارك — صورة 3",
-            "en": "Tabarak — image 3"
-          }
-        }
-      ],
-      "story": {
-        "ar": "هدية لها هوية. محتوى بصري وحملات لـ تبارك في قطاع Gifts — تصميم، هوية. 2024 · UAE.",
-        "en": "Visual content and campaigns for Tabarak, a Gifts brand — تصميم / هوية. 2024 · UAE."
-      },
-      "layout": {
-        "x": 4609.8,
-        "y": 2953.7,
-        "z": 0,
-        "width": 244.7,
-        "opacity": 0.51
-      }
-    },
-    {
-      "slug": "billion-followers",
-      "name": "Billion Followers Summit",
-      "nameAr": "قمة المليار متابع",
-      "category": "content",
-      "year": 2024,
-      "sector": "Events",
-      "location": "Dubai",
-      "services": [
-        "تصميم",
-        "تطبيقات"
-      ],
-      "featured": false,
-      "website": null,
-      "cover": {
-        "src": "/work/billion-followers/cover-512.webp",
-        "width": 512,
-        "height": 512,
-        "srcLarge": "/work/billion-followers/cover-1400.webp",
-        "widthLarge": 1400,
-        "heightLarge": 1400,
-        "alt": {
-          "ar": "قمة المليار متابع — Events",
-          "en": "Billion Followers Summit — Events"
-        }
-      },
-      "gallery": [
-        {
-          "src": "/work/billion-followers/01-1400.webp",
-          "width": 1400,
-          "height": 1400,
-          "alt": {
-            "ar": "قمة المليار متابع — صورة 1",
-            "en": "Billion Followers Summit — image 1"
-          }
-        },
-        {
-          "src": "/work/billion-followers/02-1400.webp",
-          "width": 1400,
-          "height": 1400,
-          "alt": {
-            "ar": "قمة المليار متابع — صورة 2",
-            "en": "Billion Followers Summit — image 2"
-          }
-        },
-        {
-          "src": "/work/billion-followers/03-1400.webp",
-          "width": 1400,
-          "height": 1400,
-          "alt": {
-            "ar": "قمة المليار متابع — صورة 3",
-            "en": "Billion Followers Summit — image 3"
-          }
-        }
-      ],
-      "story": {
-        "ar": "منصة تجمع المليار. محتوى بصري وحملات لـ قمة المليار متابع في قطاع Events — تصميم، تطبيقات. 2024 · Dubai.",
-        "en": "Visual content and campaigns for Billion Followers Summit, a Events brand — تصميم / تطبيقات. 2024 · Dubai."
-      },
-      "layout": {
-        "x": 5394.5,
-        "y": 140.4,
-        "z": 0,
-        "width": 288.9,
-        "opacity": 0.62
-      }
-    },
-    {
-      "slug": "ghayth-marwan",
-      "name": "Ghayth Marwan",
-      "nameAr": "غيث مروان",
-      "category": "content",
-      "year": 2025,
-      "sector": "Personal brand",
-      "location": "UAE",
-      "services": [
-        "تسويق",
-        "محتوى"
-      ],
-      "featured": false,
-      "website": null,
-      "cover": {
-        "src": "/work/ghayth-marwan/cover-512.webp",
-        "width": 512,
-        "height": 638,
-        "srcLarge": "/work/ghayth-marwan/cover-1400.webp",
-        "widthLarge": 1347,
-        "heightLarge": 1679,
-        "alt": {
-          "ar": "غيث مروان — Personal brand",
-          "en": "Ghayth Marwan — Personal brand"
-        }
-      },
-      "gallery": [
-        {
-          "src": "/work/ghayth-marwan/01-1400.webp",
-          "width": 1347,
-          "height": 1679,
-          "alt": {
-            "ar": "غيث مروان — صورة 1",
-            "en": "Ghayth Marwan — image 1"
-          }
-        }
-      ],
-      "story": {
-        "ar": "شخصية… قبل المحتوى. محتوى بصري وحملات لـ غيث مروان في قطاع Personal brand — تسويق، محتوى. 2025 · UAE.",
-        "en": "Visual content and campaigns for Ghayth Marwan, a Personal brand brand — تسويق / محتوى. 2025 · UAE."
-      },
-      "layout": {
-        "x": 5549.3,
-        "y": 591.2,
-        "z": 0,
-        "width": 304.8,
-        "opacity": 0.64
       }
     },
     {

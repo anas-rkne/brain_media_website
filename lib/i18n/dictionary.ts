@@ -92,7 +92,7 @@ export interface WorkArchiveCopy {
 export interface WorkCaseCopy {
   back: string;
   indexLabel: string;
-  /** Joins the index and the total, e.g. "12 of 54". */
+  /** Joins the index and the total, e.g. "12 of 47". */
   of: string;
   servicesLabel: string;
   sectorLabel: string;
