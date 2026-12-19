@@ -123,10 +123,11 @@ html[lang='ar'] .description {
 }
 
 .actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+  inline-size: 100%;
+  max-inline-size: 520px;
   margin-block-start: clamp(26px, 4vh, 40px);
 }
 
@@ -134,6 +135,7 @@ html[lang='ar'] .description {
   position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   min-block-size: 54px;
   padding-inline: 26px;
@@ -361,12 +363,7 @@ html[lang='ar'] .primary:hover .arrow,
 
   .actions {
     inline-size: 100%;
-  }
-
-  .primary,
-  .secondary {
-    flex: 1 1 100%;
-    justify-content: center;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
