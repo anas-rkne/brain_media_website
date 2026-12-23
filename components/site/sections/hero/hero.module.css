@@ -122,6 +122,12 @@ html[lang='ar'] .headline {
   pointer-events: none;
 }
 
+/* The fallback still is composed for the LTR layout (brain on the right);
+   mirror it in RTL so the brain, halves and traces match the live scene. */
+html[dir='rtl'] .fallback {
+  transform: scaleX(-1);
+}
+
 /* ---------------- body copy + actions ---------------- */
 
 .body {

@@ -47,6 +47,7 @@ const BG_FRAGMENT = `
 uniform vec2 uCenter;
 uniform vec2 uRes;
 uniform float uTime;
+uniform float uMirror;
 varying vec2 vUv;
 
 float hash(float n) {
@@ -56,26 +57,31 @@ float hash(float n) {
 void main() {
   vec3 base = vec3(5.0 / 255.0, 6.0 / 255.0, 8.0 / 255.0);
 
+  // In RTL the whole field mirrors with the brain: analogue stays on the
+  // copy (text) side and digital runs out toward the page edge.
+  float ux = uMirror > 0.5 ? vUv.x : 1.0 - vUv.x;
+  float crx = uMirror > 0.5 ? uCenter.x : 1.0 - uCenter.x;
+
   // A field of signal lanes: analogue EEG-like waves on the creative left,
   // stepped logic pulses on the digital right, resolving across the brain.
   float laneCount = 30.0;
   float lane = floor(vUv.y * laneCount);
   float laneCenter = (lane + 0.5) / laneCount;
   float seed = lane * 17.0 + 3.0;
-  float cx = uCenter.x;
+  float cx = crx;
 
   // Strongest around the specimen, fading toward the page edges.
-  float windowX = exp(-pow((vUv.x - cx) / 0.42, 2.0));
+  float windowX = exp(-pow((ux - cx) / 0.42, 2.0));
   float windowY = exp(-pow((vUv.y - uCenter.y) / 0.4, 2.0));
   float window = windowX * (0.3 + 0.7 * windowY);
 
   // Analog wave (smooth harmonics) vs digital level (stepped bits that
   // stream slowly outward like data shifting through the lanes).
-  float analog = sin(vUv.x * 26.0 + seed * 1.7 + uTime * 0.33) * 0.5
-    + sin(vUv.x * 47.0 + seed * 3.1 - uTime * 0.21) * 0.28;
+  float analog = sin(ux * 26.0 + seed * 1.7 + uTime * 0.33) * 0.5
+    + sin(ux * 47.0 + seed * 3.1 - uTime * 0.21) * 0.28;
   analog *= (0.0045 + hash(seed) * 0.0035) * (0.86 + 0.14 * sin(uTime * 0.35 + seed));
   float cell = floor(
-    (vUv.x - cx) * 46.0 + hash(seed) * 7.0
+    (ux - cx) * 46.0 + hash(seed) * 7.0
       - uTime * (0.26 + hash(seed + 4.0) * 0.28)
   );
   float bit = step(0.5, hash(cell + seed * 13.0));
@@ -83,7 +89,7 @@ void main() {
   float mixDig = smoothstep(
     cx - 0.14 - 0.015 * sin(uTime * 0.41),
     cx + 0.14 + 0.015 * sin(uTime * 0.33 + 1.0),
-    vUv.x
+    ux
   );
   float wave = mix(analog, digital, mixDig);
 
@@ -101,14 +107,14 @@ void main() {
   float head = step(0.82, hash(seed + 11.0));
   float hs = 0.028 + hash(seed + 29.0) * 0.026;
   float hx = fract(uTime * hs + hash(seed + 23.0));
-  float glint = head * exp(-pow((vUv.x - hx) / 0.02, 2.0)) * alpha;
+  float glint = head * exp(-pow((ux - hx) / 0.02, 2.0)) * alpha;
   col += vec3(0.95, 0.8, 0.28) * glint * 0.55;
 
   // Two or three fast carrier glints cross rare lanes every so often.
   float carrier = step(0.93, hash(seed + 31.0));
   float cs = 0.07 + hash(seed + 37.0) * 0.025;
   float hx2 = fract(uTime * cs + hash(seed + 41.0));
-  float glint2 = carrier * exp(-pow((vUv.x - hx2) / 0.016, 2.0)) * alpha;
+  float glint2 = carrier * exp(-pow((ux - hx2) / 0.016, 2.0)) * alpha;
   col += vec3(0.96, 0.82, 0.34) * glint2 * 0.7;
 
   gl_FragColor = vec4(col, 1.0);
@@ -963,6 +969,7 @@ export async function createNeuralBrain(
     uCenter: { value: new THREE.Vector2(0.7, 0.5) },
     uRes: { value: new THREE.Vector2(1, 1) },
     uTime: { value: 0 },
+    uMirror: { value: 1 },
   };
   const backdropGeometry = new THREE.PlaneGeometry(2, 2);
   const backdropMaterial = new THREE.ShaderMaterial({
@@ -1083,6 +1090,7 @@ export async function createNeuralBrain(
   let baseX = 0;
   let baseY = 0;
   let baseScaleX = 1;
+  let mirror = false;
 
   /**
    * Idle "studio rig": layered motion with incommensurate periods so the
@@ -1094,13 +1102,21 @@ export async function createNeuralBrain(
    *  - pointer parallax stays as a subtle extra on fine pointers.
    */
   function applyTransform(time: number, dt: number, immediate: boolean) {
+    // In RTL the specimen is mirrored around its own centre: the charcoal
+    // (creative) half faces the copy on the right, the yellow PCB half and
+    // its circuit fan bleed toward the outer left edge — the exact mirror of
+    // the English composition.
+    const dir = mirror ? -1 : 1;
+
     if (reduced) {
       root.rotation.set(0, 0, 0);
       root.position.set(baseX, baseY, 0);
-      root.scale.set(baseScaleX, 1, 1);
+      root.scale.set(dir * baseScaleX, 1, 1);
       circuit.position.set(baseX, baseY, 0);
-      circuit.scale.set(1, 1, 1);
-      uniforms.uLight.value.set(-0.28, 0.55, 0.78).normalize();
+      circuit.scale.set(dir, 1, 1);
+      uniforms.uLight.value
+        .set(-0.28 * dir, 0.55, 0.78)
+        .normalize();
       return;
     }
 
@@ -1111,7 +1127,7 @@ export async function createNeuralBrain(
     const idleRoll =
       Math.sin(time * 0.12 + 1.1) * 0.012 + Math.sin(time * 0.047 + 0.4) * 0.005;
 
-    const targetYaw = idleYaw + pointer.x * 0.13;
+    const targetYaw = (idleYaw + pointer.x * 0.13) * dir;
     const targetPitch = idlePitch - pointer.y * 0.07;
     if (immediate) {
       yaw = targetYaw;
@@ -1121,28 +1137,30 @@ export async function createNeuralBrain(
       yaw += (targetYaw - yaw) * ease;
       pitch += (targetPitch - pitch) * ease;
     }
-    root.rotation.set(pitch, yaw, idleRoll + pointer.x * 0.008);
+    root.rotation.set(pitch, yaw, (idleRoll + pointer.x * 0.008) * dir);
 
     // Slow float and breath; the copper traces lag behind for micro-depth.
     const floatX =
-      Math.sin(time * 0.11 + 0.8) * 0.012 + Math.sin(time * 0.052 + 2.2) * 0.007;
+      (Math.sin(time * 0.11 + 0.8) * 0.012 + Math.sin(time * 0.052 + 2.2) * 0.007) *
+      dir;
     const floatY =
       Math.sin(time * 0.137 + 0.3) * 0.014 + Math.sin(time * 0.059 + 1.7) * 0.006;
     const breath =
       1 + Math.sin(time * 0.21) * 0.008 + Math.sin(time * 0.083 + 1.1) * 0.004;
 
     root.position.set(baseX + floatX, baseY + floatY, 0);
-    root.scale.set(baseScaleX * breath, breath, 1);
+    root.scale.set(dir * baseScaleX * breath, breath, 1);
     circuit.position.set(baseX + floatX * 0.58, baseY + floatY * 0.58, 0);
     circuit.scale.set(
-      1 + (breath - 1) * 0.45,
+      dir * (1 + (breath - 1) * 0.45),
       1 + (breath - 1) * 0.45,
       1,
     );
 
     // Studio key light drifting slowly around the specimen.
     const lx =
-      -0.24 + Math.sin(time * 0.13) * 0.46 + Math.sin(time * 0.057) * 0.16;
+      (-0.24 + Math.sin(time * 0.13) * 0.46 + Math.sin(time * 0.057) * 0.16) *
+      dir;
     const ly = 0.55 + Math.sin(time * 0.097) * 0.1 + Math.sin(time * 0.041 + 1.0) * 0.04;
     uniforms.uLight.value.set(lx, ly, 0.78).normalize();
   }
@@ -1167,6 +1185,9 @@ export async function createNeuralBrain(
     const titleEl = document.getElementById('hero-title');
     const bodyEl = document.getElementById('hero-body');
     const stacked = window.matchMedia('(max-width: 1023px)').matches;
+    const isRtl = getComputedStyle(document.documentElement).direction === 'rtl';
+    mirror = isRtl;
+    bgUniforms.uMirror.value = isRtl ? 0 : 1;
 
     let rectW = width * 0.46;
     let rectH = height * 0.66;
@@ -1193,9 +1214,11 @@ export async function createNeuralBrain(
     } else {
       /* Desktop composition is measured from the real DOM: the brain and its
          trace fan-out fill the zone between the longest headline line and the
-         right margin, keeping equal visual margins and staying inside the
-         header / bottom safety area on any monitor. */
-      const rtl = getComputedStyle(document.documentElement).direction === 'rtl';
+         outer margin, keeping equal visual margins and staying inside the
+         header / bottom safety area on any monitor. In RTL the cluster is
+         mirrored, so the traces bleed toward the left gutter and the brain
+         faces the copy on the right. */
+      const rtl = isRtl;
       const gutterL = innerRect ? Math.max(0, innerRect.left - canvasRect.left) : width * 0.042;
       const gutterR = innerRect ? Math.max(0, canvasRect.right - innerRect.right) : gutterL;
       const gap = Math.min(40, Math.max(24, width * 0.025));
@@ -1247,7 +1270,7 @@ export async function createNeuralBrain(
       const clusterLeft = rtl ? zoneLeft : zoneRight - clusterW;
       const clusterRight = clusterLeft + clusterW;
       centerX = rtl
-        ? clusterLeft + 0.838 * pxPerWorld
+        ? clusterLeft + 1.5 * T * pxPerWorld
         : clusterRight - 1.5 * T * pxPerWorld;
       traceScale = T;
       traceOpacity = T < 0.98 ? 1.15 : 1;
