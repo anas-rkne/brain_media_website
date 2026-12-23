@@ -67,7 +67,8 @@
 .bar {
   pointer-events: auto;
   position: relative;
-  width: min(100% - 2 * var(--bm-gutter), var(--bm-container));
+  width: calc(100% - 2 * var(--bm-gutter));
+  max-width: 1760px;
   height: var(--nav-h);
   margin-inline: auto;
   display: flex;
@@ -453,7 +454,17 @@
 }
 
 .langActive {
-  color: var(--bm-yellow);
+  position: relative;
+  color: var(--nav-ink);
+}
+
+.langActive::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: -5px;
+  height: 1.5px;
+  background: var(--bm-yellow);
 }
 
 .langSlash {
@@ -487,6 +498,21 @@
   background: var(--bm-yellow-soft);
 }
 
+/* While the bar floats transparently over the hero, its WhatsApp pill stays
+   quiet so the hero's yellow primary CTA owns the single focal accent. */
+.nav:not(.isPill) .cta {
+  background: rgba(13, 15, 19, 0.5);
+  color: var(--nav-ink);
+  box-shadow: inset 0 0 0 1px rgba(238, 238, 238, 0.16);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.nav:not(.isPill) .cta:hover {
+  background: rgba(238, 238, 238, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(238, 238, 238, 0.32);
+}
+
 .ctaIcon {
   display: grid;
   place-items: center;
@@ -498,7 +524,18 @@
   color: var(--bm-ink);
   transition:
     transform 0.5s var(--nav-ease),
-    background-color 0.35s;
+    background-color 0.35s,
+    color 0.35s;
+}
+
+.nav:not(.isPill) .cta .ctaIcon {
+  background: rgba(238, 238, 238, 0.1);
+  color: var(--nav-ink);
+}
+
+.nav:not(.isPill) .cta:hover .ctaIcon {
+  background: var(--bm-yellow);
+  color: var(--bm-on-yellow);
 }
 
 .cta:hover .ctaIcon {
@@ -672,7 +709,7 @@
   line-height: 1.12;
   letter-spacing: -0.035em;
   padding: clamp(8px, 1.8vh, 12px) 0;
-  color: var(--nav-ink);
+  color: var(--bm-yellow);
   text-decoration: none;
   transform: translateY(20px);
   opacity: 0;

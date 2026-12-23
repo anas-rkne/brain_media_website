@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import Header from '@/components/site/Header';
 import Main from '@/components/site/Main';
 import Footer from '@/components/site/Footer';
+import CopperField from '@/components/site/CopperField';
 import Cursor from '@/components/site/Cursor';
 import SiteEffects from '@/components/effects/SiteEffects';
 import SmoothScroll from '@/components/effects/SmoothScroll';
@@ -19,6 +20,7 @@ export default async function Home({ params }: LocaleParams) {
 
   return (
     <>
+      <CopperField />
       <div className="page">
         <Header
           locale={locale}

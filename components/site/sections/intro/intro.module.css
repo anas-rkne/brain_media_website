@@ -1,0 +1,531 @@
+/* ------------------------------------------------------------------ */
+/* Intro — ORIGIN.                                                     */
+/* One short editorial band: the statement on the start side, the UAE  */
+/* map drawn as a matte-black PCB plate on the other. Abu Dhabi is the */
+/* source the gold traces fan out from; the pointer works as a probe.  */
+/* ------------------------------------------------------------------ */
+
+.section {
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo,
+    Consolas, monospace;
+
+  position: relative;
+  padding-block: clamp(56px, 6vw, 104px);
+  background: transparent;
+  color: var(--bm-ink);
+  font-family: var(--bm-body);
+  overflow: hidden;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2 * var(--bm-gutter), var(--bm-container));
+  margin-inline: auto;
+}
+
+/* ---------------- grid + statement ---------------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  align-items: center;
+  gap: clamp(32px, 4.2vw, 72px);
+}
+
+.copy {
+  min-inline-size: 0;
+}
+
+.title {
+  margin: 0;
+  color: var(--bm-ink);
+  font-family: var(--bm-display);
+  font-size: clamp(46px, 5.1vw, 78px);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+html[lang='ar'] .title {
+  font-size: clamp(38px, 4.4vw, 64px);
+  line-height: 1.26;
+  letter-spacing: 0;
+}
+
+.titleMask {
+  display: block;
+  overflow: hidden;
+  padding-block-end: 0.09em;
+  margin-block-end: -0.09em;
+}
+
+.titleMask > span {
+  display: block;
+}
+
+.titleLead {
+  max-inline-size: 10.5ch;
+  text-wrap: balance;
+}
+
+html[lang='ar'] .titleLead {
+  max-inline-size: none;
+}
+
+.accent {
+  color: var(--bm-yellow);
+}
+
+.lead {
+  max-inline-size: 43ch;
+  margin: clamp(22px, 2.4vw, 34px) 0 0;
+  color: var(--bm-muted);
+  font-size: clamp(15.5px, 1.18vw, 18px);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+html[lang='ar'] .lead {
+  line-height: 1.85;
+}
+
+.note {
+  max-inline-size: 40ch;
+  margin: clamp(24px, 2.6vw, 36px) 0 0;
+  padding-block-start: clamp(16px, 1.6vw, 20px);
+  border-block-start: 1px solid var(--bm-line-soft);
+  color: var(--bm-ink);
+  font-size: clamp(14px, 1.02vw, 16px);
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+.note::before {
+  content: '';
+  display: block;
+  inline-size: 26px;
+  block-size: 2px;
+  margin-block-end: 14px;
+  background: var(--bm-yellow);
+}
+
+html[lang='ar'] .note {
+  line-height: 1.8;
+}
+
+/* ---------------- text reveal ---------------- */
+
+.section[data-phase='armed'] .titleMask > span {
+  transform: translateY(112%);
+}
+
+.section[data-phase='in'] .titleMask > span {
+  transform: translateY(0);
+  transition: transform 1.05s var(--bm-ease) 0.08s;
+}
+
+.section[data-phase='in'] .titleMaskAccent > span {
+  transition-delay: 0.18s;
+}
+
+.section[data-phase='armed'] .lead,
+.section[data-phase='armed'] .note {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.section[data-phase='in'] .lead {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.85s var(--bm-ease) 0.24s,
+    transform 0.85s var(--bm-ease) 0.24s;
+}
+
+.section[data-phase='in'] .note {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.85s var(--bm-ease) 0.34s,
+    transform 0.85s var(--bm-ease) 0.34s;
+}
+
+/* ---------------- the origin map ---------------- */
+
+.figure {
+  position: relative;
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.map {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 510 / 400;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .map {
+    cursor: crosshair;
+  }
+}
+
+.map text {
+  pointer-events: none;
+}
+
+.wipeDisc {
+  transform-box: view-box;
+  transform-origin: 290px 195.3px;
+}
+
+.section[data-phase='armed'] .wipeDisc {
+  transform: scale(0);
+}
+
+.section[data-phase='in'] .wipeDisc {
+  transform: scale(1);
+  transition: transform 1.35s var(--bm-ease) 0.1s;
+}
+
+.hatchLine {
+  stroke: rgba(238, 238, 238, 0.075);
+  stroke-width: 0.55;
+}
+
+.hatch {
+  pointer-events: none;
+}
+
+.coastGlow {
+  fill: none;
+  stroke: var(--bm-yellow);
+  stroke-width: 3.4;
+  stroke-linejoin: round;
+  opacity: 0.2;
+}
+
+.land {
+  fill: #0c1014;
+  stroke: var(--bm-ink);
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+
+/* traces */
+
+.traceGroup {
+  --i: 0;
+}
+
+.trace {
+  fill: none;
+  stroke: var(--bm-yellow);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.58;
+  transition:
+    opacity 0.28s var(--bm-ease),
+    stroke-width 0.28s var(--bm-ease);
+}
+
+.flow {
+  fill: none;
+  stroke: var(--bm-yellow-soft);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-dasharray: 1 24;
+  opacity: 0.95;
+  animation: traceFlow 4.6s linear infinite;
+  animation-delay: calc(var(--i) * -0.62s);
+}
+
+@keyframes traceFlow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -25;
+  }
+}
+
+.section[data-phase='armed'] .flow {
+  opacity: 0;
+  animation-play-state: paused;
+}
+
+.junction {
+  fill: var(--bm-bg);
+  stroke: var(--bm-yellow);
+  stroke-width: 1.2;
+  opacity: 0.85;
+}
+
+.pad {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.padOuter {
+  fill: var(--bm-bg);
+  stroke: var(--bm-yellow);
+  stroke-width: 1.4;
+  transition:
+    fill 0.28s var(--bm-ease),
+    stroke 0.28s var(--bm-ease);
+}
+
+.padInner {
+  fill: var(--bm-yellow);
+  transition: fill 0.28s var(--bm-ease);
+}
+
+.traceGroup.isActive .trace {
+  opacity: 1;
+  stroke-width: 2;
+}
+
+.traceGroup.isActive .padOuter {
+  fill: var(--bm-yellow);
+}
+
+.traceGroup.isActive .padInner {
+  fill: var(--bm-bg);
+}
+
+/* Abu Dhabi beacon */
+
+.originTicks {
+  fill: none;
+  stroke: var(--bm-yellow);
+  stroke-width: 1;
+  opacity: 0.65;
+}
+
+.originRing {
+  fill: none;
+  stroke: var(--bm-yellow);
+  stroke-width: 1.2;
+  transition: stroke-width 0.28s var(--bm-ease);
+}
+
+.originCore {
+  fill: var(--bm-yellow);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.28s var(--bm-ease);
+}
+
+.originHole {
+  fill: var(--bm-bg);
+}
+
+.origin.isActive .originRing {
+  stroke-width: 2.1;
+}
+
+.origin.isActive .originCore {
+  transform: scale(1.18);
+}
+
+.pulse {
+  fill: none;
+  stroke: var(--bm-yellow);
+  stroke-width: 1;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pulseA {
+  animation: originPulse 3.6s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+
+.pulseB {
+  animation: originPulse 3.6s cubic-bezier(0.22, 0.61, 0.36, 1) 1.8s infinite;
+}
+
+@keyframes originPulse {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.72);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(2.5);
+  }
+}
+
+/* callout over the Gulf */
+
+.leader {
+  fill: none;
+  stroke: rgba(238, 238, 238, 0.45);
+  stroke-width: 0.8;
+}
+
+.mapLabel {
+  fill: var(--bm-ink);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+html[lang='ar'] .mapLabel {
+  font-family: var(--bm-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* map reveal */
+
+.section[data-phase='armed'] .pad {
+  opacity: 0;
+  transform: scale(0.35);
+}
+
+.section[data-phase='in'] .pad {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 0.35s ease calc(0.62s + var(--i) * 0.075s),
+    transform 0.55s var(--bm-ease) calc(0.62s + var(--i) * 0.075s);
+}
+
+.section[data-phase='armed'] .anno {
+  opacity: 0;
+}
+
+.section[data-phase='in'] .anno {
+  opacity: 1;
+  transition: opacity 0.9s var(--bm-ease) 0.85s;
+}
+
+.section[data-phase='in'] .annoLabel {
+  transition-delay: 0.95s;
+}
+
+/* ---------------- tablet ---------------- */
+
+@media (max-width: 1023px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(36px, 6vw, 52px);
+  }
+
+  .copy {
+    max-inline-size: 660px;
+  }
+
+  .figure {
+    inline-size: 100%;
+    max-inline-size: 640px;
+    margin-inline: auto;
+  }
+
+  .title {
+    font-size: clamp(44px, 6.6vw, 68px);
+  }
+
+  html[lang='ar'] .title {
+    font-size: clamp(36px, 5.6vw, 58px);
+  }
+
+  .lead {
+    max-inline-size: 48ch;
+  }
+}
+
+/* ---------------- mobile ---------------- */
+
+@media (max-width: 767px) {
+  .section {
+    padding-block: clamp(48px, 12vw, 64px);
+  }
+
+  .copy {
+    display: flex;
+    max-inline-size: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .title {
+    font-size: clamp(38px, 10.6vw, 52px);
+  }
+
+  html[lang='ar'] .title {
+    font-size: clamp(32px, 9vw, 44px);
+  }
+
+  .titleLead {
+    margin-inline: auto;
+  }
+
+  .lead {
+    margin-block-start: 18px;
+    font-size: 15.5px;
+  }
+
+  .note {
+    margin-inline: auto;
+  }
+
+  .note::before {
+    margin-inline: auto;
+  }
+}
+
+/* ---------------- reduced motion ---------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .section[data-phase='armed'] .titleMask > span,
+  .section[data-phase='in'] .titleMask > span,
+  .section[data-phase='armed'] .lead,
+  .section[data-phase='in'] .lead,
+  .section[data-phase='armed'] .note,
+  .section[data-phase='in'] .note,
+  .section[data-phase='armed'] .pad,
+  .section[data-phase='in'] .pad,
+  .section[data-phase='armed'] .anno,
+  .section[data-phase='in'] .anno {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .section[data-phase='armed'] .wipeDisc,
+  .section[data-phase='in'] .wipeDisc {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .flow,
+  .pulse {
+    animation: none;
+  }
+
+  .flow,
+  .pulse {
+    opacity: 0;
+  }
+
+  .trace,
+  .traceGroup.isActive .trace,
+  .padOuter,
+  .padInner,
+  .originRing,
+  .originCore {
+    transition: none;
+  }
+}

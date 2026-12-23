@@ -1,134 +1,164 @@
-/* Hero — dark editorial opening scene. All positioning is logical so the
-   Arabic (RTL) layout mirrors without duplicate rules. */
+/* Hero — editorial specimen stage.
+   A monumental four-line headline crosses in front of a platinum-ivory
+   neural specimen; PCB-style circuit traces fan out behind it. The stage
+   uses one 12-column poster plane with logical properties so Arabic (RTL)
+   mirrors cleanly. */
 
 .hero {
-  --hero-stage-aspect: 0.7595;
-
   position: relative;
   isolation: isolate;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  min-height: calc(100svh / var(--z, 1));
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100svh;
   overflow: clip;
-  padding-block: calc(var(--bm-header-h) + clamp(4px, 1.2vh, 14px))
-    clamp(84px, 15vh, 168px);
+  padding-block: calc(var(--bm-header-h) + clamp(16px, 4.6vh, 52px))
+    clamp(22px, 4vh, 44px);
   color: var(--bm-ink);
   background: var(--bm-bg);
   font-family: var(--bm-body);
 }
 
-/* Faint plotter grid behind the composition. */
-.hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, var(--bm-line-soft) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--bm-line-soft) 1px, transparent 1px);
-  background-size: 120px 120px;
-  mask-image: radial-gradient(80% 70% at 60% 35%, #000 0%, transparent 78%);
-  opacity: 0.5;
-  z-index: -1;
-  pointer-events: none;
-}
-
+/* No positioned ancestor here: the canvas inside .visual must resolve
+   against .hero so it can cover the full viewport. */
 .inner {
+  z-index: 3;
+  flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-  align-items: center;
-  gap: clamp(24px, 3.4vw, 64px);
-  width: min(100% - 2 * var(--bm-gutter), var(--bm-container));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  align-content: center;
+  column-gap: clamp(16px, 1.8vw, 26px);
+  inline-size: calc(100% - 2 * var(--bm-gutter));
+  max-inline-size: 1760px;
   margin-inline: auto;
 }
 
-.content {
+/* ---------------- headline ---------------- */
+
+.headline {
   position: relative;
-  z-index: 2;
+  z-index: 3;
+  grid-column: 1 / span 10;
+  grid-row: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  min-width: 0;
-  pointer-events: auto;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
   margin: 0;
-  font-size: var(--bm-eyebrow-size);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.17em;
-  text-transform: uppercase;
-  color: var(--bm-muted);
-}
-
-.eyebrow::before {
-  content: '';
-  inline-size: 30px;
-  block-size: 2px;
-  background: var(--bm-yellow);
-  border-radius: 2px;
-}
-
-html[lang='ar'] .eyebrow {
-  letter-spacing: 0;
-  font-size: var(--bm-eyebrow-size);
-  font-family: var(--bm-font-ar-body);
-}
-
-.title {
-  inline-size: 100%;
-  margin: clamp(18px, 2.6vh, 30px) 0 0;
-  font-family: var(--bm-display);
-  font-size: clamp(44px, 6.6vw, 96px);
-  font-weight: 700;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
   color: var(--bm-ink);
+  font-family: var(--bm-display);
+  font-size: clamp(50px, 6.9vw, 108px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
   text-wrap: balance;
 }
 
-html[lang='ar'] .title {
-  font-size: clamp(40px, 6vw, 86px);
-  line-height: 1.14;
-  letter-spacing: 0;
-  font-weight: 700;
-}
-
-.line {
+.headlineLine,
+.headlineAccent {
   display: block;
-  will-change: transform, opacity;
-  animation: bm-rise 0.95s var(--bm-ease) both;
-  animation-delay: calc(var(--i, 0) * 90ms + 120ms);
+  animation: bm-mask-up 1.05s var(--bm-ease) both;
 }
 
-.lineAccent {
+.headline > :nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.headline > :nth-child(2) {
+  animation-delay: 0.17s;
+}
+
+.headline > :nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+.headline > :nth-child(4) {
+  animation-delay: 0.31s;
+}
+
+.headline > :nth-child(n + 5) {
+  animation-delay: 0.38s;
+}
+
+.headlineAccent {
   color: var(--bm-yellow);
 }
 
+html[lang='ar'] .headline {
+  font-size: clamp(38px, 4.8vw, 78px);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: 0;
+}
+
+/* ---------------- visual anchor ---------------- */
+
+/* Only a layout anchor: the canvas inside is absolute to the hero so the
+   traces and specimen can bleed without being clipped by the column. */
+.visual {
+  grid-column: 7 / -1;
+  grid-row: 1 / 3;
+  align-self: stretch;
+  pointer-events: none;
+}
+
+.canvas {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+  transition: opacity 1.2s var(--bm-ease) 0.1s;
+}
+
+/* Full-hero still used when WebGL is unavailable; resolves against .hero. */
+.fallback {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* ---------------- body copy + actions ---------------- */
+
+.body {
+  position: relative;
+  z-index: 3;
+  grid-column: 1 / span 5;
+  grid-row: 2;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(20px, 3.2vh, 30px);
+  max-inline-size: 31rem;
+  margin-block-start: clamp(24px, 4.4vh, 44px);
+  animation: bm-fade-up 0.9s var(--bm-ease) 0.46s both;
+}
+
 .description {
-  max-inline-size: 44ch;
-  margin: clamp(20px, 3vh, 30px) 0 0;
-  font-size: clamp(16px, 1.15vw, 19px);
-  line-height: 1.62;
-  color: var(--bm-muted);
+  margin: 0;
+  color: rgba(238, 238, 238, 0.64);
+  font-size: clamp(16px, 1.15vw, 17px);
+  line-height: 1.5;
+  letter-spacing: -0.004em;
   text-wrap: pretty;
 }
 
 html[lang='ar'] .description {
-  max-inline-size: 40ch;
-  line-height: 1.8;
+  max-inline-size: 38ch;
+  line-height: 1.85;
+  letter-spacing: 0;
 }
 
 .actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 12px;
-  inline-size: 100%;
-  max-inline-size: 520px;
-  margin-block-start: clamp(26px, 4vh, 40px);
 }
 
 .button {
@@ -137,19 +167,20 @@ html[lang='ar'] .description {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-block-size: 54px;
-  padding-inline: 26px;
-  border-radius: 999px;
-  font-size: 15px;
+  min-block-size: 50px;
+  padding-inline: 22px;
+  border-radius: 2px;
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1;
+  letter-spacing: 0.005em;
   text-decoration: none;
   white-space: nowrap;
   transition:
-    transform 0.45s var(--bm-ease),
-    background-color 0.35s ease,
-    border-color 0.35s ease,
-    color 0.35s ease;
+    transform 0.35s var(--bm-ease),
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
 }
 
 .button:focus-visible {
@@ -164,111 +195,38 @@ html[lang='ar'] .description {
 }
 
 .primary:hover {
-  transform: translateY(-2px);
+  transform: translateY(-1px);
   background: var(--bm-yellow-soft);
 }
 
 .secondary {
   composes: button;
-  --sweep-from: -140%;
-  --sweep-to: 140%;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  /* The same smoked glass as the collapsed header pill. */
-  background: rgba(17, 20, 25, 0.74);
-  border: 1px solid rgba(238, 238, 238, 0.12);
-  -webkit-backdrop-filter: blur(30px) saturate(180%);
-  backdrop-filter: blur(30px) saturate(180%);
+  background: transparent;
+  border: 1px solid rgba(238, 238, 238, 0.22);
   color: var(--bm-ink);
-  /* The pill draws itself in from the reading side after the title lands. */
-  clip-path: inset(0 100% 0 0);
-  animation: bm-btn-reveal 0.9s var(--bm-ease) 0.5s both;
-}
-
-html[lang='ar'] .secondary {
-  clip-path: inset(0 0 0 100%);
-  animation-name: bm-btn-reveal-rtl;
-  --sweep-from: 140%;
-  --sweep-to: -140%;
-}
-
-/* Gold fill that wipes across the pill on hover. */
-.fill {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: var(--bm-yellow);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.45s var(--bm-ease);
-}
-
-html[lang='ar'] .fill {
-  transform-origin: right;
-}
-
-/* Periodic diagonal sheen — the "light pass" of a physical sign. */
-.secondary::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: linear-gradient(
-    115deg,
-    transparent 40%,
-    rgba(240, 197, 25, 0.18) 50%,
-    transparent 60%
-  );
-  transform: translateX(var(--sweep-from));
-  animation: bm-btn-sweep 5.5s var(--bm-ease-soft) 2.6s infinite;
-  pointer-events: none;
-}
-
-.label {
-  position: relative;
-  z-index: 1;
-  animation: bm-rise 0.7s var(--bm-ease) 0.72s both;
-}
-
-.secondary .arrow {
-  position: relative;
-  z-index: 1;
 }
 
 .secondary:hover {
-  transform: translateY(-2px);
-  border-color: var(--bm-yellow);
-  color: var(--bm-on-yellow);
-}
-
-.secondary:hover .fill {
-  transform: scaleX(1);
-}
-
-.secondary:hover .arrow {
-  transform: translateX(3px);
-}
-
-html[lang='ar'] .secondary:hover .arrow,
-[dir='rtl'] .secondary:hover .arrow {
-  transform: scaleX(-1) translateX(-3px);
+  transform: translateY(-1px);
+  border-color: rgba(238, 238, 238, 0.5);
+  background: rgba(238, 238, 238, 0.05);
 }
 
 .icon {
-  inline-size: 20px;
-  block-size: 20px;
+  inline-size: 18px;
+  block-size: 18px;
   flex: none;
 }
 
 .arrow {
-  inline-size: 17px;
-  block-size: 17px;
+  inline-size: 15px;
+  block-size: 15px;
   flex: none;
-  transition: transform 0.45s var(--bm-ease);
+  transition: transform 0.4s var(--bm-ease);
 }
 
-.primary:hover .arrow {
+.primary:hover .arrow,
+.secondary:hover .arrow {
   transform: translateX(3px);
 }
 
@@ -278,134 +236,122 @@ html[lang='ar'] .arrow,
 }
 
 html[lang='ar'] .primary:hover .arrow,
-[dir='rtl'] .primary:hover .arrow {
-  transform: scaleX(-1) translateX(-3px);
-}
-
-/* ---------------- media ---------------- */
-
-.media {
-  /* Layout-only stage placeholder: its rect frames the bust inside the
-     full-hero canvas, whose floor stretches across the whole section. */
-  position: static;
-  align-self: end;
-  justify-self: end;
-  inline-size: 100%;
-  max-inline-size: 800px;
-  aspect-ratio: var(--hero-stage-aspect);
-  min-inline-size: 0;
-  pointer-events: none;
-}
-
-/* 🔥 إخفاء التوهج الأصفر */
-.mediaGlow {
-  display: none;
-}
-
-/* 🔥 إخفاء الإطار الدائري */
-.mediaFrame {
-  display: none;
-}
-
-.canvas {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  inline-size: 100%;
-  block-size: 100%;
-  pointer-events: none;
-  animation: bm-fade 1.6s var(--bm-ease-soft) 0.35s both;
+html[lang='ar'] .secondary:hover .arrow,
+[dir='rtl'] .primary:hover .arrow,
+[dir='rtl'] .secondary:hover .arrow {
+  transform: scaleX(-1) translateX(3px);
 }
 
 /* ---------------- responsive ---------------- */
 
 @media (max-width: 1023px) {
   .hero {
-    min-height: auto;
-    padding-block-end: clamp(20px, 4vw, 32px);
+    min-block-size: auto;
+    padding-block: calc(var(--bm-header-h) + 18px) clamp(22px, 4vw, 34px);
   }
 
   .inner {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 0;
-    column-gap: 0;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
   }
 
-  .content {
-    order: 1;
-    margin-block-start: clamp(24px, 5vh, 40px);
-  }
-
-  /* Stacked layout: the bust emerging from the field comes first, then copy. */
-  .media {
-    order: -2;
+  .visual {
     align-self: auto;
-    justify-self: center;
-    inline-size: min(100%, 520px);
-    block-size: auto;
-    aspect-ratio: var(--hero-stage-aspect);
-  }
-}
-
-@media (max-width: 639px) {
-  .title {
-    font-size: clamp(40px, 11.5vw, 58px);
   }
 
-  html[lang='ar'] .title {
-    font-size: clamp(36px, 10.2vw, 52px);
-  }
-
-  .media {
-    inline-size: 100%;
-    block-size: auto;
-  }
-
-  .actions {
-    inline-size: 100%;
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* ---------------- mobile consistency ---------------- */
-
-@media (max-width: 767px) {
-  .hero {
-    padding-block-end: var(--bm-section-y);
-  }
-
-  .content {
+  .headline {
+    order: 1;
     align-items: center;
-    margin-block-start: 22px;
+    font-size: clamp(46px, 7.2vw, 78px);
     text-align: center;
   }
 
-  .eyebrow {
-    justify-content: center;
+  html[lang='ar'] .headline {
+    font-size: clamp(36px, 5.6vw, 58px);
   }
 
-  .title {
-    margin-block-start: 16px;
+  .visual {
+    order: 2;
+    inline-size: calc(100% + 2 * var(--bm-gutter));
+    margin-inline: calc(-1 * var(--bm-gutter));
+    block-size: clamp(240px, 66vw, 420px);
+    margin-block-start: clamp(8px, 2vw, 18px);
+  }
+
+  .body {
+    order: 3;
+    align-items: center;
+    max-inline-size: 34rem;
+    margin-block-start: clamp(16px, 3vw, 26px);
+    margin-inline: auto;
     text-align: center;
   }
 
   .description {
-    margin: 16px auto 0;
     text-align: center;
   }
 
   .actions {
     justify-content: center;
-    margin-block-start: 22px;
+  }
+}
+
+@media (max-width: 639px) {
+  .headline {
+    font-size: clamp(40px, 11.4vw, 58px);
+  }
+
+  html[lang='ar'] .headline {
+    font-size: clamp(32px, 9vw, 44px);
+  }
+
+  .body {
+    max-inline-size: none;
+  }
+
+  .description,
+  html[lang='ar'] .description {
+    max-inline-size: 40ch;
+  }
+
+  .actions {
+    inline-size: 100%;
+  }
+
+  .button {
+    flex: 1 1 100%;
+  }
+}
+
+/* Extremely short desktop windows only: compress the rhythm. Normal laptop
+   viewports keep the reference proportions (width-driven type + brain). */
+@media (max-height: 600px) and (min-width: 1024px) {
+  .hero {
+    padding-block: calc(var(--bm-header-h) + 6px) 12px;
+  }
+
+  .headline {
+    font-size: clamp(40px, 5vw, 84px);
+  }
+
+  html[lang='ar'] .headline {
+    font-size: clamp(32px, 3.8vw, 58px);
+  }
+
+  .body {
+    margin-block-start: 16px;
+    gap: 14px;
   }
 }
 
 /* ---------------- motion ---------------- */
 
-@keyframes bm-rise {
+@keyframes bm-fade-up {
   from {
     opacity: 0;
-    transform: translateY(0.42em);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -413,58 +359,30 @@ html[lang='ar'] .primary:hover .arrow,
   }
 }
 
-@keyframes bm-fade {
+@keyframes bm-mask-up {
   from {
     opacity: 0;
+    transform: translateY(0.42em);
+    clip-path: inset(0 0 100% 0);
   }
   to {
     opacity: 1;
-  }
-}
-
-@keyframes bm-btn-reveal {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@keyframes bm-btn-reveal-rtl {
-  from {
-    clip-path: inset(0 0 0 100%);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@keyframes bm-btn-sweep {
-  from {
-    transform: translateX(var(--sweep-from));
-  }
-  to {
-    transform: translateX(var(--sweep-to));
+    transform: translateY(0);
+    clip-path: inset(-20% -5% -20% -5%);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .line,
-  .canvas,
-  .secondary,
-  .secondary::after,
-  .label {
+  .headlineLine,
+  .headlineAccent,
+  .body,
+  .canvas {
     animation: none;
-  }
-
-  .secondary {
-    clip-path: none;
+    transition: none;
   }
 
   .button,
-  .arrow,
-  .fill {
+  .arrow {
     transition: none;
   }
 

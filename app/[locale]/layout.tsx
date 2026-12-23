@@ -97,10 +97,10 @@ export default async function LocaleLayout({
         />
         <link
           rel="preload"
-          href="/assets/01-hero/silhouette.bin"
+          href="/assets/01-hero/brain-mesh.bin"
           as="fetch"
           crossOrigin=""
-          media="(min-width: 768px) and (pointer: fine)"
+          media="(min-width: 1024px) and (pointer: fine)"
         />
       </head>
       <body>{children}</body>

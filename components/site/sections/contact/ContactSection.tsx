@@ -1,4 +1,5 @@
 import type { Dictionary } from '@/lib/i18n';
+import type { Locale } from '@/lib/i18n/config';
 import { site, whatsappHref } from '@/lib/site';
 import {
   ArrowIcon,
@@ -7,14 +8,21 @@ import {
   PinterestIcon,
   WhatsAppIcon,
 } from '@/components/site/icons';
+import InstagramCard from './InstagramCard';
 import styles from './contact.module.css';
 
 /**
- * §13 — the closing move. One action, stated once; the direct lines sit
- * beside it for anyone who would rather copy a number than open a chat.
- * No form: the whole page has been the pitch, and this is the door.
+ * §13 — the closing move. One action, stated once; the Instagram window sits
+ * in the middle and the direct lines stay beside it for anyone who would
+ * rather copy a number than open a chat. No form: this is the door.
  */
-export default function ContactSection({ dict }: { dict: Dictionary }) {
+export default function ContactSection({
+  dict,
+  locale,
+}: {
+  dict: Dictionary;
+  locale: Locale;
+}) {
   const contact = dict.contact;
 
   return (
@@ -54,6 +62,8 @@ export default function ContactSection({ dict }: { dict: Dictionary }) {
               <p className={styles.note}>{contact.note}</p>
             </div>
           </div>
+
+          <InstagramCard dict={dict} locale={locale} />
 
           <aside className={styles.direct} data-reveal="up">
             <p className={styles.directLabel}>{contact.directLabel}</p>

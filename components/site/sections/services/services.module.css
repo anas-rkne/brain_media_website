@@ -1,20 +1,20 @@
 /* ------------------------------------------------------------------ */
-/* Services — the Brain Media mark at the centre of a circuit board,    */
-/* five station cards wired back to it by orthogonal traces.           */
+/* Services — compact signal strip.                                    */
+/* The Brain mark sits centred above one horizontal row of five       */
+/* station cards; PCB traces drop from the ring into every card.       */
 /* ------------------------------------------------------------------ */
 
 .services {
   --node-edge: rgba(238, 238, 238, 0.08);
   --node-fill: var(--bm-bg-2);
   --node-edge-hot: rgba(240, 197, 25, 0.32);
-  --chamfer: 20px;
+  --chamfer: 16px;
   --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo,
     Consolas, monospace;
 
   position: relative;
-  padding-block: var(--bm-section-y);
-  /* the section is the page: no band, no gradient, no seam */
-  background: var(--bm-bg);
+  padding-block: clamp(44px, 6.2vh, 68px) clamp(34px, 4.6vh, 54px);
+  background: transparent;
   color: var(--bm-ink);
   font-family: var(--bm-body);
   overflow: hidden;
@@ -33,7 +33,6 @@
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: clamp(16px, 2vw, 24px);
-  margin-block-start: var(--bm-section-head-gap);
   align-items: end;
 }
 
@@ -63,7 +62,7 @@ html[lang='ar'] .title {
   grid-column: 9 / span 4;
   margin: 0;
   font-size: var(--bm-lead);
-  line-height: 1.65;
+  line-height: 1.55;
   color: var(--bm-muted);
   text-wrap: pretty;
 }
@@ -77,23 +76,23 @@ html[lang='ar'] .lead {
 .stage {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: auto auto auto;
-  row-gap: clamp(22px, 2.6vw, 38px);
-  column-gap: clamp(14px, 1.6vw, 22px);
-  margin-block-start: clamp(52px, 7vh, 84px);
-  padding-block: 44px 0;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  column-gap: clamp(12px, 1.35vw, 20px);
+  row-gap: 0;
+  margin-block-start: clamp(16px, 2.2vh, 26px);
   isolation: isolate;
 }
 
-/* the mark owns the middle row, so the air above and below is one value */
+/* Compact Brain mark centred above the middle card. */
 .processor {
   position: relative;
   grid-column: 1 / -1;
-  grid-row: 2;
+  grid-row: 1;
   justify-self: center;
-  inline-size: min(22%, 290px);
+  inline-size: 116px;
   aspect-ratio: 1 / 1;
+  margin-block-end: 76px;
   z-index: 1;
   pointer-events: none;
 }
@@ -133,8 +132,6 @@ html[lang='ar'] .lead {
   }
 }
 
-/* the brand mark sits inside the ring: line art, so it is inset further than
-   the ring itself to keep a clear band of air between the two */
 .mark {
   position: absolute;
   inset: 14%;
@@ -201,11 +198,12 @@ html[lang='ar'] .lead {
 .node {
   position: relative;
   z-index: 3;
+  grid-row: 2;
   display: flex;
   flex-direction: column;
   min-inline-size: 0;
-  padding: clamp(16px, 1.5vw, 22px) clamp(16px, 1.5vw, 22px)
-    clamp(14px, 1.3vw, 18px);
+  padding: clamp(13px, 1.15vw, 17px) clamp(13px, 1.15vw, 17px)
+    clamp(11px, 1vw, 14px);
 
   /* the element itself is the hairline: a 1px edge, then a fill laid over it */
   background: var(--node-edge);
@@ -266,8 +264,8 @@ html[lang='ar'] .lead {
 .nodeCorner {
   position: absolute;
   z-index: 2;
-  inset-block-start: 11px;
-  inset-inline-start: 11px;
+  inset-block-start: 9px;
+  inset-inline-start: 9px;
   inline-size: 3px;
   block-size: 3px;
   background: var(--bm-yellow);
@@ -279,47 +277,20 @@ html[lang='ar'] .lead {
   opacity: 1;
 }
 
-/* placement — a mirrored composition in both directions */
-.node[data-node='1'] {
-  grid-column: 1 / span 4;
-  grid-row: 1;
-}
-
-.node[data-node='2'] {
-  grid-column: 9 / span 4;
-  grid-row: 1;
-}
-
-.node[data-node='3'] {
-  grid-column: 1 / span 4;
-  grid-row: 3;
-}
-
-.node[data-node='4'] {
-  grid-column: 5 / span 4;
-  grid-row: 3;
-}
-
-.node[data-node='5'] {
-  grid-column: 9 / span 4;
-  grid-row: 3;
-}
-
 .nodeTop {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-block-end: clamp(14px, 1.4vw, 20px);
+  gap: 10px;
+  margin-block-end: 10px;
 }
 
 .nodeStep {
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 10.5px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.12em;
-  /* the index steps back so the yellow title is the only bright mark */
   color: var(--bm-muted);
 }
 
@@ -330,8 +301,8 @@ html[lang='ar'] .lead {
 }
 
 .nodeIcon svg {
-  inline-size: 20px;
-  block-size: 20px;
+  inline-size: 18px;
+  block-size: 18px;
 }
 
 .node:hover .nodeIcon {
@@ -339,47 +310,47 @@ html[lang='ar'] .lead {
 }
 
 .nodeName {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   font-family: var(--bm-display);
-  font-size: clamp(16px, 1.25vw, 19px);
+  font-size: clamp(15px, 1.12vw, 17.5px);
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.22;
   letter-spacing: -0.01em;
   color: var(--bm-yellow);
   text-wrap: balance;
 }
 
 html[lang='ar'] .nodeName {
-  line-height: 1.5;
+  line-height: 1.45;
   letter-spacing: 0;
 }
 
 .nodeSummary {
-  margin: 0 0 clamp(14px, 1.4vw, 18px);
-  font-size: var(--bm-body-sm);
-  line-height: 1.65;
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.55;
   color: var(--bm-muted);
   text-wrap: pretty;
 }
 
 html[lang='ar'] .nodeSummary {
-  line-height: 1.85;
+  line-height: 1.75;
 }
 
 .nodeIncludes {
   margin: auto 0 0;
-  padding-block-start: 14px;
+  padding-block-start: 10px;
   border-block-start: 1px solid var(--bm-line-soft);
   font-family: var(--mono);
-  font-size: var(--bm-small);
-  line-height: 1.75;
-  letter-spacing: 0.01em;
+  font-size: 12.5px;
+  line-height: 1.6;
+  letter-spacing: 0.005em;
   color: var(--bm-muted);
 }
 
 html[lang='ar'] .nodeIncludes {
-  font-size: var(--bm-small);
-  line-height: 1.95;
+  font-size: 13px;
+  line-height: 1.8;
 }
 
 .visuallyHidden {
@@ -397,22 +368,21 @@ html[lang='ar'] .nodeIncludes {
 /* ---------------- closing note ---------------- */
 
 .note {
-  max-inline-size: 26ch;
-  margin: clamp(64px, 10vh, 120px) auto 0;
-  padding-block-start: clamp(28px, 4vh, 44px);
+  margin: clamp(26px, 3.6vh, 38px) auto 0;
+  padding-block-start: clamp(14px, 1.9vh, 20px);
   border-block-start: 1px solid var(--bm-line);
   font-family: var(--bm-display);
-  font-size: clamp(24px, 3.2vw, 48px);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  font-size: clamp(19px, 1.8vw, 26px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   color: var(--bm-ink);
   text-align: center;
   text-wrap: balance;
 }
 
 html[lang='ar'] .note {
-  line-height: 1.38;
+  line-height: 1.4;
   letter-spacing: 0;
 }
 
@@ -425,24 +395,19 @@ html[lang='ar'] .note {
   }
 
   .lead {
-    margin-block-start: 24px;
+    margin-block-start: 20px;
   }
 
   .stage {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    min-block-size: 0;
-    padding-block: 0;
-    margin-block-start: clamp(40px, 7vh, 64px);
+    gap: 14px;
+    margin-block-start: clamp(30px, 5.5vh, 48px);
   }
 
   .processor {
-    position: relative;
-    inset: auto;
-    margin: clamp(8px, 3vw, 20px) auto clamp(30px, 6vw, 44px);
-    inline-size: min(60vw, 250px);
-    block-size: min(60vw, 250px);
+    margin: 0 auto clamp(24px, 5vw, 36px);
+    inline-size: min(40vw, 190px);
   }
 
   .wires {
@@ -452,11 +417,6 @@ html[lang='ar'] .note {
   .node {
     inline-size: 100%;
     --chamfer: 16px;
-  }
-
-  .node[data-node] {
-    grid-column: auto;
-    grid-row: auto;
   }
 }
 
@@ -483,8 +443,11 @@ html[lang='ar'] .note {
 /* ---------------- mobile consistency ---------------- */
 
 @media (max-width: 767px) {
+  .services {
+    padding-block: 40px 36px;
+  }
+
   .heading {
-    margin-block-start: 0;
     text-align: center;
   }
 
@@ -501,15 +464,17 @@ html[lang='ar'] .note {
 
   .stage {
     gap: 14px;
-    margin-block-start: 30px;
+    margin-block-start: 28px;
   }
 
   .processor {
-    margin: 4px auto 22px;
+    margin: 0 auto 22px;
+    inline-size: min(46vw, 170px);
   }
 
   .note {
-    margin-block-start: 44px;
-    padding-block-start: 24px;
+    margin-block-start: 34px;
+    padding-block-start: 20px;
+    font-size: 20px;
   }
 }

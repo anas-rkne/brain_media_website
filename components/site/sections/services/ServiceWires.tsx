@@ -5,7 +5,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import styles from './services.module.css';
 
 /**
- * The five traces from the processor to the top-centre of each card.
+ * The five traces from the compact Brain mark down to the top-centre of each
+ * card in the single row.
  *
  * Why this measures the DOM instead of using a 0–100 viewBox:
  * a stretched viewBox (preserveAspectRatio="none") changes the aspect ratio of
@@ -13,15 +14,19 @@ import styles from './services.module.css';
  * becomes an oval. Measuring gives us a user space of exactly 1 unit per CSS
  * pixel, so the chamfered 90° runs and the signal dots stay true at any width.
  *
- * Route grammar: out of the ring, along the vertical alley, one horizontal run
- * on a shared lane above the card, then straight down into the card. Both
- * corners are cut at 45° so it reads as a circuit trace, not a wireframe.
+ * Route grammar: fan out of the lower ring arc on the side of the card, drop
+ * to a staggered horizontal lane (outer cards turn higher than inner cards so
+ * no two traces ever cross), run horizontally above the row, then chamfer down
+ * into the card. Mirrors automatically for RTL because the lanes are assigned
+ * by the cards' actual x positions.
  */
 
 type Wire = { k: number; d: string };
 
 const CUT = 9;
-const LANE = 26;
+/* Lane offsets above the card row: inner pair turns lower than the outer pair. */
+const LANE_INNER = 30;
+const LANE_STEP = 22;
 
 function round(value: number) {
   return Math.round(value * 10) / 10;
@@ -92,31 +97,45 @@ export default function ServiceWires() {
       const rect = processor.getBoundingClientRect();
       const cx = rect.left - base.left + rect.width / 2;
       const cy = rect.top - base.top + rect.height / 2;
-      const hub = Math.min(rect.width, rect.height) * 0.422;
+      const hub = Math.min(rect.width, rect.height) * 0.42;
 
-      const wires = nodes.map((node, k) => {
-        const target = node.getBoundingClientRect();
-        const ex = target.left - base.left + target.width / 2;
-        const ey = target.top - base.top;
+      const targets = nodes.map((node) => {
+        const r = node.getBoundingClientRect();
+        return {
+          ex: r.left - base.left + r.width / 2,
+          ey: r.top - base.top,
+        };
+      });
 
-        // Always leave the ring on the same side as the card, so the two upper
-        // runs never cross each other — which is what a mirrored (RTL) board
-        // would otherwise force.
+      // Rank each card left-to-right so outer cards take the outer lanes and
+      // the centre card drops straight down from the bottom of the ring.
+      const order = targets
+        .map((_, i) => i)
+        .sort((a, b) => targets[a].ex - targets[b].ex);
+      const rank = new Array<number>(nodes.length).fill(0);
+      order.forEach((cardIndex, pos) => {
+        rank[cardIndex] = pos - (nodes.length - 1) / 2;
+      });
+
+      const wires = targets.map(({ ex, ey }, k) => {
+        const dist = Math.abs(rank[k]);
         let sx: number;
         let sy: number;
+        let lane: number;
 
-        if (ey < cy) {
-          sx = cx + (ex < cx ? -1 : 1) * hub * 0.866;
-          sy = cy - hub * 0.5;
-        } else if (Math.abs(ex - cx) < hub * 0.25) {
+        if (dist < 0.5) {
           sx = cx;
-          sy = cy + hub;
+          sy = cy + hub * 0.96;
+          lane = ey - LANE_INNER * 0.5;
         } else {
-          sx = cx + (ex < cx ? -1 : 1) * hub * 0.62;
-          sy = cy + hub * 0.78;
+          const side = rank[k] < 0 ? -1 : 1;
+          const step = Math.min(2, dist);
+          sx = cx + side * hub * (0.26 + 0.2 * (step - 1));
+          sy = cy + hub * (0.93 - 0.1 * step);
+          lane = ey - (LANE_INNER + (step - 1) * LANE_STEP);
         }
 
-        return { k, d: route(sx, sy, Math.max(ey - LANE, 4), ex, ey) };
+        return { k, d: route(sx, sy, lane, ex, ey) };
       });
 
       const w = Math.round(base.width);

@@ -36,6 +36,7 @@ const en: Dictionary = {
   },
   hero: {
     eyebrow: 'Brand · Content · Digital',
+    wordmark: 'Brain Media',
     titleLines: ['One Partner.', 'One Vision.', 'A Complete', 'Brand Journey.'],
     accentLine: 3,
     description:
@@ -77,53 +78,13 @@ const en: Dictionary = {
     titleLead: 'One team behind the',
     titleAccent: 'entire brand.',
     lead:
-      'Brain Media is an integrated marketing partner in the UAE. Strategy, identity, content, digital and performance — built and run by one team.',
-    leadParts: {
-      before: 'Brain Media is an ',
-      accent: 'integrated',
-      after:
-        ' marketing partner in the UAE. Strategy, identity, content, digital and performance — built and run by one team.',
-    },
+      'Brain Media is an integrated marketing partner in the UAE — one team that carries the brand from first thought to finished work.',
     note:
       'You work directly with the people doing the work, not a handoff between departments.',
-    metaLabel: 'Brain Media at a glance',
-    meta: [
-      { term: 'Based in', value: 'Abu Dhabi, United Arab Emirates' },
-      {
-        term: 'Disciplines',
-        value:
-          'Brand Strategy · Visual Identity · Websites · Social · Production · Performance',
-      },
-    ],
-    disciplines: [
-      'Brand Strategy',
-      'Visual Identity',
-      'Websites',
-      'Social',
-      'Production',
-      'Performance',
-    ],
-    wordmark: 'Brain Media',
-    chapters: {
-      intro: 'Intro',
-      integrated: 'Integrated',
-      direct: 'Direct',
-      location: 'Location',
-      disciplines: 'Disciplines',
-      system: 'One system',
-    },
-    corridor: {
-      left: 'Not a handoff',
-      right: 'Between departments',
-    },
+    mapLabel:
+      'Map of the United Arab Emirates with Abu Dhabi marked as the studio’s origin.',
     location: {
-      city: 'Abu Dhabi, United Arab Emirates',
       node: 'Abu Dhabi',
-      coordinates: ['24.4539° N', '54.3773° E'],
-    },
-    plates: {
-      title: 'Six disciplines.',
-      accent: 'One team.',
     },
   },
   value: {
@@ -659,59 +620,6 @@ const en: Dictionary = {
     galleryLabel: 'Our latest Instagram posts',
   },
   footer: {
-    homeAria: 'Brain Media — back to top',
-    studioLabel: 'The studio',
-    studioListLabel: 'What the studio does',
-    studio: [
-      {
-        label: 'Websites',
-        text: 'Sites that carry the brand and turn visitors into customers.',
-        cta: 'Websites & stores',
-        href: '#work',
-      },
-      {
-        label: 'Identity',
-        text: 'Strategy, naming and the identity system everything else is built on.',
-        cta: 'Brand & identity',
-        href: '#work',
-      },
-      {
-        label: 'Video',
-        text: 'Short-form content and campaigns, shot and finished by one crew.',
-        cta: 'Photo & video',
-        href: '#production',
-      },
-    ],
-    servicesLabel: 'Services',
-    exploreLabel: 'Explore',
-    locationsLabel: 'Locations',
-    contactLabel: 'Get in touch',
-    services: [
-      'Branding & identity',
-      'Websites & stores',
-      'Social media',
-      'Photo & video',
-      'Performance marketing',
-    ],
-    explore: [
-      { label: 'Services', href: '#services' },
-      { label: 'Work', href: '#work' },
-      { label: 'About', href: '/about' },
-      { label: 'Packages', href: '#packages' },
-      { label: 'FAQ', href: '#faq' },
-      { label: 'Contact', href: '#contact' },
-    ],
-    locations: [
-      { city: 'Abu Dhabi', timeZone: 'Asia/Dubai' },
-      { city: 'Dubai', timeZone: 'Asia/Dubai' },
-      { city: 'Riyadh', timeZone: 'Asia/Riyadh' },
-    ],
-    whatsapp: 'WhatsApp',
-    instagram: 'Instagram',
-    pinterest: 'Pinterest',
-    email: 'Email',
-    phone: 'Phone',
-    whatsappMessage: 'Hi Brain Media, I found you through the website.',
     rights: '© 2026 Brain Media.',
     colophon: 'BRAIN MEDIA · ED. 2026',
     backToTop: 'Back to top',

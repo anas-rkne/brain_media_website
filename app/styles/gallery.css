@@ -136,30 +136,32 @@
 
 /* ---------------- bottom chrome ---------------- */
 
-.footer-item {
+/* One centred row: SFX, section, studio and copyright sit next to each
+   other on the stage's centre axis at every breakpoint. */
+.vektor-stage footer {
   position: absolute;
-  bottom: 2.1%;
+  left: 50%;
+  bottom: calc(var(--vw, 100vw) * 0.014);
   z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 2.4vw, 34px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.footer-item {
+  position: relative;
 }
 
 .footer-sfx {
-  left: 1.1%;
   display: inline-flex;
   align-items: center;
   gap: 6px;
 }
 
-.footer-hub {
-  left: 29.1%;
-}
-
-.footer-vektor {
-  left: 50%;
-  transform: translate(-50%);
-}
-
 .footer-copy {
-  left: 68.8%;
   direction: ltr;
 }
 
@@ -191,9 +193,9 @@
 
 .stage-title {
   position: absolute;
-  left: 29%;
-  top: 85.7%;
-  transform: translateY(-50%);
+  left: 50%;
+  bottom: calc(var(--vw, 100vw) * 0.046);
+  transform: translateX(-50%);
   font-size: calc(var(--vw, 100vw) * 0.045);
   font-weight: 400;
   letter-spacing: 0.02em;
@@ -208,10 +210,11 @@
 
 .stage-rule {
   position: absolute;
-  left: 57.1%;
-  top: 89.7%;
+  left: 50%;
+  bottom: calc(var(--vw, 100vw) * 0.042);
   width: 13.8%;
   height: 1px;
+  transform: translateX(-50%);
   background: rgba(238, 238, 238, 0.5);
   z-index: 15;
   pointer-events: none;
@@ -254,15 +257,20 @@ html[lang='ar'] .stage-title {
     display: none;
   }
 
+  .vektor-stage footer {
+    bottom: calc(var(--vw, 100vw) * 0.05);
+    gap: 18px;
+  }
+
   .stage-title {
-    left: 6%;
-    top: 82%;
+    left: 50%;
+    bottom: calc(var(--vw, 100vw) * 0.145);
     font-size: calc(var(--vw, 100vw) * 0.1);
   }
 
   .stage-rule {
-    left: 6%;
-    top: 89%;
+    left: 50%;
+    bottom: calc(var(--vw, 100vw) * 0.135);
     width: 50%;
   }
 

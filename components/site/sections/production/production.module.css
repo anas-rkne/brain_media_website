@@ -11,11 +11,21 @@
 .stage {
   position: relative;
   z-index: 65;
-  block-size: calc(100svh / var(--z, 1));
+
+  /* Content-fit stage: top offset + card height + title/rule/footer block.
+     The ratio matches the gallery geometry (image-gallery.tsx) so there is
+     no dead vertical space above or below the rail. */
+  block-size: calc(var(--vw, 100vw) * 0.47692);
   background: var(--bm-bg);
   color: var(--bm-ink);
   overflow: clip;
   isolation: isolate;
+}
+
+@media (max-width: 759px) {
+  .stage {
+    block-size: calc(var(--vw, 100vw) * 1.26);
+  }
 }
 
 .srOnly {

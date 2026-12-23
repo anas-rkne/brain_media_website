@@ -229,6 +229,8 @@ export interface Dictionary {
   };
   hero: {
     eyebrow: string;
+    /** Latin brand wordmark that sits behind the neural brain. */
+    wordmark: string;
     /** Rendered one line per entry; the accent line is painted brand yellow. */
     titleLines: readonly string[];
     accentLine: number;
@@ -253,53 +255,16 @@ export interface Dictionary {
     };
   };
   intro: {
-    /** The heading is split so one phrase can carry the accent colour. */
+    /** The heading is split so the closing phrase can carry the accent colour. */
     titleLead: string;
     titleAccent: string;
     lead: string;
-    /** The same lead split around the word that opens the integrated scene. */
-    leadParts: {
-      before: string;
-      accent: string;
-      after: string;
-    };
     note: string;
-    /** Accessible name for the at-a-glance definition list. */
-    metaLabel: string;
-    meta: readonly {
-      term: string;
-      value: string;
-    }[];
-    /**
-     * The canonical six disciplines. Every scene and the final poster read
-     * from this list, so the sequence can never drift out of sync again.
-     */
-    disciplines: readonly string[];
-    wordmark: string;
-    /** Short labels for the scroll HUD, one per chapter. */
-    chapters: {
-      intro: string;
-      integrated: string;
-      direct: string;
-      location: string;
-      disciplines: string;
-      system: string;
-    };
-    /** The two fragments that meet inside the corridor. */
-    corridor: {
-      left: string;
-      right: string;
-    };
+    /** Accessible name for the origin map. */
+    mapLabel: string;
     location: {
-      city: string;
-      /** One node label on the UAE outline. */
+      /** The beacon label on the UAE outline. */
       node: string;
-      /** Two lines of coordinates, set as a pair. */
-      coordinates: readonly string[];
-    };
-    plates: {
-      title: string;
-      accent: string;
     };
   };
   value: SectionHeadCopy & {
@@ -537,43 +502,10 @@ export interface Dictionary {
     galleryLabel: string;
   };
   /**
-   * The footer: the studio's three tracks, a four-column map of the page,
-   * the live city clocks and the closing wordmark. Every link points at a
-   * real anchor — no pages that do not exist yet.
+   * The footer: the closing wordmark and the quiet bottom bar. The old
+   * studio cards and link columns are gone.
    */
   footer: {
-    /** Accessible name for the footer logo link. */
-    homeAria: string;
-    /** Small label above the three studio cards. */
-    studioLabel: string;
-    /** Accessible name for the studio card list. */
-    studioListLabel: string;
-    /** One card per package track. `href` is an in-page anchor. */
-    studio: readonly {
-      label: string;
-      text: string;
-      cta: string;
-      href: string;
-    }[];
-    /** Column headings. */
-    servicesLabel: string;
-    exploreLabel: string;
-    locationsLabel: string;
-    contactLabel: string;
-    /** The five disciplines; the shape icon is picked by index. */
-    services: readonly string[];
-    /** In-page anchors only. */
-    explore: readonly { label: string; href: string }[];
-    /** Cities with the IANA zone that drives the live clock. */
-    locations: readonly { city: string; timeZone: string }[];
-    /** Labels for the contact column; values live in `lib/site.ts`. */
-    whatsapp: string;
-    instagram: string;
-    pinterest: string;
-    email: string;
-    phone: string;
-    /** Prefilled WhatsApp text. */
-    whatsappMessage: string;
     /** Bottom bar. */
     rights: string;
     colophon: string;

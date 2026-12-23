@@ -7,7 +7,7 @@
 .root {
   position: relative;
   padding-block: var(--bm-section-y);
-  background: var(--bm-bg);
+  background: transparent;
   color: var(--bm-ink);
   font-family: var(--bm-body);
   overflow: hidden;
@@ -96,15 +96,13 @@ html[lang='ar'] .aside {
   position: relative;
   margin-block-start: var(--bm-section-head-gap);
   border-block: 1px solid var(--bm-line-soft);
-  background:
-    linear-gradient(
-      180deg,
-      rgba(238, 238, 238, 0.02),
-      rgba(238, 238, 238, 0) 34%,
-      rgba(238, 238, 238, 0) 66%,
-      rgba(238, 238, 238, 0.02)
-    ),
-    var(--bm-bg);
+  background: linear-gradient(
+    180deg,
+    rgba(238, 238, 238, 0.02),
+    rgba(238, 238, 238, 0) 34%,
+    rgba(238, 238, 238, 0) 66%,
+    rgba(238, 238, 238, 0.02)
+  );
 }
 
 .row {

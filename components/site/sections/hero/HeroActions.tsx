@@ -29,8 +29,7 @@ export default function HeroActions({
         href={`/${locale}/work`}
         data-cursor-skip="true"
       >
-        <span className={styles.fill} aria-hidden="true" />
-        <span className={styles.label}>{hero.workCta}</span>
+        <span>{hero.workCta}</span>
         <ArrowIcon className={styles.arrow} />
       </a>
     </div>

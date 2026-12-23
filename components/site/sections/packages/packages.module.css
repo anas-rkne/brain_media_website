@@ -8,7 +8,7 @@
 .root {
   position: relative;
   padding-block: var(--bm-section-y);
-  background: var(--bm-bg);
+  background: transparent;
   color: var(--bm-ink);
   font-family: var(--bm-body);
   overflow: hidden;

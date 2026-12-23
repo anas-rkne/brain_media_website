@@ -37,7 +37,13 @@ function waitForLoad() {
   });
 }
 
-export default function HeroCanvas({ className = '' }: { className?: string }) {
+export default function HeroCanvas({
+  className = '',
+  fallbackClassName = '',
+}: {
+  className?: string;
+  fallbackClassName?: string;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [state, setState] = useState<'loading' | 'ready' | 'still'>('loading');
 
@@ -60,24 +66,24 @@ export default function HeroCanvas({ className = '' }: { className?: string }) {
           if (cancelled) return;
         }
 
-        const [{ createSilhouette, parseMesh }, buffer] = await Promise.all([
-          import('@/lib/silhouette'),
-          fetch('/assets/01-hero/silhouette.bin').then((response) => {
-            if (!response.ok) throw new Error(`mesh ${response.status}`);
-            return response.arrayBuffer();
-          }),
-        ]);
-
+        const { createNeuralBrain } = await import('@/lib/neural-brain');
         if (cancelled) return;
 
-        const scene = createSilhouette(canvas, parseMesh(buffer), {
+        const scene = await createNeuralBrain(canvas, {
           reduced: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
           light: mobile,
           appear: true,
-          glitch: false,
         });
+        if (cancelled) {
+          scene.dispose();
+          return;
+        }
 
         scene.appear();
+
+        if (process.env.NODE_ENV !== 'production') {
+          (window as Window & { __heroScene?: typeof scene }).__heroScene = scene;
+        }
 
         let visible = true;
         const update = () => scene.setRunning(visible && !document.hidden);
@@ -93,6 +99,9 @@ export default function HeroCanvas({ className = '' }: { className?: string }) {
         dispose = () => {
           observer.disconnect();
           document.removeEventListener('visibilitychange', update);
+          if (process.env.NODE_ENV !== 'production') {
+            delete (window as Window & { __heroScene?: typeof scene }).__heroScene;
+          }
           scene.dispose();
         };
       } catch {
@@ -106,15 +115,30 @@ export default function HeroCanvas({ className = '' }: { className?: string }) {
     };
   }, []);
 
-  if (state === 'still') return null;
+  if (state === 'still') {
+    return (
+      <picture>
+        <source
+          media="(max-width: 1023px)"
+          srcSet="/assets/01-hero/neural-brain-still-mobile.webp"
+        />
+        <img
+          src="/assets/01-hero/neural-brain-still.webp"
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          className={fallbackClassName}
+        />
+      </picture>
+    );
+  }
 
   return (
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className={`${className} transition-opacity duration-1000 ease-out ${
-        state === 'ready' ? 'opacity-100' : 'opacity-0'
-      }`}
+      className={className}
+      style={{ opacity: state === 'ready' ? 1 : 0 }}
     />
   );
 }

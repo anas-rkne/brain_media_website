@@ -1,14 +1,14 @@
 /* ------------------------------------------------------------------ */
 /* Footer                                                              */
-/* A close in the reference's shape: a rule of turning shapes, three   */
-/* studio tracks, four columns, the assembled wordmark, the bottom bar.*/
+/* A close in three quiet beats: the turning rule, the assembled       */
+/* wordmark and the bottom bar.                                        */
 /* ------------------------------------------------------------------ */
 
 .root {
   position: relative;
   overflow-x: clip;
   padding-block-start: clamp(40px, 4.4vw, 72px);
-  background: var(--bm-bg);
+  background: transparent;
   color: var(--bm-ink);
   font-family: var(--bm-body);
 }
@@ -24,7 +24,7 @@
   display: flex;
   align-items: center;
   gap: clamp(12px, 1.4vw, 20px);
-  margin-block-end: clamp(48px, 5vw, 88px);
+  margin-block-end: clamp(32px, 4vw, 60px);
 }
 
 .sepRule {
@@ -48,226 +48,10 @@
   }
 }
 
-/* ---------------- studio label + cards ---------------- */
-
-.studioLabel {
-  margin: 0 0 clamp(22px, 2.4vw, 32px);
-  color: var(--bm-muted);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.cards {
-  --card-gap: clamp(16px, 2vw, 32px);
-  display: grid;
-  grid-template-columns:
-    minmax(0, 1fr) var(--card-gap) minmax(0, 1fr) var(--card-gap)
-    minmax(0, 1fr);
-}
-
-.card {
-  display: flex;
-  flex-direction: column;
-  padding: clamp(22px, 2.2vw, 34px);
-  border: 1px solid var(--bm-line);
-  border-radius: 24px;
-  background: transparent;
-  color: inherit;
-  text-decoration: none;
-  transition:
-    background 0.4s var(--bm-ease),
-    border-color 0.4s var(--bm-ease);
-}
-
-.card:hover {
-  border-color: rgba(238, 238, 238, 0.3);
-  background: var(--bm-surface);
-}
-
-.card:focus-visible {
-  outline: 2px solid var(--bm-yellow);
-  outline-offset: 4px;
-}
-
-.cardTop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-block-size: clamp(28px, 2.4vw, 33px);
-}
-
-.cardLogo {
-  display: block;
-  inline-size: clamp(112px, 11vw, 168px);
-  block-size: auto;
-}
-
-.cardLabel {
-  color: var(--bm-muted);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  line-height: 1.3;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.cardText {
-  margin-block: clamp(18px, 1.8vw, 26px) clamp(24px, 2.2vw, 32px);
-  color: var(--bm-muted);
-  font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.0625rem);
-  line-height: 1.62;
-  text-wrap: pretty;
-}
-
-.cardCta {
-  display: inline-flex;
-  align-self: flex-start;
-  align-items: center;
-  gap: 12px;
-  margin-block-start: auto;
-  color: var(--bm-ink);
-  font-family: var(--bm-display);
-  font-size: 1.0625rem;
-  font-weight: 600;
-  line-height: 1.2;
-  transition: color 0.3s var(--bm-ease);
-}
-
-.cardCtaText {
-  padding-block-end: 6px;
-  border-block-end: 1px solid currentColor;
-}
-
-.cardArrow {
-  flex: none;
-  inline-size: 18px;
-  block-size: 18px;
-  transition: transform 0.35s var(--bm-ease);
-}
-
-.card:hover .cardCta {
-  color: var(--bm-yellow);
-}
-
-.card:hover .cardArrow {
-  transform: translateX(5px);
-}
-
-html[dir='rtl'] .cardArrow {
-  transform: rotate(180deg);
-}
-
-html[dir='rtl'] .card:hover .cardArrow {
-  transform: rotate(180deg) translateX(5px);
-}
-
-.plus {
-  display: grid;
-  place-items: center;
-  align-self: center;
-  justify-self: center;
-  inline-size: clamp(18px, 2vw, 32px);
-  color: var(--bm-muted-2);
-  font-family: var(--bm-body);
-  font-size: clamp(18px, 1.6vw, 22px);
-  font-weight: 300;
-  line-height: 1;
-  user-select: none;
-}
-
-/* ---------------- the four columns ---------------- */
-
-.cols {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 40px clamp(24px, 2.6vw, 48px);
-  margin-block-start: clamp(64px, 7vw, 112px);
-}
-
-.column {
-  display: flex;
-  flex-direction: column;
-  min-inline-size: 0;
-}
-
-.colLabel {
-  margin: 0 0 clamp(16px, 1.6vw, 22px);
-  color: var(--bm-muted);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.list {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(10px, 1vw, 14px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.colLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--bm-ink);
-  font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.0625rem);
-  font-weight: 500;
-  line-height: 1.5;
-  text-decoration: none;
-  transition: color 0.3s var(--bm-ease);
-}
-
-.colLink:hover {
-  color: var(--bm-yellow);
-}
-
-.colLink:focus-visible {
-  border-radius: 3px;
-  outline: 2px solid var(--bm-yellow);
-  outline-offset: 4px;
-}
-
-.serviceIcon {
-  flex: none;
-  inline-size: 16px;
-  block-size: 16px;
-}
-
-.location {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  color: var(--bm-ink);
-  font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.0625rem);
-  font-weight: 500;
-  line-height: 1.5;
-}
-
-.clock {
-  color: var(--bm-muted-2);
-  font-size: 0.8125rem;
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
-  min-inline-size: 4.5ch;
-}
-
-.contactValue {
-  overflow-wrap: anywhere;
-  font-variant-numeric: tabular-nums;
-}
-
 /* ---------------- the assembled wordmark ---------------- */
 
 .wordmark {
-  margin-block-start: clamp(64px, 7vw, 112px);
+  margin-block-start: 0;
 }
 
 .wordmarkSvg {
@@ -286,17 +70,6 @@ html[dir='rtl'] .card:hover .cardArrow {
     )
     rotate(calc(var(--rot, 0deg) * (1 - var(--e, 1))));
   will-change: transform, opacity;
-}
-
-.mark {
-  transform-box: fill-box;
-  transform-origin: center;
-  cursor: grab;
-  touch-action: none;
-}
-
-.markDragging {
-  cursor: grabbing;
 }
 
 /* ---------------- the bottom bar ---------------- */
@@ -395,68 +168,19 @@ html[dir='rtl'] .toTopArrow {
 
 /* ---------------- Arabic ---------------- */
 
-html[lang='ar'] .studioLabel,
-html[lang='ar'] .colLabel,
-html[lang='ar'] .cardLabel,
 html[lang='ar'] .colophon {
   letter-spacing: 0;
-}
-
-html[lang='ar'] .cardText {
-  font-size: 0.9375rem;
-  line-height: 1.85;
-}
-
-html[lang='ar'] .cardCta {
-  font-size: 1rem;
-}
-
-html[lang='ar'] .cardCtaText {
-  padding-block-end: 4px;
-}
-
-html[lang='ar'] .colLink,
-html[lang='ar'] .location {
-  font-size: 0.9375rem;
-}
-
-/* ---------------- tablet ---------------- */
-
-@media (max-width: 900px) {
-  .cards {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .plus {
-    inline-size: auto;
-    block-size: auto;
-    padding-block: 10px;
-    font-size: 20px;
-  }
-
-  .cardTop {
-    min-block-size: 0;
-  }
-
-  .cols {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 40px 32px;
-  }
 }
 
 /* ---------------- mobile ---------------- */
 
 @media (max-width: 560px) {
   .root {
-    padding-block-start: 40px;
+    padding-block-start: 36px;
   }
 
   .sep {
-    margin-block-end: 40px;
-  }
-
-  .card {
-    border-radius: 18px;
+    margin-block-end: 28px;
   }
 
   .bas {
@@ -477,17 +201,10 @@ html[lang='ar'] .location {
     animation: none;
   }
 
-  .card,
-  .cardCta,
-  .cardArrow,
-  .colLink,
   .langLink,
+  .legalLink,
   .toTop {
     transition: none;
-  }
-
-  .mark {
-    cursor: default;
   }
 
   .letter {

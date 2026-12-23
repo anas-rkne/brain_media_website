@@ -83,16 +83,28 @@ export const DEFAULT_EXPERIMENTS: ExperimentItem[] = [
 const STAGE_BASE: readonly [number, number, number] = [5 / 255, 6 / 255, 8 / 255];
 
 const MOBILE_BREAK = 760;
-const CARD_W_RATIO = 0.174;
+const CARD_W_RATIO = 0.182;
 const GAP_RATIO = 0.0046;
 
 /**
  * Phones show the same rail with fewer, larger prints: roughly three across
  * instead of five or six, so each reel keeps its portrait crop and its label
- * has room to breathe. Tablet and desktop keep the reference geometry.
+ * has room to breathe. Tablet and desktop keep the desktop rail geometry.
  */
-const MOBILE_CARD_W_RATIO = 0.34;
+const MOBILE_CARD_W_RATIO = 0.37;
 const MOBILE_GAP_RATIO = 0.012;
+
+/* Vertical layout is derived from the stage width, not the viewport height,
+   so the section is only as tall as its content. All ratios match the CSS
+   block-size and title/rule/footer offsets in gallery.css / production.css. */
+const CARD_H_RATIO = 1.56;
+const MOBILE_CARD_H_RATIO = 2.0;
+const TOP_RATIO = 0.078;
+const MOBILE_TOP_RATIO = 0.19;
+const TOP_LIFT_DESKTOP = 0.068;
+const BOT_LIFT_DESKTOP = 0.305;
+const TOP_LIFT_MOBILE = 0.088;
+const BOT_LIFT_MOBILE = 0.4;
 
 const isMobileStage = (width: number) => width < MOBILE_BREAK;
 const cardRatioFor = (width: number) =>
@@ -100,6 +112,31 @@ const cardRatioFor = (width: number) =>
 const gapRatioFor = (width: number) =>
   isMobileStage(width) ? MOBILE_GAP_RATIO : GAP_RATIO;
 const pitchFor = (width: number) => cardRatioFor(width) + gapRatioFor(width);
+
+type StageMetrics = {
+  isMobile: boolean;
+  cardW: number;
+  cardH: number;
+  top: number;
+  topLift: number;
+  botLift: number;
+  distMul: number;
+};
+
+function stageMetrics(W: number): StageMetrics {
+  const isMobile = isMobileStage(W);
+  const cardW = cardRatioFor(W) * W;
+  const cardH = cardW * (isMobile ? MOBILE_CARD_H_RATIO : CARD_H_RATIO);
+  return {
+    isMobile,
+    cardW,
+    cardH,
+    top: W * (isMobile ? MOBILE_TOP_RATIO : TOP_RATIO),
+    topLift: isMobile ? TOP_LIFT_MOBILE : TOP_LIFT_DESKTOP,
+    botLift: isMobile ? BOT_LIFT_MOBILE : BOT_LIFT_DESKTOP,
+    distMul: isMobile ? 0.9 : 1.0,
+  };
+}
 
 const COPIES = 3;
 const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
@@ -141,21 +178,18 @@ function cardPt(
   v: number,
   scale: number,
   W: number,
-  H: number,
 ): { x: number; y: number } {
-  const isMobile = isMobileStage(W);
-  const topBase = isMobile ? 0.26 : 0.217;
-  const botBase = isMobile ? 0.6 : 0.659;
-  /* The wider mobile pitch means the same fan needs less distortion to read. */
-  const distMul = isMobile ? 0.9 : 1.0;
-
-  const cardW = cardRatioFor(W) * W;
+  const m = stageMetrics(W);
   const cx = (0.5 + xNorm) * W;
-  const sx = cx + (u - 0.5) * cardW * scale;
+  const sx = cx + (u - 0.5) * m.cardW * scale;
   const dxn = (sx - 0.5 * W) / W;
 
-  const topY = H * (topBase - 0.03 * smoothstep(0.3, 0.45, Math.abs(dxn) * distMul));
-  const botY = H * (botBase - 0.135 * smoothstep(0.12, 0.39, Math.abs(xNorm) * distMul));
+  const topY =
+    m.top - m.cardH * m.topLift * smoothstep(0.3, 0.45, Math.abs(dxn) * m.distMul);
+  const botY =
+    m.top +
+    m.cardH *
+      (1 - m.botLift * smoothstep(0.12, 0.39, Math.abs(xNorm) * m.distMul));
 
   const cy = 0.5 * (topY + botY);
   const cardH = (botY - topY) * scale;
@@ -191,9 +225,11 @@ const CARD_VERTEX_SHADER = `
   uniform float uX;
   uniform vec2 uRes;
   uniform float uCardW;
+  uniform float uCardH;
+  uniform float uTop;
+  uniform float uTopLift;
+  uniform float uBotLift;
   uniform float uS;
-  uniform float uTopBase;
-  uniform float uBotBase;
   uniform float uDistMul;
 
   varying vec2 vUv;
@@ -205,8 +241,13 @@ const CARD_VERTEX_SHADER = `
     float sx = cx + (uv.x - 0.5) * cardW * uS;
     float dxn = (sx - 0.5 * uRes.x) / uRes.x;
 
-    float topY = uRes.y * (uTopBase - 0.03 * smoothstep(0.30, 0.45, abs(dxn) * uDistMul));
-    float botY = uRes.y * (uBotBase - 0.135 * smoothstep(0.12, 0.39, abs(uX) * uDistMul));
+    float fullH = uCardH * uRes.x;
+    float topY = uRes.x * (
+      uTop - uCardH * uTopLift * smoothstep(0.30, 0.45, abs(dxn) * uDistMul)
+    );
+    float botY = uRes.x * (
+      uTop + uCardH * (1.0 - uBotLift * smoothstep(0.12, 0.39, abs(uX) * uDistMul))
+    );
 
     float cy = 0.5 * (topY + botY);
     float cardH = (botY - topY) * uS;
@@ -469,9 +510,13 @@ export default function VektorLabGallery({
           uX: { value: 0 },
           uRes: { value: resVec },
           uCardW: { value: cardRatioFor(W) },
+          uCardH: {
+            value: cardRatioFor(W) * (isMob ? MOBILE_CARD_H_RATIO : CARD_H_RATIO),
+          },
+          uTop: { value: isMob ? MOBILE_TOP_RATIO : TOP_RATIO },
+          uTopLift: { value: isMob ? TOP_LIFT_MOBILE : TOP_LIFT_DESKTOP },
+          uBotLift: { value: isMob ? BOT_LIFT_MOBILE : BOT_LIFT_DESKTOP },
           uS: { value: 1 },
-          uTopBase: { value: isMob ? 0.26 : 0.217 },
-          uBotBase: { value: isMob ? 0.6 : 0.659 },
           uDistMul: { value: isMob ? 0.9 : 1.0 },
           uTex: { value: null },
           uLoaded: { value: 0 },
@@ -650,8 +695,15 @@ export default function VektorLabGallery({
       const cardW = cardRatioFor(W);
       for (const card of cards) {
         card.mat.uniforms.uCardW.value = cardW;
-        card.mat.uniforms.uTopBase.value = isMob ? 0.26 : 0.217;
-        card.mat.uniforms.uBotBase.value = isMob ? 0.6 : 0.659;
+        card.mat.uniforms.uCardH.value =
+          cardW * (isMob ? MOBILE_CARD_H_RATIO : CARD_H_RATIO);
+        card.mat.uniforms.uTop.value = isMob ? MOBILE_TOP_RATIO : TOP_RATIO;
+        card.mat.uniforms.uTopLift.value = isMob
+          ? TOP_LIFT_MOBILE
+          : TOP_LIFT_DESKTOP;
+        card.mat.uniforms.uBotLift.value = isMob
+          ? BOT_LIFT_MOBILE
+          : BOT_LIFT_DESKTOP;
         card.mat.uniforms.uDistMul.value = isMob ? 0.9 : 1.0;
       }
     };
@@ -672,9 +724,9 @@ export default function VektorLabGallery({
         const card = cards[i];
         if (card.alphaVal < 0.25) continue;
 
-        const tl = cardPt(card.xNorm, 0, 1, card.scaleVal, W, H);
-        const tr = cardPt(card.xNorm, 1, 1, card.scaleVal, W, H);
-        const bl = cardPt(card.xNorm, 0, 0, card.scaleVal, W, H);
+        const tl = cardPt(card.xNorm, 0, 1, card.scaleVal, W);
+        const tr = cardPt(card.xNorm, 1, 1, card.scaleVal, W);
+        const bl = cardPt(card.xNorm, 0, 0, card.scaleVal, W);
 
         if (x < tl.x || x > tr.x) continue;
 
@@ -689,7 +741,7 @@ export default function VektorLabGallery({
     const overIcon = (cardIdx: number, x: number, y: number): boolean => {
       if (cardIdx === -1) return false;
       const card = cards[cardIdx];
-      const center = cardPt(card.xNorm, 0.5, 0.5, card.scaleVal, W, H);
+      const center = cardPt(card.xNorm, 0.5, 0.5, card.scaleVal, W);
       const half = iconHalf(cardRatioFor(W) * W * card.scaleVal) + 8;
       return Math.hypot(x - center.x, y - center.y) <= half;
     };
@@ -893,16 +945,17 @@ export default function VektorLabGallery({
 
         const labelEl = labelRefs.current[i];
         if (labelEl) {
-          const tl = cardPt(x, 0, 1, card.scaleVal, W, H);
-          const tr = cardPt(x, 1, 1, card.scaleVal, W, H);
+          const tl = cardPt(x, 0, 1, card.scaleVal, W);
+          const tr = cardPt(x, 1, 1, card.scaleVal, W);
           const onScreen = tr.x > -80 && tl.x < W + 80 && card.alphaVal > 0.04;
 
           if (onScreen) {
             const angle = (Math.atan2(tr.y - tl.y, tr.x - tl.x) * 180) / Math.PI;
             const inv = zoom > 0 ? 1 / zoom : 1;
+            const labelLift = W * (isMobileStage(W) ? 0.024 : 0.008);
             labelEl.style.transform = `translate3d(${((tl.x + 2) * inv).toFixed(
               2,
-            )}px, ${((tl.y - 0.006 * H) * inv).toFixed(2)}px, 0) translateY(-100%) rotate(${angle.toFixed(
+            )}px, ${((tl.y - labelLift) * inv).toFixed(2)}px, 0) translateY(-100%) rotate(${angle.toFixed(
               3,
             )}deg)`;
             labelEl.style.opacity = String(card.alphaVal);

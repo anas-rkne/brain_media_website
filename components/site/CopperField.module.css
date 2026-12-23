@@ -1,0 +1,28 @@
+/* Copper Field — fixed shader plate behind the home page. Sits below every
+   in-flow section (z-index -1) over the dark html base; body is transparent. */
+
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
+  transition: opacity 1.1s var(--bm-ease);
+}
+
+.root[data-ready='true'] .canvas {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .canvas {
+    transition: none;
+  }
+}

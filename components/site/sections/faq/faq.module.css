@@ -10,7 +10,7 @@
   padding-block: var(--bm-section-y);
   /* Keep anchor jumps clear of the floating header. */
   scroll-margin-block-start: calc(var(--bm-header-h) + 24px);
-  background: var(--bm-bg);
+  background: transparent;
   color: var(--bm-ink);
   font-family: var(--bm-body);
 }

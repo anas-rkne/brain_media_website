@@ -11,14 +11,21 @@ export default function HeroSection({
   dict: Dictionary;
   locale: Locale;
 }) {
+  const hero = dict.hero;
+
   return (
     <section id="top" className={styles.hero} aria-labelledby="hero-title">
-      <div className={styles.inner}>
-        <div className={styles.content}>
-          <HeroHeading hero={dict.hero} />
-          <HeroActions hero={dict.hero} locale={locale} />
+      <div className={styles.inner} id="hero-inner">
+        <HeroHeading hero={hero} />
+
+        <div className={styles.visual} id="hero-visual">
+          <HeroMedia />
         </div>
-        <HeroMedia />
+
+        <div className={styles.body} id="hero-body">
+          <p className={styles.description}>{hero.description}</p>
+          <HeroActions hero={hero} locale={locale} />
+        </div>
       </div>
     </section>
   );
