@@ -15,17 +15,30 @@ export default function HeroSection({
 
   return (
     <section id="top" className={styles.hero} aria-labelledby="hero-title">
+      <HeroMedia />
+
       <div className={styles.inner} id="hero-inner">
         <HeroHeading hero={hero} />
 
-        <div className={styles.visual} id="hero-visual">
-          <HeroMedia />
+        {/* Layout anchor for the stacked (mobile) brain composition. */}
+        <div className={styles.visual} id="hero-visual" aria-hidden="true" />
+
+        <div className={styles.meta} id="hero-body">
+          <p className={styles.description}>
+            <span className={styles.dash} aria-hidden="true" />
+            <span>{hero.description}</span>
+          </p>
         </div>
 
-        <div className={styles.body} id="hero-body">
-          <p className={styles.description}>{hero.description}</p>
-          <HeroActions hero={hero} locale={locale} />
-        </div>
+        <aside className={styles.aside}>
+          <p className={styles.asideLead}>
+            <span className={styles.dash} aria-hidden="true" />
+            <span>{hero.asideLead}</span>
+          </p>
+          <p className={styles.asideStatement}>{hero.asideStatement}</p>
+        </aside>
+
+        <HeroActions hero={hero} locale={locale} />
       </div>
     </section>
   );

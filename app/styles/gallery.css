@@ -231,6 +231,85 @@
   transition: left 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* ---------------- no-WebGL fallback rail ---------------- */
+
+.fallback-rail {
+  position: absolute;
+  inset: 9% 0 23%;
+  z-index: 12;
+  display: flex;
+  align-items: stretch;
+  gap: clamp(12px, 1.6vw, 26px);
+  padding-inline: clamp(16px, 4vw, 64px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.fallback-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.fallback-card {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  block-size: 100%;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  scroll-snap-align: center;
+}
+
+.fallback-card-media {
+  position: relative;
+  display: block;
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow: hidden;
+  background: #0b0d11;
+  border: 1px solid rgba(238, 238, 238, 0.12);
+  transition: border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fallback-card-media img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.fallback-card-label {
+  flex: 0 0 auto;
+  color: var(--mute);
+  font-size: max(11px, calc(var(--vw, 100vw) * 0.0074));
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fallback-card:hover .fallback-card-label,
+.fallback-card.is-active .fallback-card-label {
+  color: var(--txt);
+}
+
+.fallback-card.is-active .fallback-card-media {
+  border-color: var(--bm-yellow, #f0c519);
+  box-shadow: 0 0 0 1px var(--bm-yellow, #f0c519);
+}
+
 /* ---------------- Arabic ---------------- */
 
 html[lang='ar'] .vektor-stage {
@@ -255,6 +334,17 @@ html[lang='ar'] .stage-title {
   .footer-hub,
   .footer-copy {
     display: none;
+  }
+
+  .fallback-rail {
+    inset: 9% 0 26%;
+    gap: 12px;
+    padding-inline: 16px;
+  }
+
+  .fallback-card {
+    aspect-ratio: auto;
+    inline-size: 46vw;
   }
 
   .vektor-stage footer {

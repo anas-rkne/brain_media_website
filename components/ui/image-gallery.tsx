@@ -338,6 +338,19 @@ const CARD_FRAGMENT_SHADER = `
   }
 `;
 
+/** True when the browser can actually hand out a WebGL2 context. */
+function hasWebGL2(): boolean {
+  try {
+    const probe = document.createElement('canvas');
+    const gl = probe.getContext('webgl2');
+    if (!gl) return false;
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /**
  * The Vektor lab gallery, ported as-is. Seven experiments × three copies on a
  * ring; drag or arrow keys to spin; every card dithers in; the centre card
@@ -364,6 +377,7 @@ export default function VektorLabGallery({
   const [activeIndex, setActiveIndex] = useState(0);
   const [sfxOn, setSfxOn] = useState(false);
   const [playingExp, setPlayingExp] = useState<number | null>(null);
+  const [glFailed, setGlFailed] = useState(false);
 
   const sfxRef = useRef(false);
   const reducedRef = useRef(false);
@@ -449,12 +463,33 @@ export default function VektorLabGallery({
     let pitch = pitchFor(W);
     let span = totalCards * pitch;
 
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      antialias: true,
-      alpha: false,
-      powerPreference: 'high-performance',
-    });
+    if (!hasWebGL2()) {
+      // No WebGL available (disabled GPU / sandboxed preview): fall back
+      // to the DOM poster rail instead of crashing the whole page.
+      setGlFailed(true);
+      return;
+    }
+
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: false,
+        powerPreference: 'high-performance',
+      });
+    } catch {
+      try {
+        renderer = new THREE.WebGLRenderer({
+          canvas,
+          antialias: false,
+          alpha: false,
+        });
+      } catch {
+        setGlFailed(true);
+        return;
+      }
+    }
     renderer.setPixelRatio(dpr);
     renderer.setSize(W, H, false);
 
@@ -1053,31 +1088,57 @@ export default function VektorLabGallery({
       aria-roledescription="carousel"
       aria-label={`${brandName} reel gallery`}
     >
-      <canvas ref={canvasRef} className="gl-canvas" aria-hidden="true" />
+      {!glFailed && (
+        <canvas ref={canvasRef} className="gl-canvas" aria-hidden="true" />
+      )}
 
       {/* The top band is empty on purpose: reserved for the studio chrome. */}
       <div className="stage-top-space" aria-hidden="true" />
 
-      <div className="card-labels-layer" aria-hidden="true">
-        {Array.from({ length: totalCards }).map((_, i) => (
-          <div
-            key={i}
-            ref={(el) => {
-              labelRefs.current[i] = el;
-            }}
-            className="card-label"
-            style={{ opacity: 0 }}
-          >
-            {experiments[i % experiments.length].label}
-          </div>
-        ))}
-      </div>
+      {!glFailed && (
+        <div className="card-labels-layer" aria-hidden="true">
+          {Array.from({ length: totalCards }).map((_, i) => (
+            <div
+              key={i}
+              ref={(el) => {
+                labelRefs.current[i] = el;
+              }}
+              className="card-label"
+              style={{ opacity: 0 }}
+            >
+              {experiments[i % experiments.length].label}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {glFailed && (
+        <div className="fallback-rail">
+          {experiments.map((item, i) => (
+            <button
+              key={item.id}
+              type="button"
+              className={`fallback-card${i === activeIndex ? ' is-active' : ''}`}
+              onClick={() => setActiveIndex(i)}
+              aria-label={`${item.label} — ${item.description}`}
+              aria-pressed={i === activeIndex}
+            >
+              <span className="fallback-card-media">
+                <img src={item.poster} alt="" loading="lazy" decoding="async" />
+              </span>
+              <span className="fallback-card-label">{item.label}</span>
+            </button>
+          ))}
+        </div>
+      )}
 
       {/* Hidden players; each card draws its own reel from these. */}
-      <div ref={mediaRef} className="stage-media" aria-hidden="true" />
+      {!glFailed && (
+        <div ref={mediaRef} className="stage-media" aria-hidden="true" />
+      )}
 
       <div ref={titleRef} className="stage-title" aria-live="polite">
-        {experiments[0]?.label ?? ''}
+        {glFailed ? (activeItem?.label ?? '') : (experiments[0]?.label ?? '')}
       </div>
 
       <div className="stage-rule" aria-hidden="true">
@@ -1151,22 +1212,24 @@ export default function VektorLabGallery({
       </p>
 
       {/* Keyboard control for the canvas play squares. */}
-      <div className="stage-sr">
-        {experiments.map((item, i) => {
-          const isPlaying = playingExp === i;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              aria-pressed={isPlaying}
-              aria-label={`${isPlaying ? pauseLabel : playLabel} — ${item.label}`}
-              onClick={() => playApiRef.current?.toggle(i)}
-            >
-              {pad(i + 1)} {item.label}
-            </button>
-          );
-        })}
-      </div>
+      {!glFailed && (
+        <div className="stage-sr">
+          {experiments.map((item, i) => {
+            const isPlaying = playingExp === i;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={isPlaying}
+                aria-label={`${isPlaying ? pauseLabel : playLabel} — ${item.label}`}
+                onClick={() => playApiRef.current?.toggle(i)}
+              >
+                {pad(i + 1)} {item.label}
+              </button>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

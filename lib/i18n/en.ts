@@ -37,10 +37,12 @@ const en: Dictionary = {
   hero: {
     eyebrow: 'Brand · Content · Digital',
     wordmark: 'Brain Media',
-    titleLines: ['One Partner.', 'One Vision.', 'A Complete', 'Brand Journey.'],
+    titleLines: ['One Partner', 'One Vision', 'A Complete', 'Brand Journey'],
     accentLine: 3,
     description:
       'We build brands, content, and digital experiences that move people — from the first idea to the final frame.',
+    asideLead: 'Our vision is simple: brands that shape culture and lead what comes next.',
+    asideStatement: 'Bold ideas, crafted with purpose — built to outlast trends.',
     primaryCta: 'Start on WhatsApp',
     secondaryCta: 'Instagram',
     workCta: 'Explore the work',

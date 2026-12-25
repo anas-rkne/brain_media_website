@@ -66,10 +66,10 @@ export default function HeroCanvas({
           if (cancelled) return;
         }
 
-        const { createNeuralBrain } = await import('@/lib/neural-brain');
+        const { createNeuralWireBrain } = await import('@/lib/neural-wire-brain');
         if (cancelled) return;
 
-        const scene = await createNeuralBrain(canvas, {
+        const scene = await createNeuralWireBrain(canvas, {
           reduced: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
           light: mobile,
           appear: true,
@@ -120,10 +120,10 @@ export default function HeroCanvas({
       <picture>
         <source
           media="(max-width: 1023px)"
-          srcSet="/assets/01-hero/neural-brain-still-mobile.webp"
+          srcSet="/assets/01-hero/particle-brain-still-mobile.webp"
         />
         <img
-          src="/assets/01-hero/neural-brain-still.webp"
+          src="/assets/01-hero/particle-brain-still.webp"
           alt=""
           aria-hidden="true"
           decoding="async"

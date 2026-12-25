@@ -1,8 +1,10 @@
 import type { Dictionary } from '@/lib/i18n';
 import styles from './hero.module.css';
 
-/** The editorial hero headline. Each line is its own mask-revealed block,
-    with the closing line carrying the single brand-yellow accent. */
+/**
+ * The editorial hero headline. Each line reveals on its own; the closing line
+ * is drawn as an outline so the glowing brain reads through it.
+ */
 export default function HeroHeading({ hero }: { hero: Dictionary['hero'] }) {
   return (
     <h1 id="hero-title" className={styles.headline}>

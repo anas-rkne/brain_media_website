@@ -231,10 +231,13 @@ export interface Dictionary {
     eyebrow: string;
     /** Latin brand wordmark that sits behind the neural brain. */
     wordmark: string;
-    /** Rendered one line per entry; the accent line is painted brand yellow. */
+    /** Rendered one line per entry; the accent line is outlined. */
     titleLines: readonly string[];
     accentLine: number;
     description: string;
+    /** Right-hand editorial note in the hero. */
+    asideLead: string;
+    asideStatement: string;
     primaryCta: string;
     secondaryCta: string;
     workCta: string;
