@@ -16,7 +16,8 @@
      The ratio matches the gallery geometry (image-gallery.tsx) so there is
      no dead vertical space above or below the rail. */
   block-size: calc(var(--vw, 100vw) * 0.47692);
-  background: var(--bm-bg);
+  /* No fill here: the gallery's WebGL stage is transparent, so the fixed
+     copper field and neural dust read through behind the cards. */
   color: var(--bm-ink);
   overflow: clip;
   isolation: isolate;

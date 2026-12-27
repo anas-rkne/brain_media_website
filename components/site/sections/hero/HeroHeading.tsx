@@ -3,7 +3,7 @@ import styles from './hero.module.css';
 
 /**
  * The editorial hero headline. Each line reveals on its own; the closing line
- * is drawn as an outline so the glowing brain reads through it.
+ * is filled in brand yellow so the promise lands with weight.
  */
 export default function HeroHeading({ hero }: { hero: Dictionary['hero'] }) {
   return (

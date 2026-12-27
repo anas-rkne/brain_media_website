@@ -68,7 +68,7 @@
   inline-size: fit-content;
   max-inline-size: min(100%, 78rem);
   margin: 0;
-  color: var(--bm-ink);
+  color: #dedbd4;
   font-family: var(--bm-display);
   font-size: clamp(54px, 7vw, 116px);
   font-weight: 700;
@@ -109,12 +109,10 @@
   animation-delay: 0.38s;
 }
 
-/* Closing line reads as stroke-only type so the brain shows through it. */
+/* Closing line is set solid in brand yellow so the statement lands hard. */
 .headlineAccent {
-  color: transparent;
-  -webkit-text-stroke: clamp(1.4px, 0.16vw, 2.6px) rgba(238, 238, 238, 0.94);
-  text-shadow: none;
-  filter: drop-shadow(0 0 16px rgba(5, 6, 8, 0.85));
+  color: var(--bm-yellow);
+  -webkit-text-stroke: 0;
 }
 
 html[lang='ar'] .headline {
@@ -140,8 +138,8 @@ html[lang='ar'] .headline {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  max-inline-size: 21rem;
-  font-size: clamp(11px, 0.82vw, 12.5px);
+  max-inline-size: 23rem;
+  font-size: clamp(12.5px, 0.96vw, 14.5px);
   line-height: 1.7;
   letter-spacing: 0.085em;
   text-transform: uppercase;
@@ -179,10 +177,10 @@ html[lang='ar'] .headline {
   justify-self: end;
   display: flex;
   flex-direction: column;
-  gap: clamp(28px, 5.4vh, 56px);
-  max-inline-size: 16rem;
-  font-size: clamp(11px, 0.82vw, 12.5px);
-  line-height: 1.72;
+  gap: clamp(10px, 1.5vh, 16px);
+  max-inline-size: 17.5rem;
+  font-size: clamp(12.5px, 0.96vw, 14.5px);
+  line-height: 1.6;
   letter-spacing: 0.085em;
   text-transform: uppercase;
   color: rgba(238, 238, 238, 0.9);
@@ -389,7 +387,7 @@ html[lang='ar'] .ctaWork:hover .ctaArrow,
   }
 
   .meta {
-    font-size: 10.5px;
+    font-size: 12px;
   }
 
   .description {

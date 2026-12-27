@@ -7,7 +7,7 @@
 .case {
   --case-top: 76px;
   position: relative;
-  background: var(--bm-bg);
+  /* Transparent over the dark html base so the neural dust reads through. */
   color: var(--bm-ink);
   font-family: var(--bm-body);
   padding-block-end: 1px;

@@ -79,9 +79,6 @@ export const DEFAULT_EXPERIMENTS: ExperimentItem[] = [
   },
 ];
 
-/** Exactly the site background (#050608), so the stage disappears into the page. */
-const STAGE_BASE: readonly [number, number, number] = [5 / 255, 6 / 255, 8 / 255];
-
 const MOBILE_BREAK = 760;
 const CARD_W_RATIO = 0.182;
 const GAP_RATIO = 0.0046;
@@ -206,20 +203,6 @@ function iconHalf(cardWidth: number): number {
 /* ------------------------------------------------------------------ */
 /* Shaders                                                            */
 /* ------------------------------------------------------------------ */
-
-const BG_VERTEX_SHADER = `
-  void main() {
-    gl_Position = vec4(position.xy, 0.0, 1.0);
-  }
-`;
-
-const BG_FRAGMENT_SHADER = `
-  uniform vec3 uBase;
-
-  void main() {
-    gl_FragColor = vec4(uBase, 1.0);
-  }
-`;
 
 const CARD_VERTEX_SHADER = `
   uniform float uX;
@@ -384,11 +367,6 @@ export default function VektorLabGallery({
   const visibleRef = useRef(false);
   const targetRef = useRef(0);
   const posRef = useRef(0);
-  const targetBaseRef = useRef<[number, number, number]>([
-    STAGE_BASE[0],
-    STAGE_BASE[1],
-    STAGE_BASE[2],
-  ]);
   const audioCtxRef = useRef<AudioContext | null>(null);
   const playApiRef = useRef<{ toggle: (index: number) => void } | null>(null);
 
@@ -475,7 +453,8 @@ export default function VektorLabGallery({
       renderer = new THREE.WebGLRenderer({
         canvas,
         antialias: true,
-        alpha: false,
+        alpha: true,
+        premultipliedAlpha: false,
         powerPreference: 'high-performance',
       });
     } catch {
@@ -483,13 +462,17 @@ export default function VektorLabGallery({
         renderer = new THREE.WebGLRenderer({
           canvas,
           antialias: false,
-          alpha: false,
+          alpha: true,
+          premultipliedAlpha: false,
         });
       } catch {
         setGlFailed(true);
         return;
       }
     }
+    /* Transparent canvas: no background quad is drawn, so the fixed copper
+       field and neural dust stay visible behind the reel cards. */
+    renderer.setClearColor(0x000000, 0);
     renderer.setPixelRatio(dpr);
     renderer.setSize(W, H, false);
 
@@ -497,20 +480,6 @@ export default function VektorLabGallery({
     const orthoCam = new THREE.OrthographicCamera(-1, 1, 1, -1, -10, 10);
 
     const resVec = new THREE.Vector2(W, H);
-    const baseVec = new THREE.Vector3(...targetBaseRef.current);
-
-    const quadGeo = new THREE.PlaneGeometry(2, 2);
-    const bgMat = new THREE.ShaderMaterial({
-      uniforms: { uBase: { value: baseVec } },
-      vertexShader: BG_VERTEX_SHADER,
-      fragmentShader: BG_FRAGMENT_SHADER,
-      depthTest: false,
-      depthWrite: false,
-    });
-    const bgMesh = new THREE.Mesh(quadGeo, bgMat);
-    bgMesh.renderOrder = 0;
-    bgMesh.frustumCulled = false;
-    scene.add(bgMesh);
 
     const texLoader = new THREE.TextureLoader();
     texLoader.setCrossOrigin('anonymous');
@@ -902,11 +871,6 @@ export default function VektorLabGallery({
       const elapsedSec = (now - startTime) / 1000;
       const reduced = reducedRef.current;
 
-      const tb = targetBaseRef.current;
-      baseVec.x += (tb[0] - baseVec.x) * 0.05;
-      baseVec.y += (tb[1] - baseVec.y) * 0.05;
-      baseVec.z += (tb[2] - baseVec.z) * 0.05;
-
       const ease = reduced ? 1 : 1 - Math.pow(1 - 0.12, dt * 30);
       posRef.current += (targetRef.current - posRef.current) * ease;
 
@@ -1072,8 +1036,6 @@ export default function VektorLabGallery({
       }
       for (const tex of videoTex) tex.dispose();
       cardGeo.dispose();
-      quadGeo.dispose();
-      bgMat.dispose();
       renderer.dispose();
     };
   }, [experiments, playBlip, totalCards]);

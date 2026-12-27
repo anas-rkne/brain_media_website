@@ -1,11 +1,11 @@
-import type { ReactNode } from 'react';
+﻿import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import Header from '@/components/site/Header';
 import Footer from '@/components/site/Footer';
 import Cursor from '@/components/site/Cursor';
 import SiteEffects from '@/components/effects/SiteEffects';
 import SmoothScroll from '@/components/effects/SmoothScroll';
-import HoverAscii from '@/components/effects/HoverAscii';
+import SynapticCursor from '@/components/effects/SynapticCursor';
 import { getDictionary } from '@/lib/i18n';
 import { isLocale } from '@/lib/i18n/config';
 
@@ -37,7 +37,7 @@ export default async function AboutLayout({
       <Cursor />
       <SiteEffects />
       <SmoothScroll />
-      <HoverAscii />
+      <SynapticCursor />
     </>
   );
 }

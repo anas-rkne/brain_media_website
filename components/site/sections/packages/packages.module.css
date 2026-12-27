@@ -1,8 +1,8 @@
 /* ------------------------------------------------------------------ */
 /* §09 — Packages                                                      */
-/* Three tracks, seven cards. The approved copy is untouched; this     */
+/* Four tracks, nine cards. The approved copy is untouched; this      */
 /* file owns the reference card anatomy: name, micro-label, big value, */
-/* rule, icon rows, handwritten signature and the booking bar.         */
+/* rule, icon rows, notes, handwritten signature and the booking bar.  */
 /* ------------------------------------------------------------------ */
 
 .root {
@@ -105,7 +105,7 @@ html[lang='ar'] .aside {
   margin: clamp(28px, 4vh, 42px) auto 0;
   padding: 5px;
   border: 1px solid var(--bm-line-soft);
-  border-radius: 999px;
+  border-radius: 26px;
   background: rgba(238, 238, 238, 0.03);
 }
 
@@ -147,15 +147,36 @@ html[lang='ar'] .tab {
   font-size: 15px;
 }
 
-@media (max-width: 560px) {
+/* Four groups with longer names: settle into a calm 2 × 2 board before
+   the rail can wrap into an orphaned row. */
+@media (max-width: 860px) {
   .tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
+    max-width: 560px;
     border-radius: 22px;
   }
 
   .tab {
-    flex: 1;
-    padding-inline: 12px;
+    min-block-size: 44px;
+    padding: 10px 14px;
+    border-radius: 16px;
+    line-height: 1.25;
+    text-align: center;
+    text-wrap: balance;
+  }
+}
+
+@media (max-width: 560px) {
+  .tab {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+
+  html[lang='ar'] .tab {
+    font-size: 13.5px;
+    line-height: 1.4;
   }
 }
 
@@ -438,6 +459,65 @@ html[lang='ar'] .listItem {
 
 .card[data-recommended='true'] .featureIcon {
   color: rgba(240, 197, 25, 0.72);
+}
+
+/* Exclusions and client-side costs sit right under the list they qualify. */
+.notes {
+  margin-block-start: 20px;
+  padding: 14px 16px;
+  border: 1px solid var(--bm-line-soft);
+  border-inline-start: 2px solid rgba(240, 197, 25, 0.55);
+  border-radius: 12px;
+  background: rgba(238, 238, 238, 0.025);
+}
+
+.notesLabel {
+  margin: 0;
+  color: var(--bm-yellow);
+  font-family: var(--bm-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+html[lang='ar'] .notesLabel {
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+.notesList {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notesItem {
+  position: relative;
+  padding-inline-start: 12px;
+  color: var(--bm-muted);
+  font-size: var(--bm-small);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.notesItem::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.62em;
+  inline-size: 4px;
+  block-size: 4px;
+  border-radius: 50%;
+  background: rgba(240, 197, 25, 0.75);
+}
+
+html[lang='ar'] .notesItem {
+  line-height: 1.75;
 }
 
 /* ---------------- signature + action ---------------- */

@@ -12,14 +12,14 @@
 .vektor-stage {
   --txt: #eeeeee;
   --mute: rgba(238, 238, 238, 0.56);
-  --base: #050608;
 
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: var(--base);
+  /* Transparent stage: the page background and neural dust show through. */
+  background: transparent;
   color: var(--txt);
   font-family: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Menlo, Consolas, monospace;
   -webkit-font-smoothing: antialiased;

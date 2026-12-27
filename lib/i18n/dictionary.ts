@@ -138,7 +138,7 @@ export interface ProcessStageCopy {
 export interface PackageCardCopy {
   /** Stable slug used for DOM ids and WhatsApp attribution. */
   id: string;
-  /** Running two-digit marker across all seven cards. */
+  /** Running two-digit marker across all package cards. */
   number: string;
   /** The package name, verbatim from the approved list. */
   name: string;
@@ -146,6 +146,8 @@ export interface PackageCardCopy {
   note?: string;
   /** Bullet items, literal from the approved list. */
   items: readonly string[];
+  /** Exclusions and client-side costs shown under the items; each entry is one note. */
+  notes?: readonly string[];
   /** The large value that takes the price slot — a timeline or a count. */
   value: string;
   /** What the value counts, e.g. "weeks", "working days", "print items". */
@@ -158,7 +160,7 @@ export interface PackageCardCopy {
 
 /** One tab of the packages section. */
 export interface PackageGroupCopy {
-  /** `websites` | `identity` | `video`. */
+  /** `websites` | `identity` | `video` | `digital`. */
   id: string;
   /** Tab label. */
   label: string;
@@ -414,6 +416,8 @@ export interface Dictionary {
     cta: string;
     /** The badge on the recommended card. */
     recommendedLabel: string;
+    /** Label above a card's notes list. */
+    notesLabel: string;
     /** WhatsApp template; `{package}` is replaced with the card name. */
     whatsappMessage: string;
     /** The shared bar under the grid for people who are unsure. */

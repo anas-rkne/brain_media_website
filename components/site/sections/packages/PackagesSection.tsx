@@ -164,6 +164,12 @@ const ICONS = {
       <circle cx="13" cy="18" r="2" />
     </>
   ),
+  calendar: (
+    <>
+      <rect x="3" y="5" width="18" height="16" rx="2" />
+      <path d="M8 3v4M16 3v4M3 10h18" />
+    </>
+  ),
   photo: (
     <>
       <rect x="3" y="4" width="18" height="16" rx="2" />
@@ -232,6 +238,8 @@ const CARD_ICONS: Record<string, readonly IconName[]> = {
     'edit',
     'megaphone',
   ],
+  'digital-starter': ['frames', 'reel', 'story', 'calendar', 'social', 'megaphone'],
+  'digital-professional': ['frames', 'reel', 'story', 'calendar', 'social', 'megaphone'],
 };
 
 function PackageIcon({ name }: { name: IconName }) {
@@ -266,14 +274,16 @@ function ArrowIcon() {
 }
 
 /**
- * §09 — three tracks, seven packages. The approved copy, prices-free, is
+ * §09 — four tracks, nine packages. The approved copy, prices-free, is
  * untouched; the card takes the reference's anatomy: name, micro-label,
- * big value, rule, icon rows, handwritten signature and a booking CTA.
+ * big value, rule, icon rows, optional notes, handwritten signature and a
+ * booking CTA.
  */
 /* Display order for the packages section: Brand Identity (identity) first,
-   then Web Development (websites), then Social Media Content (video). The
-   dictionaries keep their original authoring order. */
-const GROUP_ORDER = ['identity', 'websites', 'video'] as const;
+   then Web Development (websites), Social Media Content (video), then
+   Digital Marketing & Management (digital). The dictionaries keep their
+   original authoring order. */
+const GROUP_ORDER = ['identity', 'websites', 'video', 'digital'] as const;
 const orderOf = (id: string) => {
   const index = GROUP_ORDER.indexOf(id as (typeof GROUP_ORDER)[number]);
   return index === -1 ? GROUP_ORDER.length : index;
@@ -439,6 +449,19 @@ export default function PackagesSection({ dict }: { dict: Dictionary }) {
                           </li>
                         ))}
                       </ul>
+
+                      {card.notes && card.notes.length > 0 ? (
+                        <div className={styles.notes}>
+                          <p className={styles.notesLabel}>{pkg.notesLabel}</p>
+                          <ul className={styles.notesList}>
+                            {card.notes.map((note) => (
+                              <li key={note} className={styles.notesItem}>
+                                {note}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ) : null}
 
                       <div className={styles.bottom}>
                         <div className={styles.taglineWrap}>

@@ -10,9 +10,8 @@
   padding-block-start: calc(var(--bm-header-h) + clamp(48px, 6.5vw, 96px));
   padding-block-end: clamp(72px, 8vw, 128px);
   color: var(--bm-ink);
-  background:
-    radial-gradient(58% 34% at 82% 4%, rgba(240, 197, 25, 0.075), transparent 72%),
-    var(--bm-bg);
+  /* The base tone comes from html so the neural dust reads through. */
+  background: radial-gradient(58% 34% at 82% 4%, rgba(240, 197, 25, 0.075), transparent 72%);
   font-family: var(--bm-body);
 }
 

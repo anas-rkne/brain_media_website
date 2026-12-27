@@ -6,7 +6,8 @@
 /* sweep across the volume, a handful of thick ribbons carry travelling */
 /* pulses, and bright nodes glint on the surface. Brand palette:       */
 /* ivory / white cores, brand-yellow fibres and warm copper accents,   */
-/* glowing additively over a solid, sculpted charcoal core.            */
+/* glowing additively over a solid, sculpted charcoal core. A spark    */
+/* loop climbs the stem, sweeps the cortex and releases a brand star.  */
 /* ------------------------------------------------------------------ */
 
 import * as THREE from 'three';
@@ -151,13 +152,39 @@ async function loadBrainMesh(): Promise<BrainMesh> {
 
 /* ----------------------------- shaders ------------------------------- */
 
+const SPARK_FIELD_GLSL = `
+uniform float uSpark;
+uniform float uSparkAmp;
+
+float sparkField(vec3 p) {
+  float w = clamp(length(p - vec3(0.13, -1.0, -0.14)) / 1.8, 0.0, 1.0);
+  float d = (w - uSpark) / 0.06;
+  float front = exp(-d * d);
+  float tail = exp(-max(-d, 0.0) * 1.7) * 0.22 * step(d, 0.0);
+  return clamp((front + tail) * uSparkAmp, 0.0, 2.2);
+}
+`;
+
+const SHIMMER_GLSL = `
+uniform float uShim;
+uniform float uTime;
+uniform vec2 uPointer;
+
+float shimmerAt(vec3 p) {
+  float sweep = dot(p, vec3(0.58, 0.72, 0.34)) * 2.3 - uTime * 0.55 + dot(uPointer, vec2(1.5, 1.0));
+  float band = 0.5 + 0.5 * sin(sweep);
+  return pow(band, 4.2) * uShim;
+}
+`;
+
 const EDGE_VERTEX = `
 attribute vec3 aColor;
 attribute float aSeed;
 
-uniform float uTime;
 uniform float uAppear;
 uniform float uCamDist;
+${SPARK_FIELD_GLSL}
+${SHIMMER_GLSL}
 
 varying vec3 vColor;
 varying float vAlpha;
@@ -177,8 +204,19 @@ void main() {
   float shimmer = 0.72 + 0.28 * sin(
     uTime * (0.55 + aSeed * 1.7) + aSeed * 6.2831 + position.y * 2.0
   );
-  vColor = aColor * depthMul * (shimmer + rim * 0.72);
-  vAlpha = uAppear * (vis * (0.55 + 0.45 * shimmer) + rim * 0.42);
+  float shim = shimmerAt(position);
+  float gate = smoothstep(0.2, 0.8, 0.5 + 0.5 * sin(aSeed * 41.0 + 1.3));
+  float spark = sparkField(position) * (0.18 + 0.82 * gate);
+  vec3 sparkCol = vec3(1.0, 0.82, 0.36);
+
+  vec3 col = aColor * depthMul * (shimmer + rim * 0.72);
+  col += sparkCol * (shim * 0.14 + spark * 0.26) * (0.3 + 0.7 * front);
+  vColor = col;
+  vAlpha = uAppear * (
+    vis * (0.55 + 0.45 * shimmer)
+    + rim * 0.42
+    + vis * (shim * 0.1 + spark * 0.22)
+  );
 }
 `;
 
@@ -196,9 +234,11 @@ attribute vec3 aColor;
 attribute float aSeed;
 attribute float aT;
 
-uniform float uTime;
 uniform float uAppear;
 uniform float uCamDist;
+uniform float uPulseRate;
+${SPARK_FIELD_GLSL}
+${SHIMMER_GLSL}
 
 varying vec3 vColor;
 varying float vAlpha;
@@ -212,11 +252,19 @@ void main() {
 
   float pulse = smoothstep(
     0.86, 1.0,
-    sin(aT * 16.0 - uTime * (1.5 + aSeed * 1.3) + aSeed * 6.2831) * 0.5 + 0.5
+    sin(
+      aT * 16.0
+      - uTime * (1.5 + aSeed * 1.3) * uPulseRate
+      + aSeed * 6.2831
+      + dot(uPointer, vec2(1.4, 0.8))
+    ) * 0.5 + 0.5
   );
   float twinkle = 0.82 + 0.18 * sin(uTime * 0.85 + aSeed * 6.2831 + aT * 9.0);
-  vColor = aColor * depthMul * twinkle * (0.86 + 0.62 * pulse);
-  vAlpha = uAppear;
+  float shim = shimmerAt(position);
+  float spark = sparkField(position);
+  vec3 base = aColor * depthMul * twinkle * (0.86 + 0.62 * pulse);
+  vColor = base * (1.0 + shim * 0.4) + vec3(1.0, 0.84, 0.4) * spark * 0.55;
+  vAlpha = uAppear * (1.0 + shim * 0.08 + spark * 0.24);
   vT = aT;
   vSeed = aSeed;
 }
@@ -243,8 +291,10 @@ attribute float aSeed;
 attribute float aT;
 attribute float aSide;
 
-uniform float uTime;
 uniform float uCamDist;
+uniform float uPulseRate;
+${SPARK_FIELD_GLSL}
+${SHIMMER_GLSL}
 
 varying vec3 vColor;
 varying float vAlpha;
@@ -258,11 +308,19 @@ void main() {
 
   float pulse = smoothstep(
     0.88, 1.0,
-    sin(aT * 13.0 - uTime * (1.35 + aSeed * 1.2) + aSeed * 6.2831) * 0.5 + 0.5
+    sin(
+      aT * 13.0
+      - uTime * (1.35 + aSeed * 1.2) * uPulseRate
+      + aSeed * 6.2831
+      + dot(uPointer, vec2(1.2, 0.7))
+    ) * 0.5 + 0.5
   );
   float twinkle = 0.88 + 0.12 * sin(uTime * 0.7 + aSeed * 6.2831 + aT * 7.0);
-  vColor = aColor * depthMul * twinkle * (0.88 + 0.6 * pulse);
-  vAlpha = 1.0;
+  float shim = shimmerAt(position);
+  float spark = sparkField(position);
+  vColor = aColor * depthMul * twinkle * (0.88 + 0.6 * pulse) * (1.0 + shim * 0.36)
+    + vec3(1.0, 0.84, 0.4) * spark * 0.62;
+  vAlpha = 1.0 + shim * 0.07 + spark * 0.18;
   vT = aT;
   vSide = aSide;
 }
@@ -281,10 +339,10 @@ void main() {
   if (vT > uReveal) discard;
   float profile = exp(-vSide * vSide * 4.2);
   float core = exp(-vSide * vSide * 12.0);
-  float a = profile * uAppear;
+  float a = profile * uAppear * vAlpha;
   if (a < 0.012) discard;
   vec3 col = vColor * (0.72 + 0.45 * core);
-  gl_FragColor = vec4(col, a);
+  gl_FragColor = vec4(col, clamp(a, 0.0, 1.6));
 }
 `;
 
@@ -293,11 +351,12 @@ attribute vec3 aColor;
 attribute float aSeed;
 attribute float aSize;
 
-uniform float uTime;
 uniform float uAppear;
 uniform float uDpr;
 uniform float uSizeScale;
 uniform float uCamDist;
+${SPARK_FIELD_GLSL}
+${SHIMMER_GLSL}
 
 varying vec3 vColor;
 varying float vAlpha;
@@ -308,9 +367,22 @@ void main() {
   float depthMul = mix(0.66, 1.12, smoothstep(-0.85, 0.85, mv.z + uCamDist));
 
   float tw = 0.62 + 0.38 * sin(uTime * (0.75 + aSeed * 1.7) + aSeed * 6.2831);
-  gl_PointSize = clamp(aSize * uDpr * uSizeScale * (0.78 + 0.32 * tw) * mix(0.82, 1.0, (depthMul - 0.66) / 0.46), 2.0, 44.0);
-  vColor = aColor * depthMul * (0.7 + 0.65 * tw);
-  vAlpha = uAppear * (0.55 + 0.45 * tw);
+  float shim = shimmerAt(position);
+  float gate = step(0.32, fract(aSeed * 13.7));
+  float spark = clamp(sparkField(position), 0.0, 1.4) * gate;
+  float attn = smoothstep(-0.1, 0.85, dot(position.xy, uPointer) * 0.9) * length(uPointer);
+
+  float grow = 1.0 + shim * 0.16 + attn * 0.3 + spark * 0.85;
+  gl_PointSize = clamp(
+    aSize * uDpr * uSizeScale * (0.78 + 0.32 * tw) * grow
+      * mix(0.82, 1.0, (depthMul - 0.66) / 0.46),
+    2.0,
+    64.0
+  );
+  vec3 col = aColor * depthMul * (0.7 + 0.65 * tw + attn * 0.5) * (1.0 + shim * 0.3);
+  col = mix(col, vec3(1.0, 0.88, 0.5) * 1.22, clamp(spark * 0.55, 0.0, 0.65));
+  vColor = col;
+  vAlpha = uAppear * (0.55 + 0.45 * tw + attn * 0.28 + spark * 0.2);
 }
 `;
 
@@ -340,14 +412,15 @@ const AURA_FRAGMENT = `
 varying vec2 vUv;
 uniform float uAppear;
 uniform float uTime;
+uniform float uAuraKick;
 
 void main() {
   vec2 p = (vUv - 0.5) * 2.0;
   float d = length(p);
   float a = pow(max(0.0, 1.0 - d), 2.6) * 0.16;
-  float breathe = 0.9 + 0.1 * sin(uTime * 0.5);
+  float breathe = 0.87 + 0.13 * sin(uTime * 0.5);
   vec3 col = mix(vec3(0.95, 0.58, 0.16), vec3(0.98, 0.78, 0.2), smoothstep(0.2, 0.9, d));
-  gl_FragColor = vec4(col * a * breathe * uAppear, 1.0);
+  gl_FragColor = vec4(col * a * breathe * (1.0 + uAuraKick * 0.9) * uAppear, 1.0);
 }
 `;
 
@@ -373,8 +446,10 @@ void main() {
 `;
 
 const CORE_FRAGMENT = `
-uniform float uTime;
 uniform float uAppear;
+uniform float uAuraKick;
+${SPARK_FIELD_GLSL}
+${SHIMMER_GLSL}
 
 varying vec3 vNormal;
 varying vec3 vViewPos;
@@ -407,12 +482,20 @@ void main() {
   vec3 rimCol = mix(vec3(0.95, 0.55, 0.16), vec3(0.98, 0.8, 0.24), crest);
   vec3 col = base + rimCol * rim * 0.55;
 
+  /* travelling light: slow cortical sheen + spark wave + release kick */
+  float shim = shimmerAt(vLocal);
+  float spark = sparkField(vLocal);
+  vec3 lightCol = vec3(1.0, 0.8, 0.32);
+  col += lightCol * shim * 0.06 * (0.35 + 0.65 * crest) * (0.45 + 0.55 * key);
+  col += lightCol * spark * (0.08 + 0.22 * crest) * (0.4 + 0.6 * key);
+  col += vec3(1.0, 0.72, 0.26) * uAuraKick * 0.1 * (0.35 + 0.65 * crest);
+
   /* fine cortical micro-wire traced along the mesh edges */
   float edgeMin = min(min(vBary.x, vBary.y), vBary.z);
   float wire = 1.0 - smoothstep(0.0, 0.115, edgeMin);
   float face = key * 0.75 + 0.25;
   vec3 wireCol = mix(vec3(0.82, 0.46, 0.16), vec3(0.98, 0.8, 0.28), crest);
-  col += wireCol * wire * (0.08 + 0.38 * rim + 0.2 * crest) * face;
+  col += wireCol * wire * (0.08 + 0.38 * rim + 0.2 * crest + spark * 0.42 + shim * 0.18) * face;
 
   gl_FragColor = vec4(col * uAppear, uAppear);
 }
@@ -470,6 +553,101 @@ void main() {
      over whatever sits behind the transparent canvas. */
   float a = clamp(max(s.a, lum), 0.0, 1.0);
   gl_FragColor = vec4(col, a);
+}
+`;
+
+const SPARK_VERTEX = `
+attribute float aLag;
+attribute float aSeed;
+attribute float aSize;
+attribute float aHead;
+
+uniform float uTime;
+uniform float uDpr;
+uniform float uSizeScale;
+uniform vec3 uSparkP0;
+uniform vec3 uSparkP1;
+uniform vec3 uSparkP2;
+uniform float uSparkT;
+uniform float uSparkEnergy;
+
+varying vec3 vColor;
+varying float vAlpha;
+varying float vHead;
+varying float vSeed;
+
+vec3 sparkBezier(float u) {
+  float v = 1.0 - u;
+  return v * v * uSparkP0 + 2.0 * v * u * uSparkP1 + u * u * uSparkP2;
+}
+
+void main() {
+  float u = clamp(uSparkT - aLag, 0.0, 1.0);
+  float ease = 1.0 - pow(1.0 - u, 2.1);
+  vec3 pos = sparkBezier(ease);
+  pos.y += sin(uTime * 2.1 + aSeed * 6.2831 + u * 9.0) * 0.016 * (1.0 - aHead);
+
+  vec4 mv = modelViewMatrix * vec4(pos, 1.0);
+  gl_Position = projectionMatrix * mv;
+
+  float born = smoothstep(0.0, 0.05, uSparkT);
+  float emitted = aHead > 0.5 ? 1.0 : smoothstep(aLag, aLag + 0.045, uSparkT);
+  float fadeOut = 1.0 - smoothstep(0.76, 1.02, uSparkT);
+  float lagFade = aHead > 0.5 ? 1.0 : clamp(1.0 - aLag / 0.3, 0.0, 1.0);
+  float twinkle = 0.72 + 0.28 * sin(uTime * 5.0 + aSeed * 31.0 + aLag * 40.0);
+
+  vec3 headCol = vec3(1.0, 0.94, 0.76);
+  vec3 midCol = vec3(1.0, 0.79, 0.26);
+  vec3 tailCol = vec3(1.0, 0.5, 0.16);
+  vec3 trailCol = mix(tailCol, midCol, smoothstep(0.02, 0.14, 1.0 - aLag / 0.26));
+  vColor = aHead > 0.5 ? headCol : trailCol * twinkle;
+  vAlpha = uSparkEnergy * born * emitted * fadeOut * lagFade * (aHead > 0.5 ? 1.0 : 0.9);
+  vHead = aHead;
+  vSeed = aSeed;
+
+  float headLife = (0.84 + 0.16 * sin(uTime * 2.6))
+    * smoothstep(0.0, 0.07, uSparkT)
+    * (1.0 - 0.4 * smoothstep(0.7, 1.0, uSparkT));
+  float size = aHead > 0.5 ? aSize * headLife : aSize;
+  gl_PointSize = clamp(size * uDpr * uSizeScale, 2.0, 96.0);
+}
+`;
+
+const SPARK_FRAGMENT = `
+uniform float uTime;
+
+varying vec3 vColor;
+varying float vAlpha;
+varying float vHead;
+varying float vSeed;
+
+void main() {
+  vec2 q = (gl_PointCoord - 0.5) * 2.0;
+  float r = length(q);
+  if (r > 1.0) discard;
+
+  if (vHead > 0.5) {
+    float ang = uTime * 0.55 + vSeed * 6.2831;
+    float c = cos(ang);
+    float s = sin(ang);
+    vec2 p = vec2(c * q.x - s * q.y, s * q.x + c * q.y);
+    float ax = abs(p.x);
+    float ay = abs(p.y);
+    float dStar = sqrt(ax) + sqrt(ay);
+    float star = 1.0 - smoothstep(0.4, 1.08, dStar);
+    float core = exp(-r * r * 9.0);
+    float halo = pow(max(0.0, 1.0 - r), 3.0) * 0.42;
+    float shape = clamp(star * 1.05 + core * 0.95 + halo, 0.0, 1.35);
+    if (shape < 0.008) discard;
+    vec3 col = mix(vec3(1.0, 0.78, 0.3), vec3(1.0, 0.98, 0.92), clamp(core + star * 0.3, 0.0, 1.0));
+    gl_FragColor = vec4(col * vColor, shape * vAlpha);
+  } else {
+    float dotShape = exp(-r * r * 5.5);
+    float halo = pow(max(0.0, 1.0 - r), 2.2) * 0.4;
+    float shape = clamp(dotShape + halo, 0.0, 1.0);
+    if (shape < 0.01) discard;
+    gl_FragColor = vec4(vColor, shape * vAlpha);
+  }
 }
 `;
 
@@ -1080,12 +1258,27 @@ export async function createNeuralWireBrain(
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 40);
 
+  /* shared animation uniforms, updated once per frame in updateScene */
+  const shared = {
+    spark: { value: -0.3 },
+    sparkAmp: { value: 0 },
+    shim: { value: 1 },
+    pointer: { value: new THREE.Vector2(0, 0) },
+    pulseRate: { value: 1 },
+    auraKick: { value: 0 },
+  };
+
   const coreMaterial = new THREE.ShaderMaterial({
     vertexShader: CORE_VERTEX,
     fragmentShader: CORE_FRAGMENT,
     uniforms: {
       uTime: { value: 0 },
       uAppear: { value: appear && !reduced ? 0 : 1 },
+      uSpark: shared.spark,
+      uSparkAmp: shared.sparkAmp,
+      uShim: shared.shim,
+      uPointer: shared.pointer,
+      uAuraKick: shared.auraKick,
     },
     transparent: true,
     depthTest: true,
@@ -1103,6 +1296,10 @@ export async function createNeuralWireBrain(
       uTime: { value: 0 },
       uAppear: { value: appear && !reduced ? 0 : 1 },
       uCamDist: { value: 6 },
+      uSpark: shared.spark,
+      uSparkAmp: shared.sparkAmp,
+      uShim: shared.shim,
+      uPointer: shared.pointer,
     },
     transparent: true,
     depthTest: true,
@@ -1123,6 +1320,11 @@ export async function createNeuralWireBrain(
       uAppear: { value: appear && !reduced ? 0 : 1 },
       uReveal: { value: appear && !reduced ? 0 : 1 },
       uCamDist: { value: 6 },
+      uSpark: shared.spark,
+      uSparkAmp: shared.sparkAmp,
+      uShim: shared.shim,
+      uPointer: shared.pointer,
+      uPulseRate: shared.pulseRate,
     },
     transparent: true,
     depthTest: true,
@@ -1143,6 +1345,11 @@ export async function createNeuralWireBrain(
       uAppear: { value: appear && !reduced ? 0 : 1 },
       uReveal: { value: appear && !reduced ? 0 : 1 },
       uCamDist: { value: 6 },
+      uSpark: shared.spark,
+      uSparkAmp: shared.sparkAmp,
+      uShim: shared.shim,
+      uPointer: shared.pointer,
+      uPulseRate: shared.pulseRate,
     },
     transparent: true,
     depthTest: true,
@@ -1165,6 +1372,10 @@ export async function createNeuralWireBrain(
       uDpr: { value: 1 },
       uSizeScale: { value: 1 },
       uCamDist: { value: 6 },
+      uSpark: shared.spark,
+      uSparkAmp: shared.sparkAmp,
+      uShim: shared.shim,
+      uPointer: shared.pointer,
     },
     transparent: true,
     depthTest: true,
@@ -1183,6 +1394,7 @@ export async function createNeuralWireBrain(
     uniforms: {
       uTime: { value: 0 },
       uAppear: { value: appear && !reduced ? 0 : 1 },
+      uAuraKick: shared.auraKick,
     },
     transparent: true,
     depthTest: true,
@@ -1236,6 +1448,62 @@ export async function createNeuralWireBrain(
   nodes.frustumCulled = false;
   nodes.renderOrder = 6;
   pivot.add(nodes);
+
+  /* ---------- brand spark + ember trail (lives in root space) ---------- */
+  const trailCount = light ? 12 : 22;
+  const sparkCount = trailCount + 1;
+  const sPos = new Float32Array(sparkCount * 3);
+  const sLag = new Float32Array(sparkCount);
+  const sSeed = new Float32Array(sparkCount);
+  const sSize = new Float32Array(sparkCount);
+  const sHead = new Float32Array(sparkCount);
+  const srng = makeRng(0x51a7c0de);
+  sHead[0] = 1;
+  sLag[0] = 0;
+  sSeed[0] = 0.17;
+  sSize[0] = light ? 34 : 40;
+  for (let i = 1; i < sparkCount; i += 1) {
+    const k = (i - 1) / Math.max(1, trailCount - 1);
+    sLag[i] = 0.03 + k * 0.24 + (srng() - 0.5) * 0.016;
+    sSeed[i] = srng();
+    sSize[i] = 5 + Math.pow(srng(), 1.4) * 6.5;
+  }
+  const sparkGeo = new THREE.BufferGeometry();
+  sparkGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
+  sparkGeo.setAttribute('aLag', new THREE.BufferAttribute(sLag, 1));
+  sparkGeo.setAttribute('aSeed', new THREE.BufferAttribute(sSeed, 1));
+  sparkGeo.setAttribute('aSize', new THREE.BufferAttribute(sSize, 1));
+  sparkGeo.setAttribute('aHead', new THREE.BufferAttribute(sHead, 1));
+  const sparkMaterial = new THREE.ShaderMaterial({
+    vertexShader: SPARK_VERTEX,
+    fragmentShader: SPARK_FRAGMENT,
+    uniforms: {
+      uTime: { value: 0 },
+      uDpr: { value: 1 },
+      uSizeScale: { value: 1 },
+      uSparkP0: { value: new THREE.Vector3() },
+      uSparkP1: { value: new THREE.Vector3() },
+      uSparkP2: { value: new THREE.Vector3() },
+      uSparkT: { value: 0 },
+      uSparkEnergy: { value: 0 },
+    },
+    transparent: true,
+    depthTest: false,
+    depthWrite: false,
+    blending: THREE.CustomBlending,
+    blendEquation: THREE.AddEquation,
+    blendSrc: THREE.SrcAlphaFactor,
+    blendDst: THREE.OneFactor,
+    blendSrcAlpha: THREE.ZeroFactor,
+    blendDstAlpha: THREE.OneFactor,
+  });
+  const sparkPoints = new THREE.Points(sparkGeo, sparkMaterial);
+  sparkPoints.frustumCulled = false;
+  sparkPoints.renderOrder = 8;
+  root.add(sparkPoints);
+  const sparkBaseP0 = new THREE.Vector3();
+  const sparkBaseP1 = new THREE.Vector3();
+  const sparkBaseP2 = new THREE.Vector3();
 
   /* ---------- custom HDR bloom + alpha-preserving composite ---------- */
   const makeTarget = (samples: number) => {
@@ -1419,13 +1687,34 @@ export async function createNeuralWireBrain(
     root.scale.set(baseScale, baseScale, baseScale);
 
     const camDist = camera.position.z;
+    const sizeScale = clamp(pxPerWorld / 360, 0.7, 1.25);
     nodeMaterial.uniforms.uDpr.value = dpr;
-    nodeMaterial.uniforms.uSizeScale.value = clamp(pxPerWorld / 360, 0.7, 1.25);
+    nodeMaterial.uniforms.uSizeScale.value = sizeScale;
+    sparkMaterial.uniforms.uDpr.value = dpr;
+    sparkMaterial.uniforms.uSizeScale.value = sizeScale;
     edgeMaterial.uniforms.uCamDist.value = camDist;
     filamentMaterial.uniforms.uCamDist.value = camDist;
     ribbonMaterial.uniforms.uCamDist.value = camDist;
     nodeMaterial.uniforms.uCamDist.value = camDist;
     bloomStrength = (light ? 0.7 : 0.84) * clamp(targetWidthPx / 800, 0.85, 1.1);
+
+    /* spark launch path, kept inside the visible canvas on every layout */
+    const dirSign = isRtl ? -1 : 1;
+    const halfWorldX = width / (2 * pxPerWorld);
+    const halfWorldY = height / (2 * pxPerWorld);
+    const sparkScaleX = clamp((halfWorldX - 1.0) / 0.8, 0.3, 1);
+    const sparkScaleY = clamp((halfWorldY - 0.62) / 0.66, 0.4, 1);
+    sparkBaseP0.set(0.72 * dirSign, 0.36, 0);
+    sparkBaseP1.set(
+      sparkBaseP0.x + 0.28 * sparkScaleX * dirSign,
+      sparkBaseP0.y + 0.48 * sparkScaleY,
+      0,
+    );
+    sparkBaseP2.set(
+      sparkBaseP0.x + 0.8 * sparkScaleX * dirSign,
+      sparkBaseP0.y + 0.66 * sparkScaleY,
+      0,
+    );
 
     updateScene(reduced ? 0 : runningTime, appearValue(), true);
     if (reduced) renderPipeline();
@@ -1440,12 +1729,20 @@ export async function createNeuralWireBrain(
   let appearStart = appear && !reduced ? -1 : -1;
   let appearValueCached = appear && !reduced ? 0 : 1;
 
+  /* spark loop timeline, in seconds within one cycle */
+  const LOOP_CYCLE = 7.6;
+  const WAVE_START = 0.2;
+  const WAVE_DURATION = 2.75;
+  const SPARK_LAUNCH = WAVE_START + WAVE_DURATION + 0.12;
+  const SPARK_FLIGHT = 2.5;
+
   function appearValue() {
     return appearValueCached;
   }
 
   function updateScene(time: number, alpha: number, immediate: boolean) {
     const dir = mirror ? -1 : 1;
+    const motion = reduced ? 0 : 1;
 
     if (reduced) {
       smoothPX = 0;
@@ -1458,18 +1755,69 @@ export async function createNeuralWireBrain(
       smoothPY += (pointer.y - smoothPY) * 0.05;
     }
 
+    const px = smoothPX * dir;
+    const py = smoothPY;
+
     const baseYaw = -0.22 * dir;
     const yaw =
       baseYaw +
-      (Math.sin(time * 0.12) * 0.07 + smoothPX * 0.11 - scrollProgress * 0.06) * dir;
-    const pitch = 0.05 + Math.sin(time * 0.16 + 0.5) * 0.028 - smoothPY * 0.085;
-    const roll = Math.sin(time * 0.18 + 1.0) * 0.018 + smoothPX * 0.012 * dir;
+      (Math.sin(time * 0.12) * 0.085 + smoothPX * 0.11 - scrollProgress * 0.06) * dir;
+    const pitch = 0.05 + Math.sin(time * 0.16 + 0.5) * 0.03 - smoothPY * 0.085;
+    const roll = Math.sin(time * 0.18 + 1.0) * 0.02 + smoothPX * 0.012 * dir;
 
+    const settle = 1 - scrollProgress * 0.045;
     pivot.rotation.set(pitch, yaw, roll);
-    pivot.position.y = Math.sin(time * 0.42) * 0.01;
-    root.position.set(baseX, baseY + Math.sin(time * 0.34 + 0.4) * 0.005, 0);
-    const breath = 1 + Math.sin(time * 0.3) * 0.007;
-    root.scale.set(baseScale * breath, baseScale * breath, baseScale);
+    pivot.position.y = Math.sin(time * 0.42) * 0.013;
+    root.position.set(
+      baseX,
+      baseY + Math.sin(time * 0.34 + 0.4) * 0.007 - scrollProgress * 0.14,
+      0,
+    );
+    const breath = 1 + Math.sin(time * 0.3) * 0.012;
+    root.scale.set(
+      baseScale * breath * settle,
+      baseScale * breath * settle,
+      baseScale * settle,
+    );
+
+    /* ---- continuous cortical shimmer + pointer attention ---- */
+    shared.shim.value = motion;
+    shared.pointer.value.set(px * motion, py * motion);
+    shared.pulseRate.value = 1 + scrollProgress * 0.9;
+
+    /* ---- spark loop: stem climb -> cortical sweep -> release ---- */
+    const local = ((time % LOOP_CYCLE) + LOOP_CYCLE) % LOOP_CYCLE;
+    let wavePos = -0.3;
+    let waveAmp = 0;
+    if (local >= WAVE_START && local <= WAVE_START + WAVE_DURATION) {
+      const u = (local - WAVE_START) / WAVE_DURATION;
+      const travel = 1 - Math.pow(1 - u, 1.65);
+      wavePos = travel * 1.06;
+      waveAmp = smoothstep(0, 0.12, u) * (1 - smoothstep(0.86, 1, u));
+    }
+    shared.spark.value = wavePos;
+    shared.sparkAmp.value = waveAmp * motion;
+
+    const kickDt = (local - SPARK_LAUNCH) / 0.55;
+    shared.auraKick.value = Math.exp(-kickDt * kickDt) * motion;
+
+    const flightRaw = (local - SPARK_LAUNCH) / SPARK_FLIGHT;
+    const flying = flightRaw > 0 && flightRaw < 1.02;
+    const uSparkT = flying ? flightRaw : flightRaw <= 0 ? 0 : 1.02;
+    sparkMaterial.uniforms.uTime.value = time;
+    sparkMaterial.uniforms.uSparkT.value = uSparkT * motion;
+    sparkMaterial.uniforms.uSparkEnergy.value = flying ? motion : 0;
+    sparkMaterial.uniforms.uSparkP0.value.copy(sparkBaseP0);
+    sparkMaterial.uniforms.uSparkP1.value.set(
+      sparkBaseP1.x + px * 0.05,
+      sparkBaseP1.y + py * 0.04,
+      0,
+    );
+    sparkMaterial.uniforms.uSparkP2.value.set(
+      sparkBaseP2.x + px * 0.2,
+      sparkBaseP2.y + py * 0.14,
+      0,
+    );
 
     edgeMaterial.uniforms.uTime.value = time;
     edgeMaterial.uniforms.uAppear.value = alpha;
@@ -1581,9 +1929,11 @@ export async function createNeuralWireBrain(
       built.filaments.dispose();
       built.ribbons.dispose();
       built.nodes.dispose();
+      sparkGeo.dispose();
       coreGeo.dispose();
       aura.geometry.dispose();
       coreMaterial.dispose();
+      sparkMaterial.dispose();
       edgeMaterial.dispose();
       filamentMaterial.dispose();
       ribbonMaterial.dispose();

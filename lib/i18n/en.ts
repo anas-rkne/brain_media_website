@@ -41,8 +41,9 @@ const en: Dictionary = {
     accentLine: 3,
     description:
       'We build brands, content, and digital experiences that move people — from the first idea to the final frame.',
-    asideLead: 'Our vision is simple: brands that shape culture and lead what comes next.',
-    asideStatement: 'Bold ideas, crafted with purpose — built to outlast trends.',
+    asideLead: 'A brand is a network of connected ideas.',
+    asideStatement:
+      'We link strategy, story, design and digital experience into one living identity.',
     primaryCta: 'Start on WhatsApp',
     secondaryCta: 'Instagram',
     workCta: 'Explore the work',
@@ -362,13 +363,14 @@ const en: Dictionary = {
   },
   packages: {
     eyebrow: 'Packages',
-    titleLead: 'Three ways in,',
+    titleLead: 'Four ways in,',
     titleAccent: 'one team behind all of them.',
     aside:
-      'Choose the track that fits your stage — websites, identity or video. Every package is scoped and delivered by one team, from first draft to launch.',
+      'Choose the track that fits your stage — brand identity, web development, social media content or digital marketing. Every package is scoped and delivered by one team, from first draft to launch.',
     tablistLabel: 'Package categories',
     cta: 'Book on WhatsApp',
     recommendedLabel: 'Recommended',
+    notesLabel: 'Notes',
     whatsappMessage:
       "Hello Brain Media, I'm interested in the {package} package.",
     helperTitle: 'Not sure which one?',
@@ -380,7 +382,7 @@ const en: Dictionary = {
     groups: [
       {
         id: 'websites',
-        label: 'Websites',
+        label: 'Web Development',
         intro: 'Sites that carry the brand and turn visitors into customers.',
         cards: [
           {
@@ -423,7 +425,7 @@ const en: Dictionary = {
       },
       {
         id: 'identity',
-        label: 'Identity',
+        label: 'Brand Identity',
         intro:
           "We build a complete visual identity that expresses the project's character and gives it a clear, consistent presence across the logo, packaging and every client touchpoint.",
         cards: [
@@ -470,7 +472,7 @@ const en: Dictionary = {
       },
       {
         id: 'video',
-        label: 'Video',
+        label: 'Social Media Content',
         intro: 'Short-form content and campaigns, shot and finished by one crew.',
         cards: [
           {
@@ -524,6 +526,57 @@ const en: Dictionary = {
             value: '2',
             unit: 'shoot days',
             tagline: 'Full support.\nBigger dreams.',
+          },
+        ],
+      },
+      {
+        id: 'digital',
+        label: 'Digital Marketing & Management',
+        intro:
+          'Always-on social content and day-to-day account management, with optional ad campaign management when you are ready to scale.',
+        cards: [
+          {
+            id: 'digital-starter',
+            number: '08',
+            name: 'Starter Package',
+            note: 'For brands getting started on social.',
+            items: [
+              '6 creative posts.',
+              '1 Reel edit.',
+              'Creative story design and publishing.',
+              'Content planning and scheduling.',
+              'Running the publishing process across social media platforms.',
+              'Optional add-on: ad campaign management.',
+            ],
+            notes: [
+              'Photography and video shooting are not included; the client supplies Brain Media with the photos and videos needed for the work.',
+              'The paid ad budget for Meta (Instagram / Facebook) is not included in the package price and is set and paid separately by the client.',
+            ],
+            value: '6',
+            unit: 'posts',
+            tagline: 'Consistent\nfrom day one.',
+          },
+          {
+            id: 'digital-professional',
+            number: '09',
+            name: 'Professional Package',
+            note: 'More content, more consistency.',
+            items: [
+              '9 creative posts.',
+              '2 Reels, edited.',
+              'Creative story design and publishing.',
+              'Content planning and scheduling.',
+              'Running the publishing process across social media platforms.',
+              'Optional add-on: ad campaign management.',
+            ],
+            notes: [
+              'Photography and video shooting are not included; the client supplies Brain Media with the photos and videos needed for the work.',
+              'The paid ad budget for Meta (Instagram / Facebook) is not included in the package price and is set and paid separately by the client.',
+            ],
+            value: '9',
+            unit: 'posts',
+            tagline: 'Always on.\nAlways growing.',
+            recommended: true,
           },
         ],
       },
