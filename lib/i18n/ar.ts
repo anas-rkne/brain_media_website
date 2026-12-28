@@ -169,7 +169,7 @@ const ar: Dictionary = {
   },
   work: {
     label: 'أعمال مختارة',
-    aside: '6 من 47',
+    aside: '6 من 48',
     titleLead: 'نصنع أعمالاً جميلة وعملية',
     titleAccent: 'ومتطلّعة تقنياً',
     titleTail: '— ترفع التجارب وتوحّدها عبر كل واجهات العلامة.',
@@ -182,11 +182,11 @@ const ar: Dictionary = {
         meta: 'شاي · الإمارات',
         scope: ['هوية بصرية', 'باكيجينغ'],
       },
-      'ad-cafe': {
-        name: 'اي دي كافيه',
-        description: 'من قلب أبوظبي… هوية تحكي المدينة.',
-        meta: 'كافيه · أبوظبي',
-        scope: ['هوية بصرية', 'باكيجينغ', 'ديكور'],
+      'tedx-alfalah-event': {
+        name: 'تيدكس الفلاح للشباب — الفعالية',
+        description: 'أمسية أفكار في أبوظبي — أدرناها وصوّرناها ووثّقناها.',
+        meta: 'أحداث · أبوظبي',
+        scope: ['إدارة فعالية', 'تصوير', 'إنتاج فيديو', 'مونتاج'],
       },
       '3weeq-web': {
         name: 'عويق',
@@ -219,7 +219,7 @@ const ar: Dictionary = {
     titleLead: 'أرشيف',
     titleAccent: 'الأعمال.',
     lead:
-      'سبعة وأربعون مشروعاً، ثلاثة تخصصات، ثلاث سنوات. كل الهويات والإنتاجات والمنتجات الرقمية التي أطلقناها — في مكان واحد.',
+      'ثمانية وأربعون مشروعاً، ثلاثة تخصصات، ثلاث سنوات. كل الهويات والإنتاجات والمنتجات الرقمية التي أطلقناها — في مكان واحد.',
     statsProjects: 'مشروعاً',
     statsIdentities: 'هوية',
     statsProductions: 'إنتاجاً',
@@ -245,7 +245,7 @@ const ar: Dictionary = {
     featuredLabel: 'مختار',
     formatLabel: 'النسبة',
     metaTitle: 'أرشيف الأعمال — برين ميديا',
-    metaDescription: 'سبعة وأربعون هوية وإنتاجاً ومنتجاً رقمياً من برين ميديا بين 2024 و2026.',
+    metaDescription: 'ثمانية وأربعون هوية وإنتاجاً ومنتجاً رقمياً من برين ميديا بين 2024 و2026.',
   },
   workCase: {
     back: 'كل الأعمال',
@@ -263,6 +263,8 @@ const ar: Dictionary = {
     related: 'أعمال أخرى',
     allWork: 'العودة إلى الأرشيف',
     galleryLabel: 'معرض المشروع',
+    companionLabel: 'من نفس الفعالية',
+    companionCta: 'شاهد المشروع',
     image: 'صورة',
     close: 'إغلاق',
     notFoundTitle: 'المشروع غير موجود',
@@ -278,13 +280,10 @@ const ar: Dictionary = {
     reel: 'ريل',
     close: 'إغلاق',
     items: {
-      restaurants: { client: 'Angelina', sector: 'مطاعم' },
-      cafes: { client: 'The Uncommon', sector: 'مقاهٍ' },
-      chocolate: { client: 'Ganache', sector: 'شوكولاتة' },
-      brands: { client: 'Golden Pro', sector: 'علامات' },
-      hospitality: { client: 'Padel Zone', sector: 'رياضة' },
-      corporate: { client: 'Emirates NBD', sector: 'مصارف' },
-      reels: { client: 'مختارات ريلز', sector: 'مونتاج' },
+      'reel-01': { client: 'ريل 01', sector: 'إنتاج' },
+      'reel-02': { client: 'ريل 02', sector: 'إنتاج' },
+      'reel-03': { client: 'ريل 03', sector: 'إنتاج' },
+      'reel-04': { client: 'ريل 04', sector: 'إنتاج' },
     },
   },
   usp: {
@@ -437,8 +436,8 @@ const ar: Dictionary = {
               'تطبيق الهوية على Mockups احترافية.',
               'تصميم 6 عناصر من الباكيجينغ والمطبوعات من اختيار العميل.',
             ],
-            value: '6',
-            unit: 'عناصر طباعة',
+            value: '7–10',
+            unit: 'يوم عمل',
             tagline: 'بداية\nواضحة.',
           },
           {

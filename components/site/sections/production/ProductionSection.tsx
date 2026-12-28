@@ -4,9 +4,9 @@ import VektorLabGallery, { type ExperimentItem } from '@/components/ui/image-gal
 import styles from './production.module.css';
 
 /**
- * §05 — production. The reference gallery, full-bleed: seven reels three times
+ * §05 — production. The reference gallery, full-bleed: four reels three times
  * over on a ring, the centre plate named by the stage title. Each card rests
- * on its still and plays its own loop when its play square is pressed; the
+ * on its still and plays once with sound when its play square is pressed; the
  * studio chrome's top band is reserved and empty.
  */
 export default function ProductionSection({ dict }: { dict: Dictionary }) {

@@ -93,10 +93,39 @@ html[lang='ar'] .title {
   transition: transform 0.9s var(--bm-ease);
 }
 
+/* Film cards: the still sits under the silent loop so the first paint (and
+   reduced-motion visitors) always get a crisp poster. Phones keep the whole
+   16:9 frame inside the square card over a blurred copy of the same still. */
+.videoBackdrop {
+  display: none;
+}
+
+.videoPoster {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.9s var(--bm-ease);
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.9s var(--bm-ease);
+}
+
 /* Instrument's hover pill: a small light label over the media. Hidden
    on touch, where the whole card is already the tap target. */
 .badge {
   position: absolute;
+  z-index: 3;
   inset-block-start: clamp(14px, 1.3vw, 20px);
   inset-inline-start: clamp(14px, 1.3vw, 20px);
   display: inline-flex;
@@ -132,7 +161,9 @@ html[lang='ar'] .badge {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .card:hover .image {
+  .card:hover .image,
+  .card:hover .videoPoster,
+  .card:hover .video {
     transform: scale(1.035);
   }
 
@@ -260,6 +291,36 @@ html[lang='ar'] .all span {
   transform: translateX(7px);
 }
 
+/* Phones — keep the full 16:9 film inside the square card ------------- */
+
+@media (max-width: 899px) {
+  .media[data-media='video'] {
+    background: #050608;
+  }
+
+  .videoBackdrop {
+    display: block;
+    position: absolute;
+    inset: -28px;
+    z-index: 0;
+    background-size: cover;
+    background-position: center;
+    filter: blur(26px) brightness(0.5) saturate(1.15);
+    transform: scale(1.12);
+  }
+
+  .videoPoster {
+    position: relative;
+    z-index: 1;
+    object-fit: contain;
+  }
+
+  .video {
+    z-index: 2;
+    object-fit: contain;
+  }
+}
+
 /* Tablet — two equal halves, still wide cards ---------------------- */
 
 @media (min-width: 900px) {
@@ -337,14 +398,23 @@ html[lang='ar'] .all span {
 
 @media (prefers-reduced-motion: reduce) {
   .image,
+  .videoPoster,
+  .video,
   .badge,
   .all,
   .allArrow {
     transition: none;
   }
 
-  .card:hover .image {
+  .card:hover .image,
+  .card:hover .videoPoster,
+  .card:hover .video {
     transform: none;
+  }
+
+  /* Freeze the film on its poster. */
+  .media[data-media='video'] .video {
+    display: none;
   }
 }
 

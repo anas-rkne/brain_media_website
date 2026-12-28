@@ -70,6 +70,12 @@ export const WORK_STORIES: Partial<Record<string, Record<Locale, string>>> = {
     en:
       'From idea to execution, we work on every project with a creative approach that connects identity, product and visual experience. We create content that brings out the details, tells the brand story and turns the product into a scene that attracts the eye before the appetite.',
   },
+  'tedx-alfalah-event': {
+    ar:
+      'في «تيدكس الفلاح للشباب» أخذنا الفعالية من أول فكرة إلى آخر ضوء على المسرح: إدارة كاملة لليوم، وتغطية تصوير وفيديو وثّقت كل متحدث ومتحدثة، والفقرات الموسيقية، ولحظات الجمهور بين الجلسات. من التسجيل والافتتاح إلى الصورة الجماعية الأخيرة، كان كل شيء تحت سقف واحد — والنتيجة فيلم موجز ومعرض صور يحفظان ليلة الأفكار كما عشناها.',
+    en:
+      'For TEDx Al Falah Youth we took the event from the first idea to the last light on stage: full event management, and photo and video coverage that captured every speaker, the musical performances and the moments in between. From registration and the opening to the final group photo, one team carried it all — and the result is a short recap film and a photo gallery that keep the night of ideas exactly as it felt.',
+  },
 };
 
 export function getWorkStory(slug: string, locale: Locale): string | undefined {

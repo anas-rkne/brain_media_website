@@ -1,4 +1,5 @@
 import { ArrowIcon } from '@/components/site/icons';
+import SilentVideo from '@/components/site/SilentVideo';
 import type { Dictionary } from '@/lib/i18n';
 import type { Locale } from '@/lib/i18n/config';
 import { WORK_PROJECTS } from '@/lib/work';
@@ -9,8 +10,10 @@ import styles from './work.module.css';
  * §04 — the Instrument-style feature grid: six projects as large rounded
  * media cards, image edge to edge, caption underneath. The spans alternate
  * 8/4, 4/8, 8/4 on wide screens, collapse to equal halves on tablets, and to
- * a single column on phones. Every card opens its case page; the closing rule
- * opens the archive of all forty-seven.
+ * a single column on phones. Projects with a film (the TEDx event card in the
+ * second slot) autoplay it silently on loop in place of the cover, still fully
+ * framed on phones over a blurred copy of its poster. Every card opens its
+ * case page; the closing rule opens the archive of all forty-eight.
  */
 export default function WorkSection({
   dict,
@@ -49,18 +52,47 @@ export default function WorkSection({
                 data-span={wide ? 'wide' : 'narrow'}
               >
                 <a className={styles.card} href={href}>
-                  <figure className={styles.media}>
-                    <img
-                      className={styles.image}
-                      src={project.cover.srcLarge}
-                      srcSet={`${project.cover.src} ${project.cover.width}w, ${project.cover.srcLarge} ${project.cover.widthLarge}w`}
-                      sizes={sizes}
-                      alt=""
-                      width={project.cover.widthLarge}
-                      height={project.cover.heightLarge}
-                      loading="lazy"
-                      decoding="async"
-                    />
+                  <figure
+                    className={styles.media}
+                    data-media={project.video ? 'video' : 'image'}
+                  >
+                    {project.video ? (
+                      <>
+                        <span
+                          className={styles.videoBackdrop}
+                          style={{ backgroundImage: `url("${project.video.poster}")` }}
+                          aria-hidden="true"
+                        />
+                        <img
+                          className={styles.videoPoster}
+                          src={project.video.poster}
+                          alt=""
+                          width={project.video.width}
+                          height={project.video.height}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <SilentVideo
+                          className={styles.video}
+                          src={project.video.src}
+                          poster={project.video.poster}
+                          width={project.video.width}
+                          height={project.video.height}
+                        />
+                      </>
+                    ) : (
+                      <img
+                        className={styles.image}
+                        src={project.cover.srcLarge}
+                        srcSet={`${project.cover.src} ${project.cover.width}w, ${project.cover.srcLarge} ${project.cover.widthLarge}w`}
+                        sizes={sizes}
+                        alt=""
+                        width={project.cover.widthLarge}
+                        height={project.cover.heightLarge}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    )}
                     <span className={styles.badge} aria-hidden="true">
                       {work.openProject}
                     </span>

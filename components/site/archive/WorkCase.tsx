@@ -2,6 +2,7 @@ import type { Locale, WorkCaseCopy } from '@/lib/i18n';
 import {
   WORK_TOTAL,
   getAdjacentWork,
+  getCompanionWork,
   getRelatedWork,
   getWorkCategory,
   workFormat,
@@ -10,6 +11,7 @@ import {
 import { getWorkStory } from '@/lib/work-stories';
 import { workLocationLabel, workServiceLabel } from '@/lib/work-services';
 import { ArrowIcon } from '@/components/site/icons';
+import SilentVideo from '@/components/site/SilentVideo';
 import styles from './case.module.css';
 
 type WorkCaseProps = {
@@ -46,8 +48,21 @@ export default function WorkCase({ project, locale, copy }: WorkCaseProps) {
   const story = getWorkStory(project.slug, locale);
   const adjacent = getAdjacentWork(project.slug);
   const related = getRelatedWork(project, 3);
-  const gallery = project.gallery.slice(1);
-  const total = project.gallery.length;
+  const companion = getCompanionWork(project);
+  const companionCategory = companion ? getWorkCategory(companion.category) : undefined;
+  const companionCategoryName = companionCategory
+    ? locale === 'ar'
+      ? companionCategory.ar
+      : companionCategory.en
+    : (companion?.category ?? '');
+  /**
+   * A project with a film plays it silently in the hero in place of the cover
+   * still, and the gallery lists every manifest frame. Image-only cases keep
+   * the cover as frame 01 and list the rest.
+   */
+  const frames = project.video ? project.gallery : project.gallery.slice(1);
+  const total = project.video ? frames.length : project.gallery.length;
+  const frameStart = project.video ? 1 : 2;
 
   return (
     <article className={styles.case}>
@@ -92,20 +107,37 @@ export default function WorkCase({ project, locale, copy }: WorkCaseProps) {
           </div>
 
           <figure className={styles.cover}>
-            <div className={styles.coverFrame}>
+            <div className={`${styles.coverFrame} ${project.video ? styles.videoFrame : ''}`}>
               <img
                 className={styles.coverImage}
-                src={project.cover.srcLarge}
-                srcSet={`${project.cover.src} ${project.cover.width}w, ${project.cover.srcLarge} ${project.cover.widthLarge}w`}
+                src={project.video ? project.video.poster : project.cover.srcLarge}
+                srcSet={
+                  project.video
+                    ? undefined
+                    : `${project.cover.src} ${project.cover.width}w, ${project.cover.srcLarge} ${project.cover.widthLarge}w`
+                }
                 sizes="(max-width: 899px) calc(100vw - 2 * var(--bm-gutter)), 58vw"
                 alt={project.cover.alt[locale]}
-                width={project.cover.widthLarge}
-                height={project.cover.heightLarge}
+                width={project.video ? project.video.width : project.cover.widthLarge}
+                height={project.video ? project.video.height : project.cover.heightLarge}
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
               />
-              <span className={styles.formatTag}>{project.format}</span>
+              {project.video && (
+                <SilentVideo
+                  className={styles.coverVideo}
+                  src={project.video.src}
+                  poster={project.video.poster}
+                  width={project.video.width}
+                  height={project.video.height}
+                />
+              )}
+              <span className={styles.formatTag}>
+                {project.video
+                  ? workFormat(project.video.width, project.video.height)
+                  : project.format}
+              </span>
             </div>
           </figure>
         </div>
@@ -146,7 +178,7 @@ export default function WorkCase({ project, locale, copy }: WorkCaseProps) {
         <div className={styles.main}>
           {story && <p className={styles.story}>{story}</p>}
 
-          {gallery.length > 0 && (
+          {frames.length > 0 && (
             <section className={styles.gallery} aria-labelledby="case-gallery">
               <header className={styles.rule}>
                 <h2 id="case-gallery" className={styles.ruleLabel}>
@@ -158,7 +190,7 @@ export default function WorkCase({ project, locale, copy }: WorkCaseProps) {
               </header>
 
               <div className={styles.frames}>
-                {gallery.map((image, index) => (
+                {frames.map((image, index) => (
                   <figure key={image.src} className={styles.frame}>
                     <div className={styles.frameImage}>
                       <img
@@ -172,13 +204,55 @@ export default function WorkCase({ project, locale, copy }: WorkCaseProps) {
                     </div>
                     <figcaption className={styles.frameCaption}>
                       <span>
-                        {pad(index + 2)} / {pad(total)}
+                        {pad(index + frameStart)} / {pad(total)}
                       </span>
                       <span aria-hidden="true">{workFormat(image.width, image.height)}</span>
                     </figcaption>
                   </figure>
                 ))}
               </div>
+            </section>
+          )}
+
+          {companion && (
+            <section className={styles.companion} aria-labelledby="case-companion">
+              <header className={styles.rule}>
+                <h2 id="case-companion" className={styles.ruleLabel}>
+                  {copy.companionLabel}
+                </h2>
+                <span className={styles.ruleCount} aria-hidden="true">
+                  {pad(companion.index)}
+                </span>
+              </header>
+
+              <a className={styles.companionCard} href={`/${locale}/work/${companion.slug}`}>
+                <span className={styles.companionFrame}>
+                  <img
+                    src={companion.cover.src}
+                    srcSet={`${companion.cover.src} ${companion.cover.width}w, ${companion.cover.srcLarge} ${companion.cover.widthLarge}w`}
+                    sizes="(max-width: 639px) calc(100vw - 2 * var(--bm-gutter)), (max-width: 899px) 90vw, 300px"
+                    alt={companion.cover.alt[locale]}
+                    width={companion.cover.width}
+                    height={companion.cover.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+                <span className={styles.companionBody}>
+                  <span className={styles.companionMeta}>
+                    {companionCategoryName}
+                    <span aria-hidden="true"> · </span>
+                    {companion.year}
+                  </span>
+                  <span className={styles.companionName}>
+                    {projectName(companion, locale)}
+                  </span>
+                  <span className={styles.companionCta}>
+                    {copy.companionCta}
+                    <ArrowIcon className={styles.companionArrow} />
+                  </span>
+                </span>
+              </a>
             </section>
           )}
         </div>

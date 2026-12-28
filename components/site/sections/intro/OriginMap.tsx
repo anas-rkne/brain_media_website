@@ -50,9 +50,10 @@ function pcbPath(points: readonly Point[], cut = 6) {
 }
 
 /**
- * Routes fan out west, south, east and north-east of Abu Dhabi so no two
- * traces cross. The Dubai run is the main bus; Ras Al Khaimah and Fujairah
- * branch off it at junction vias.
+ * One pad per emirate, fanned north-east of Abu Dhabi along the Gulf coast so
+ * no two traces cross. The 45° Dubai–Ras Al Khaimah bus is the trunk; Sharjah,
+ * Ajman and Umm Al Quwain drop off it on short vertical stubs, and Fujairah
+ * branches east along the lower bus.
  */
 const ROUTES: readonly Route[] = [
   {
@@ -65,58 +66,52 @@ const ROUTES: readonly Route[] = [
     pad: [362, 135.3],
   },
   {
-    id: 'ruwais',
+    id: 'sharjah',
     d: pcbPath([
       [290, 195.3],
-      [290, 206],
-      [262, 234],
-      [148, 234],
+      [302, 195.3],
+      [384, 113.3],
+      [384, 126],
     ]),
-    pad: [148, 234],
+    pad: [384, 126],
   },
   {
-    id: 'madinat-zayed',
+    id: 'ajman',
     d: pcbPath([
       [290, 195.3],
-      [290, 242],
-      [254, 278],
-      [213, 278],
+      [302, 195.3],
+      [398, 99.3],
+      [398, 114],
     ]),
-    pad: [213, 278],
+    pad: [398, 114],
   },
   {
-    id: 'liwa',
+    id: 'umm-al-quwain',
     d: pcbPath([
       [290, 195.3],
-      [290, 316],
+      [302, 195.3],
+      [411, 86.3],
+      [411, 100],
     ]),
-    pad: [290, 316],
-  },
-  {
-    id: 'al-ain',
-    d: pcbPath([
-      [290, 195.3],
-      [315, 220.3],
-      [378, 220.3],
-      [385, 213.3],
-    ]),
-    pad: [385, 213.3],
+    pad: [411, 100],
   },
   {
     id: 'ras-al-khaimah',
     d: pcbPath([
-      [326, 171.3],
-      [399, 171.3],
-      [399, 104.3],
-      [423, 80.3],
+      [290, 195.3],
+      [302, 195.3],
+      [423, 74.3],
     ]),
-    pad: [423, 80.3],
+    pad: [423, 74.3],
   },
   {
     id: 'fujairah',
     d: pcbPath([
-      [399, 118.3],
-      [437, 118.3],
+      [290, 195.3],
+      [326, 171.3],
+      [399, 171.3],
+      [399, 136.3],
+      [439, 136.3],
       [447, 128.3],
     ]),
     pad: [447, 128.3],
@@ -125,7 +120,9 @@ const ROUTES: readonly Route[] = [
 
 const JUNCTIONS: readonly Point[] = [
   [326, 171.3],
-  [399, 118.3],
+  [384, 113.3],
+  [398, 99.3],
+  [411, 86.3],
 ];
 
 type Sample = { el: Element; pts: number[] };

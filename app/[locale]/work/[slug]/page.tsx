@@ -103,6 +103,9 @@ export default async function WorkCasePage({ params }: CaseParams) {
   const description = descriptionFor(project, locale);
   const path = `/${locale}/work/${project.slug}`;
 
+  /* A film case shows every manifest frame; image-only cases skip frame 01,
+     which is the cover. */
+  const listed = project.video ? project.gallery : project.gallery.slice(1);
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
@@ -118,8 +121,23 @@ export default async function WorkCasePage({ params }: CaseParams) {
     },
     image: [
       `${site.url}${project.cover.srcLarge}`,
-      ...project.gallery.slice(1).map((image) => `${site.url}${image.src}`),
+      ...listed.map((image) => `${site.url}${image.src}`),
     ],
+    ...(project.video
+      ? {
+          video: {
+            '@type': 'VideoObject',
+            name: `${name} — recap`,
+            description,
+            thumbnailUrl: `${site.url}${project.video.poster}`,
+            uploadDate: project.video.date,
+            contentUrl: `${site.url}${project.video.src}`,
+            width: project.video.width,
+            height: project.video.height,
+            duration: `PT${project.video.duration}S`,
+          },
+        }
+      : {}),
     about: project.sector,
     locationCreated: {
       '@type': 'Place',

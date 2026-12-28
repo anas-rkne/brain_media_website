@@ -1,4 +1,5 @@
 import manifest from '@/docs/work/manifest.json';
+import { WORK_VIDEOS, type WorkVideo } from './work-media';
 
 /**
  * The six projects on the homepage, in reading order.
@@ -6,14 +7,16 @@ import manifest from '@/docs/work/manifest.json';
  * This is a curated list, not `featured: true` filtered: the selection is an
  * editorial decision (six sectors, six different kinds of deliverable), so it
  * is written down instead of computed. The copy for each slug lives in the
- * dictionary; this file owns the pictures and their intrinsic sizes.
+ * dictionary; this file owns the pictures, the optional film and their
+ * intrinsic sizes.
  *
  * The section crops every cover to fill a rounded 16:9 card, so the file
  * sizes below are only used to reserve the box and pick a srcset candidate.
+ * Projects with a `video` play the film muted on loop in place of the cover.
  */
 const ORDER = [
   'shahe',
-  'ad-cafe',
+  'tedx-alfalah-event',
   '3weeq-web',
   'crumbs',
   'tedx-alfalah',
@@ -43,6 +46,8 @@ export interface WorkCover {
 export interface WorkProject {
   slug: WorkSlug;
   cover: WorkCover;
+  /** Optional silent looping film shown in the card instead of the cover. */
+  video: WorkVideo | null;
   /** Only set for projects that actually have a live site. */
   website: string | null;
 }
@@ -86,5 +91,6 @@ export const WORK_PROJECTS: readonly WorkProject[] = ORDER.map((slug) => {
     slug,
     website: website ?? null,
     cover: resolvedCover,
+    video: WORK_VIDEOS[slug] ?? null,
   };
 });

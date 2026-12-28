@@ -1,4 +1,5 @@
 import manifest from '@/docs/work/manifest.json';
+import { WORK_COMPANIONS, WORK_VIDEOS, type WorkVideo } from './work-media';
 
 /**
  * The work archive.
@@ -36,6 +37,8 @@ export interface WorkProject {
   services: readonly string[];
   featured: boolean;
   website: string | null;
+  /** Optional silent looping film that takes the hero slot on the case page. */
+  video: WorkVideo | null;
   cover: WorkCover;
   gallery: readonly WorkImage[];
   /** 1-based position in the displayed archive order. */
@@ -138,6 +141,7 @@ function normalize(project: (typeof manifest.projects)[number]): WorkProject {
     services: project.services,
     featured: project.featured,
     website: project.website,
+    video: WORK_VIDEOS[project.slug] ?? null,
     cover: project.cover,
     gallery: project.gallery,
     index: 0,
@@ -197,6 +201,17 @@ export function getAdjacentWork(slug: string): {
   const next = WORK_ARCHIVE[(index + 1) % WORK_ARCHIVE.length];
 
   return { previous, next };
+}
+
+/**
+ * The paired case page for projects that belong to the same event or client,
+ * e.g. the TEDx event coverage and its website. Rendered as a card under the
+ * gallery so each case can be reached from the other.
+ */
+export function getCompanionWork(project: WorkProject): WorkProject | undefined {
+  const slug = WORK_COMPANIONS[project.slug];
+  if (!slug) return undefined;
+  return WORK_BY_SLUG.get(slug);
 }
 
 /** Same discipline first, then the rest of the archive, always excluding the case. */

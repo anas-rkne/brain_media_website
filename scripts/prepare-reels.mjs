@@ -1,172 +1,159 @@
 /**
- * Builds the seven loops in `public/reels/` from the company portfolio
- * (docs/Brain Media Portfolio 2026-2027.pdf).
+ * Builds the four production reels in `public/reels/` from the raw vertical
+ * masters in `../videos_raw/`.
  *
- * The portfolio embeds one Google Drive link per clip; the ids below are those
- * links. Nothing is committed but the finished 4:5 loop and its poster, so the
- * repo stays small and the pipeline stays reproducible:
+ *   node scripts/prepare-reels.mjs
  *
- *   node scripts/prepare-reels.mjs           # build what is missing
- *   node scripts/prepare-reels.mjs --force   # rebuild everything
+ * The raw folder lives next to the repo and is never published. Override it
+ * with BM_RAW_DIR if the masters move. Every output is a web reel:
  *
- * Sources are cached in the OS temp directory; delete that folder to re-pull.
- * Requires ffmpeg on PATH.
+ *   - 720×1280 (9:16), 30 fps, H.264 High, yuv420p, +faststart
+ *   - CRF 27, preset slow — a few MB per reel instead of 17–155 MB
+ *   - AAC 128 kbps stereo 48 kHz, two-pass loudness normalised to −14 LUFS
+ *   - a 720×1280 WebP poster picked from a representative frame
+ *
+ * Requires ffmpeg + ffprobe on PATH.
  */
-import { execFile } from 'node:child_process';
-import { mkdir, stat, writeFile } from 'node:fs/promises';
-import { createWriteStream } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { execFile, spawnSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { mkdir, rm, stat } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
 import { promisify } from 'node:util';
 
 const run = promisify(execFile);
-const force = process.argv.includes('--force');
 
-const OUT = 'public/reels';
-const CACHE = join(tmpdir(), 'bm-reels-src');
+const RAW = process.env.BM_RAW_DIR ?? resolve(process.cwd(), '../videos_raw');
+const OUT = resolve(process.cwd(), 'public/reels');
 
-/**
- * One clip per portfolio section. Every pick is vertical, 6–20s and quiet,
- * because the rail plays them muted and a landscape crop into 4:5 would eat
- * the subject.
- */
+/** Order here is the order the rail passes the gate. */
 const REELS = [
-  {
-    slug: 'restaurants',
-    project: 'Angelina',
-    id: '1LyhFWbD4b9u1rzXseWF0TMajSKPP47nQ',
-    start: 0.6,
-    duration: 7,
-  },
-  {
-    slug: 'cafes',
-    project: 'The Uncommon',
-    id: '1NQ3xQzcsqv22sNhUBFhJeGZjcKoAspMw',
-    start: 1.2,
-    duration: 7,
-  },
-  {
-    slug: 'chocolate',
-    project: 'Ganache',
-    id: '1NbzM4a16T6mPwrH6cqsBLm-dNtFJrHRD',
-    start: 2.4,
-    duration: 7,
-  },
-  {
-    slug: 'brands',
-    project: 'Golden Pro',
-    id: '11BkNFtn6MINkC1cQ7kD8LE_3rel9isIW',
-    start: 2.0,
-    duration: 7,
-  },
-  {
-    slug: 'hospitality',
-    project: 'Padel Zone',
-    id: '1-J2_3dgrX7qsQSRlDiiLhHCHH28Mtx3m',
-    start: 0,
-    duration: 6,
-  },
-  {
-    slug: 'corporate',
-    project: 'Emirates NBD',
-    id: '1sd9cH1YIjAz5AcaevKfrQHwVkjwY3A1s',
-    start: 1.6,
-    duration: 7,
-  },
-  {
-    slug: 'reels',
-    project: 'Reels Selection',
-    id: '1atcksku3zGHRs0bwnMrn00yqDSmd1V8V',
-    start: 0,
-    duration: 6,
-  },
+  { slug: 'reel-01', source: 'فيديو 1.mp4', posterAt: 17 },
+  { slug: 'reel-02', source: 'فيديو 2.mp4', posterAt: 6 },
+  { slug: 'reel-03', source: 'نهائي.mp4', posterAt: 5 },
+  { slug: 'reel-04', source: 'كواليس.mp4', posterAt: 2.2 },
 ];
 
-/** 4:5 at 720 wide — big enough for the desktop arc, cheap enough to loop. */
-const FIT = 'scale=720:900:force_original_aspect_ratio=increase,crop=720:900';
+const FIT = 'scale=720:1280:flags=lanczos,fps=30';
+const LOUDNORM = 'loudnorm=I=-14:TP=-1.5:LRA=11';
+const CRF = '27';
+const AUDIO_BITRATE = '128k';
 
-async function exists(file) {
-  try {
-    const info = await stat(file);
-    return info.size > 1024;
-  } catch {
-    return false;
-  }
+async function probeDuration(file) {
+  const { stdout } = await run('ffprobe', [
+    '-v', 'error',
+    '-show_entries', 'format=duration',
+    '-of', 'default=noprint_wrappers=1:nokey=1',
+    file,
+  ]);
+  return Number.parseFloat(stdout.trim());
 }
 
-async function download(id, file) {
-  if (await exists(file)) return;
-  process.stdout.write(`  download ${id} `);
-  const url = `https://drive.usercontent.google.com/download?id=${id}&export=download`;
-  const response = await fetch(url, { redirect: 'follow' });
-  if (!response.ok) throw new Error(`Drive answered ${response.status} for ${id}`);
+/**
+ * Two-pass loudness normalisation: measure the source, then feed the measured
+ * values back so the linear gain is applied without pumping the dialogue.
+ */
+function loudnormFilter(source) {
+  const res = spawnSync(
+    'ffmpeg',
+    [
+      '-hide_banner',
+      '-nostats',
+      '-i', source,
+      '-vn',
+      '-af', `${LOUDNORM}:print_format=json`,
+      '-f', 'null',
+      '-',
+    ],
+    { encoding: 'utf8' },
+  );
+  const stderr = res.stderr ?? '';
+  const match = stderr.match(/\{[\s\S]*?"input_i"[\s\S]*?\}/);
+  if (!match) throw new Error(`loudnorm measurement failed for ${source}`);
 
-  const length = Number(response.headers.get('content-length') ?? 0);
-  if (length && length < 100_000) {
-    throw new Error(`Drive returned ${length} bytes for ${id} — file is not public`);
-  }
-
-  await writeFile(file, Buffer.from(await response.arrayBuffer()));
-  process.stdout.write(`${((await stat(file)).size / 1048576).toFixed(1)} MB\n`);
+  const measured = JSON.parse(match[0]);
+  return [
+    LOUDNORM,
+    `measured_I=${measured.input_i}`,
+    `measured_TP=${measured.input_tp}`,
+    `measured_LRA=${measured.input_lra}`,
+    `measured_thresh=${measured.input_thresh}`,
+    `offset=${measured.target_offset}`,
+    'linear=true',
+    'print_format=summary',
+  ].join(':');
 }
 
-async function build(reel) {
+const missing = REELS.filter((reel) => !existsSync(join(RAW, reel.source)));
+if (missing.length) {
+  console.error(`Missing raw masters in ${RAW}:`);
+  for (const reel of missing) console.error(`  - ${reel.source}`);
+  process.exit(1);
+}
+
+// Rebuild the folder from scratch so no stale reel slugs survive.
+await rm(OUT, { recursive: true, force: true });
+await mkdir(OUT, { recursive: true });
+
+let total = 0;
+
+for (const reel of REELS) {
+  const source = join(RAW, reel.source);
   const dir = join(OUT, reel.slug);
-  const video = join(dir, 'loop.mp4');
+  const video = join(dir, 'reel.mp4');
   const poster = join(dir, 'poster.webp');
 
-  if (!force && (await exists(video)) && (await exists(poster))) {
-    console.log(`${reel.slug.padEnd(12)} cached`);
-    return;
-  }
-
   await mkdir(dir, { recursive: true });
+  process.stdout.write(`${reel.slug.padEnd(8)} ← ${reel.source} … `);
 
-  const source = join(CACHE, `${reel.slug}.mp4`);
-  await download(reel.id, source);
+  const audioFilter = loudnormFilter(source);
+
+  await run(
+    'ffmpeg',
+    [
+      '-y',
+      '-hide_banner',
+      '-loglevel', 'error',
+      '-i', source,
+      '-vf', FIT,
+      '-c:v', 'libx264',
+      '-preset', 'slow',
+      '-crf', CRF,
+      '-profile:v', 'high',
+      '-pix_fmt', 'yuv420p',
+      '-g', '60',
+      '-af', audioFilter,
+      '-c:a', 'aac',
+      '-b:a', AUDIO_BITRATE,
+      '-ac', '2',
+      '-ar', '48000',
+      '-map', '0:v:0',
+      '-map', '0:a:0',
+      '-movflags', '+faststart',
+      video,
+    ],
+    { maxBuffer: 16 * 1024 * 1024 },
+  );
 
   await run('ffmpeg', [
     '-y',
-    '-ss', String(reel.start),
-    '-i', source,
-    '-t', String(reel.duration),
-    '-vf', FIT,
-    '-an',
-    '-c:v', 'libx264',
-    '-preset', 'slow',
-    '-crf', '30',
-    '-profile:v', 'main',
-    '-pix_fmt', 'yuv420p',
-    '-g', '60',
-    '-movflags', '+faststart',
-    video,
-  ]);
-
-  await run('ffmpeg', [
-    '-y',
-    '-ss', String(reel.start + 0.8),
-    '-i', source,
+    '-hide_banner',
+    '-loglevel', 'error',
+    '-ss', String(reel.posterAt),
+    '-i', video,
     '-frames:v', '1',
-    '-vf', FIT,
     '-c:v', 'libwebp',
-    '-quality', '82',
+    '-quality', '80',
     poster,
   ]);
 
   const v = await stat(video);
   const p = await stat(poster);
+  const duration = await probeDuration(video);
+  total += v.size + p.size;
+
   console.log(
-    `${reel.slug.padEnd(12)} ${(v.size / 1024).toFixed(0)} KB loop · ${(p.size / 1024).toFixed(0)} KB poster`,
+    `${(v.size / 1048576).toFixed(2)} MB · ${(p.size / 1024).toFixed(0)} KB poster · ${duration.toFixed(2)}s`,
   );
 }
 
-await mkdir(CACHE, { recursive: true });
-for (const reel of REELS) await build(reel);
-
-const total = await Promise.all(
-  REELS.flatMap((reel) => [
-    stat(join(OUT, reel.slug, 'loop.mp4')),
-    stat(join(OUT, reel.slug, 'poster.webp')),
-  ]),
-);
-console.log(`total ${(total.reduce((sum, f) => sum + f.size, 0) / 1048576).toFixed(2)} MB`);
+console.log(`total ${(total / 1048576).toFixed(2)} MB in public/reels/`);

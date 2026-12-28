@@ -9,7 +9,7 @@ export interface ExperimentItem {
   description: string;
   /** Still frame shown until the reel is pressed. */
   poster: string;
-  /** Silent loop played inside the card itself. */
+  /** Vertical reel played inside the card when its play control is pressed. */
   video?: string;
 }
 
@@ -26,56 +26,35 @@ export interface VektorLabGalleryProps {
   sectionLabel?: string;
 }
 
-/** The seven reels, exactly as `public/reels/` names them. */
+/** The four reels, exactly as `public/reels/` names them. */
 export const DEFAULT_EXPERIMENTS: ExperimentItem[] = [
   {
-    id: 'restaurants',
-    label: 'ANGELINA',
-    description: 'Restaurants · 00:07',
-    poster: '/reels/restaurants/poster.webp',
-    video: '/reels/restaurants/loop.mp4',
+    id: 'reel-01',
+    label: 'Reel 01',
+    description: 'Production · 00:35',
+    poster: '/reels/reel-01/poster.webp',
+    video: '/reels/reel-01/reel.mp4',
   },
   {
-    id: 'cafes',
-    label: 'THE UNCOMMON',
-    description: 'Cafés · 00:07',
-    poster: '/reels/cafes/poster.webp',
-    video: '/reels/cafes/loop.mp4',
+    id: 'reel-02',
+    label: 'Reel 02',
+    description: 'Production · 00:35',
+    poster: '/reels/reel-02/poster.webp',
+    video: '/reels/reel-02/reel.mp4',
   },
   {
-    id: 'chocolate',
-    label: 'GANACHE',
-    description: 'Chocolate · 00:07',
-    poster: '/reels/chocolate/poster.webp',
-    video: '/reels/chocolate/loop.mp4',
+    id: 'reel-03',
+    label: 'Reel 03',
+    description: 'Production · 00:33',
+    poster: '/reels/reel-03/poster.webp',
+    video: '/reels/reel-03/reel.mp4',
   },
   {
-    id: 'brands',
-    label: 'GOLDEN PRO',
-    description: 'Brands · 00:07',
-    poster: '/reels/brands/poster.webp',
-    video: '/reels/brands/loop.mp4',
-  },
-  {
-    id: 'hospitality',
-    label: 'PADEL ZONE',
-    description: 'Sport · 00:06',
-    poster: '/reels/hospitality/poster.webp',
-    video: '/reels/hospitality/loop.mp4',
-  },
-  {
-    id: 'corporate',
-    label: 'EMIRATES NBD',
-    description: 'Banking · 00:07',
-    poster: '/reels/corporate/poster.webp',
-    video: '/reels/corporate/loop.mp4',
-  },
-  {
-    id: 'reels',
-    label: 'REEL SELECTION',
-    description: 'Editing · 00:06',
-    poster: '/reels/reels/poster.webp',
-    video: '/reels/reels/loop.mp4',
+    id: 'reel-04',
+    label: 'Reel 04',
+    description: 'Production · 00:08',
+    poster: '/reels/reel-04/poster.webp',
+    video: '/reels/reel-04/reel.mp4',
   },
 ];
 
@@ -335,10 +314,10 @@ function hasWebGL2(): boolean {
 }
 
 /**
- * The Vektor lab gallery, ported as-is. Seven experiments × three copies on a
- * ring; drag or arrow keys to spin; every card dithers in; the centre card
- * names the stage. The cards hold the reels themselves: each one rests on its
- * still and plays its own loop when its play square is pressed.
+ * The Vektor lab gallery, ported as-is. Four reels × three copies on a ring;
+ * drag or arrow keys to spin; every card dithers in; the centre card names the
+ * stage. The cards hold the reels themselves: each one rests on its still and
+ * plays once with sound when its play square is pressed.
  */
 export default function VektorLabGallery({
   experiments = DEFAULT_EXPERIMENTS,
@@ -588,9 +567,11 @@ export default function VektorLabGallery({
     });
 
     /* One hidden video per reel. Nothing loads until a play square is pressed,
-       so the section never fires seven videos on mount. */
+       so the section never fires every reel on mount. Playback starts on that
+       press (a user gesture), which lets the reel play with its sound on. */
     const videos: HTMLVideoElement[] = [];
     const videoTex: THREE.VideoTexture[] = [];
+    let playingIdx: number | null = null;
 
     const setCardPlayIcon = (idx: number, playing: boolean) => {
       for (const card of cards) {
@@ -612,10 +593,29 @@ export default function VektorLabGallery({
       }
     };
 
+    const restorePoster = (idx: number) => {
+      const posterTex = loadedTex[idx];
+      for (const card of cards) {
+        if (card.expIdx !== idx) continue;
+        if (posterTex) {
+          card.mat.uniforms.uTex.value = posterTex;
+          card.mat.uniforms.uLoaded.value = 1;
+          card.mat.uniforms.uImgAspect.value = imgAspects[idx];
+        }
+      }
+    };
+
+    const pauseOthers = (idx: number) => {
+      videos.forEach((other, otherIdx) => {
+        if (otherIdx !== idx && !other.paused) other.pause();
+      });
+    };
+
     experiments.forEach((item) => {
       const video = document.createElement('video');
-      video.muted = true;
-      video.loop = true;
+      video.muted = false;
+      video.volume = 1;
+      video.loop = false;
       video.playsInline = true;
       video.preload = 'none';
       video.setAttribute('playsinline', '');
@@ -634,11 +634,19 @@ export default function VektorLabGallery({
 
     videos.forEach((video, idx) => {
       video.addEventListener('play', () => {
+        playingIdx = idx;
         setCardPlayIcon(idx, true);
         setPlayingExp(idx);
       });
       video.addEventListener('pause', () => {
+        if (playingIdx === idx) playingIdx = null;
         setCardPlayIcon(idx, false);
+        setPlayingExp((prev) => (prev === idx ? null : prev));
+      });
+      video.addEventListener('ended', () => {
+        if (playingIdx === idx) playingIdx = null;
+        setCardPlayIcon(idx, false);
+        restorePoster(idx);
         setPlayingExp((prev) => (prev === idx ? null : prev));
       });
     });
@@ -653,22 +661,32 @@ export default function VektorLabGallery({
         return;
       }
 
-      videos.forEach((other, otherIdx) => {
-        if (otherIdx !== idx && !other.paused) other.pause();
-      });
+      pauseOthers(idx);
 
       if (!video.getAttribute('src') && item.video) {
         video.src = item.video;
         video.load();
       }
 
+      if (video.ended) video.currentTime = 0;
+
       const onFrame = () => useVideoFrame(idx);
       if (video.readyState >= 2) onFrame();
       else video.addEventListener('loadeddata', onFrame, { once: true });
 
       playBlip(520);
-      void video.play().catch(() => {
-        // Autoplay policy or decode failure — the card stays on its still.
+      video.muted = false;
+      void video.play().catch((error: unknown) => {
+        // A press while the reel is still loading pauses it and rejects the
+        // pending play promise; that is a deliberate stop, not a failure.
+        if ((error as { name?: string } | null)?.name === 'AbortError') return;
+        // Sound may be blocked in rare embedded contexts; keep the reel
+        // playable muted rather than leaving the card on its still.
+        if (video.muted) return;
+        video.muted = true;
+        void video.play().catch(() => {
+          // Decode failure — the card stays on its still.
+        });
       });
     };
     playApiRef.current = { toggle: toggleReel };

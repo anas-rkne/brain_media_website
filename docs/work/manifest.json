@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T09:41:49.052Z",
+  "generatedAt": "2026-12-28T06:16:05.659Z",
   "ref": {
     "width": 5760,
     "height": 3100,
@@ -7,10 +7,10 @@
     "rows": 7
   },
   "counts": {
-    "projects": 47,
-    "featured": 15,
+    "projects": 48,
+    "featured": 16,
     "identity": 36,
-    "content": 9,
+    "content": 10,
     "digital": 2
   },
   "failures": [],
@@ -19,13 +19,13 @@
       "id": "all",
       "ar": "الكل",
       "en": "All",
-      "count": 47
+      "count": 48
     },
     {
       "id": "featured",
       "ar": "مختارات",
       "en": "Featured",
-      "count": 15
+      "count": 16
     },
     {
       "id": "identity",
@@ -37,7 +37,7 @@
       "id": "content",
       "ar": "المحتوى والإنتاج",
       "en": "Content & production",
-      "count": 9
+      "count": 10
     },
     {
       "id": "digital",
@@ -3758,6 +3758,743 @@
         "z": 0.15,
         "width": 423.3,
         "opacity": 0.99
+      }
+    },
+    {
+      "slug": "tedx-alfalah-event",
+      "name": "TEDx Al Falah Youth — Event",
+      "nameAr": "تيدكس الفلاح للشباب — الفعالية",
+      "category": "content",
+      "year": 2026,
+      "sector": "Events",
+      "location": "Abu Dhabi",
+      "services": [
+        "إدارة فعالية",
+        "تصوير",
+        "إنتاج فيديو",
+        "مونتاج"
+      ],
+      "featured": true,
+      "website": null,
+      "cover": {
+        "src": "/work/tedx-alfalah-event/cover-512.webp",
+        "width": 512,
+        "height": 288,
+        "srcLarge": "/work/tedx-alfalah-event/cover-1400.webp",
+        "widthLarge": 1400,
+        "heightLarge": 788,
+        "alt": {
+          "ar": "تيدكس الفلاح للشباب — الفعالية: مدخل المكان ولافتة TEDx",
+          "en": "TEDx Al Falah Youth — Event: venue entrance with the TEDx sign"
+        }
+      },
+      "gallery": [
+        {
+          "src": "/work/tedx-alfalah-event/01-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 1",
+            "en": "TEDx Al Falah Youth — Event, photo 1"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/02-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 2",
+            "en": "TEDx Al Falah Youth — Event, photo 2"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/03-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 3",
+            "en": "TEDx Al Falah Youth — Event, photo 3"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/04-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 4",
+            "en": "TEDx Al Falah Youth — Event, photo 4"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/05-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 5",
+            "en": "TEDx Al Falah Youth — Event, photo 5"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/06-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 6",
+            "en": "TEDx Al Falah Youth — Event, photo 6"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/07-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 7",
+            "en": "TEDx Al Falah Youth — Event, photo 7"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/08-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 8",
+            "en": "TEDx Al Falah Youth — Event, photo 8"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/09-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 9",
+            "en": "TEDx Al Falah Youth — Event, photo 9"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/10-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 10",
+            "en": "TEDx Al Falah Youth — Event, photo 10"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/11-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 11",
+            "en": "TEDx Al Falah Youth — Event, photo 11"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/12-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 12",
+            "en": "TEDx Al Falah Youth — Event, photo 12"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/13-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 13",
+            "en": "TEDx Al Falah Youth — Event, photo 13"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/14-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 14",
+            "en": "TEDx Al Falah Youth — Event, photo 14"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/15-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 15",
+            "en": "TEDx Al Falah Youth — Event, photo 15"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/16-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 16",
+            "en": "TEDx Al Falah Youth — Event, photo 16"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/17-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 17",
+            "en": "TEDx Al Falah Youth — Event, photo 17"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/18-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 18",
+            "en": "TEDx Al Falah Youth — Event, photo 18"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/19-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 19",
+            "en": "TEDx Al Falah Youth — Event, photo 19"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/20-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 20",
+            "en": "TEDx Al Falah Youth — Event, photo 20"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/21-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 21",
+            "en": "TEDx Al Falah Youth — Event, photo 21"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/22-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 22",
+            "en": "TEDx Al Falah Youth — Event, photo 22"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/23-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 23",
+            "en": "TEDx Al Falah Youth — Event, photo 23"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/24-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 24",
+            "en": "TEDx Al Falah Youth — Event, photo 24"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/25-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 25",
+            "en": "TEDx Al Falah Youth — Event, photo 25"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/26-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 26",
+            "en": "TEDx Al Falah Youth — Event, photo 26"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/27-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 27",
+            "en": "TEDx Al Falah Youth — Event, photo 27"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/28-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 28",
+            "en": "TEDx Al Falah Youth — Event, photo 28"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/29-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 29",
+            "en": "TEDx Al Falah Youth — Event, photo 29"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/30-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 30",
+            "en": "TEDx Al Falah Youth — Event, photo 30"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/31-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 31",
+            "en": "TEDx Al Falah Youth — Event, photo 31"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/32-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 32",
+            "en": "TEDx Al Falah Youth — Event, photo 32"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/33-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 33",
+            "en": "TEDx Al Falah Youth — Event, photo 33"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/34-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 34",
+            "en": "TEDx Al Falah Youth — Event, photo 34"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/35-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 35",
+            "en": "TEDx Al Falah Youth — Event, photo 35"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/36-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 36",
+            "en": "TEDx Al Falah Youth — Event, photo 36"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/37-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 37",
+            "en": "TEDx Al Falah Youth — Event, photo 37"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/38-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 38",
+            "en": "TEDx Al Falah Youth — Event, photo 38"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/39-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 39",
+            "en": "TEDx Al Falah Youth — Event, photo 39"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/40-1400.webp",
+          "width": 1400,
+          "height": 1120,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 40",
+            "en": "TEDx Al Falah Youth — Event, photo 40"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/41-1400.webp",
+          "width": 1400,
+          "height": 1120,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 41",
+            "en": "TEDx Al Falah Youth — Event, photo 41"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/42-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 42",
+            "en": "TEDx Al Falah Youth — Event, photo 42"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/43-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 43",
+            "en": "TEDx Al Falah Youth — Event, photo 43"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/44-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 44",
+            "en": "TEDx Al Falah Youth — Event, photo 44"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/45-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 45",
+            "en": "TEDx Al Falah Youth — Event, photo 45"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/46-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 46",
+            "en": "TEDx Al Falah Youth — Event, photo 46"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/47-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 47",
+            "en": "TEDx Al Falah Youth — Event, photo 47"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/48-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 48",
+            "en": "TEDx Al Falah Youth — Event, photo 48"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/49-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 49",
+            "en": "TEDx Al Falah Youth — Event, photo 49"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/50-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 50",
+            "en": "TEDx Al Falah Youth — Event, photo 50"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/51-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 51",
+            "en": "TEDx Al Falah Youth — Event, photo 51"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/52-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 52",
+            "en": "TEDx Al Falah Youth — Event, photo 52"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/53-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 53",
+            "en": "TEDx Al Falah Youth — Event, photo 53"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/54-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 54",
+            "en": "TEDx Al Falah Youth — Event, photo 54"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/55-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 55",
+            "en": "TEDx Al Falah Youth — Event, photo 55"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/56-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 56",
+            "en": "TEDx Al Falah Youth — Event, photo 56"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/57-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 57",
+            "en": "TEDx Al Falah Youth — Event, photo 57"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/58-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 58",
+            "en": "TEDx Al Falah Youth — Event, photo 58"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/59-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 59",
+            "en": "TEDx Al Falah Youth — Event, photo 59"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/60-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 60",
+            "en": "TEDx Al Falah Youth — Event, photo 60"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/61-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 61",
+            "en": "TEDx Al Falah Youth — Event, photo 61"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/62-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 62",
+            "en": "TEDx Al Falah Youth — Event, photo 62"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/63-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 63",
+            "en": "TEDx Al Falah Youth — Event, photo 63"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/64-1400.webp",
+          "width": 1400,
+          "height": 933,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 64",
+            "en": "TEDx Al Falah Youth — Event, photo 64"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/65-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 65",
+            "en": "TEDx Al Falah Youth — Event, photo 65"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/66-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 66",
+            "en": "TEDx Al Falah Youth — Event, photo 66"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/67-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 67",
+            "en": "TEDx Al Falah Youth — Event, photo 67"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/68-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 68",
+            "en": "TEDx Al Falah Youth — Event, photo 68"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/69-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 69",
+            "en": "TEDx Al Falah Youth — Event, photo 69"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/70-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 70",
+            "en": "TEDx Al Falah Youth — Event, photo 70"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/71-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 71",
+            "en": "TEDx Al Falah Youth — Event, photo 71"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/72-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 72",
+            "en": "TEDx Al Falah Youth — Event, photo 72"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/73-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 73",
+            "en": "TEDx Al Falah Youth — Event, photo 73"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/74-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 74",
+            "en": "TEDx Al Falah Youth — Event, photo 74"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/75-1400.webp",
+          "width": 1400,
+          "height": 933,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 75",
+            "en": "TEDx Al Falah Youth — Event, photo 75"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/76-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 76",
+            "en": "TEDx Al Falah Youth — Event, photo 76"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/77-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 77",
+            "en": "TEDx Al Falah Youth — Event, photo 77"
+          }
+        },
+        {
+          "src": "/work/tedx-alfalah-event/78-1400.webp",
+          "width": 1400,
+          "height": 1050,
+          "alt": {
+            "ar": "تيدكس الفلاح للشباب — الفعالية، صورة 78",
+            "en": "TEDx Al Falah Youth — Event, photo 78"
+          }
+        }
+      ],
+      "story": {
+        "ar": "تجربة متكاملة لـ تيدكس الفلاح للشباب — الفعالية في قطاع Events — إدارة فعالية، تصوير، إنتاج فيديو، مونتاج. 2026 · Abu Dhabi.",
+        "en": "Event management, photography, video production and editing for TEDx Al Falah Youth — Event in Abu Dhabi. 2026 · Abu Dhabi."
       }
     }
   ]

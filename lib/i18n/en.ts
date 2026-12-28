@@ -169,7 +169,7 @@ const en: Dictionary = {
   },
   work: {
     label: 'Selected work',
-    aside: '6 of 47',
+    aside: '6 of 48',
     titleLead: 'We create beautiful, functional,',
     titleAccent: 'technology-forward work',
     titleTail: 'that elevates and unifies experiences across all brand surfaces.',
@@ -182,11 +182,11 @@ const en: Dictionary = {
         meta: 'Tea · UAE',
         scope: ['Identity', 'Packaging'],
       },
-      'ad-cafe': {
-        name: 'AD CAFE',
-        description: 'From the heart of Abu Dhabi — an identity that tells the city.',
-        meta: 'Café · Abu Dhabi',
-        scope: ['Identity', 'Packaging', 'Interior'],
+      'tedx-alfalah-event': {
+        name: 'TEDx Al Falah Youth — Event',
+        description: 'An evening of ideas in Abu Dhabi — managed, photographed and filmed.',
+        meta: 'Events · Abu Dhabi',
+        scope: ['Event management', 'Photography', 'Video production', 'Editing'],
       },
       '3weeq-web': {
         name: '3WEEQ',
@@ -219,7 +219,7 @@ const en: Dictionary = {
     titleLead: 'Work',
     titleAccent: 'archive.',
     lead:
-      'Forty-seven projects, three disciplines, three years. Every identity, production and digital product we have shipped — in one place.',
+      'Forty-eight projects, three disciplines, three years. Every identity, production and digital product we have shipped — in one place.',
     statsProjects: 'projects',
     statsIdentities: 'identities',
     statsProductions: 'productions',
@@ -240,13 +240,13 @@ const en: Dictionary = {
     of: 'of',
     project: 'project',
     projects: 'projects',
-    noscript: 'The filters need JavaScript. All 47 projects are listed below.',
+    noscript: 'The filters need JavaScript. All 48 projects are listed below.',
     openProject: 'Open project',
     featuredLabel: 'Featured',
     formatLabel: 'Format',
     metaTitle: 'Work archive — Brain Media',
     metaDescription:
-      'Forty-seven brand identities, productions and digital products made by Brain Media between 2024 and 2026.',
+      'Forty-eight brand identities, productions and digital products made by Brain Media between 2024 and 2026.',
   },
   workCase: {
     back: 'All work',
@@ -264,6 +264,8 @@ const en: Dictionary = {
     related: 'More work',
     allWork: 'Back to the archive',
     galleryLabel: 'Project gallery',
+    companionLabel: 'Part of the same event',
+    companionCta: 'View project',
     image: 'Image',
     close: 'Close',
     notFoundTitle: 'Project not found',
@@ -279,13 +281,10 @@ const en: Dictionary = {
     reel: 'Reel',
     close: 'Close',
     items: {
-      restaurants: { client: 'Angelina', sector: 'Restaurants' },
-      cafes: { client: 'The Uncommon', sector: 'Cafés' },
-      chocolate: { client: 'Ganache', sector: 'Chocolate' },
-      brands: { client: 'Golden Pro', sector: 'Brands' },
-      hospitality: { client: 'Padel Zone', sector: 'Sport' },
-      corporate: { client: 'Emirates NBD', sector: 'Banking' },
-      reels: { client: 'Reel selection', sector: 'Editing' },
+      'reel-01': { client: 'Reel 01', sector: 'Production' },
+      'reel-02': { client: 'Reel 02', sector: 'Production' },
+      'reel-03': { client: 'Reel 03', sector: 'Production' },
+      'reel-04': { client: 'Reel 04', sector: 'Production' },
     },
   },
   usp: {
@@ -443,8 +442,8 @@ const en: Dictionary = {
               'Identity applied to professional mockups.',
               "Six packaging and print items of the client's choice.",
             ],
-            value: '6',
-            unit: 'print items',
+            value: '7–10',
+            unit: 'working days',
             tagline: 'A clear\nfirst mark.',
           },
           {

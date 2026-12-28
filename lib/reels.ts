@@ -1,30 +1,20 @@
 /**
- * The seven loops under the intro statement — one per section of the company
- * portfolio deck (`docs/Brain Media Portfolio 2026-2027.pdf`).
+ * The four reels under the production rail, in the order the dictionary keys
+ * follow. The files live in `public/reels/` and are built by
+ * `scripts/prepare-reels.mjs` from the vertical masters in `../videos_raw/`.
  *
- * The deck runs to nine sections; two of them (menu photography, website
- * photography) have no video at all, so they are not here.
- *
- * Order is editorial and matches the deck's own numbering. The copy for each
- * slug lives in the dictionary; this file only owns the files.
+ * This module owns the files only; the copy for each slug lives in the
+ * dictionary.
  */
-const ORDER = [
-  'restaurants',
-  'cafes',
-  'chocolate',
-  'brands',
-  'hospitality',
-  'corporate',
-  'reels',
-] as const;
+const ORDER = ['reel-01', 'reel-02', 'reel-03', 'reel-04'] as const;
 
 export type ReelSlug = (typeof ORDER)[number];
 
 export interface Reel {
   slug: ReelSlug;
-  /** 720×900, muted, ~7s, no audio track — built by scripts/prepare-reels.mjs. */
+  /** 720×1280, 30 fps, H.264 + AAC — built by scripts/prepare-reels.mjs. */
   video: string;
-  /** Same frame, webp, shown until the loop is allowed to start. */
+  /** Same frame, webp, shown until the reel is played. */
   poster: string;
   width: number;
   height: number;
@@ -32,8 +22,8 @@ export interface Reel {
 
 export const REELS: readonly Reel[] = ORDER.map((slug) => ({
   slug,
-  video: `/reels/${slug}/loop.mp4`,
+  video: `/reels/${slug}/reel.mp4`,
   poster: `/reels/${slug}/poster.webp`,
   width: 720,
-  height: 900,
+  height: 1280,
 }));

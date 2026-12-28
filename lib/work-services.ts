@@ -40,6 +40,7 @@ export const WORK_SERVICE_EN: Readonly<Record<string, string>> = {
   'موقع إلكتروني': 'Website',
   'متجر إلكتروني': 'Online store',
   'هوية الفعالية': 'Event identity',
+  'إدارة فعالية': 'Event management',
 };
 
 export const WORK_LOCATION_AR: Readonly<Record<string, string>> = {

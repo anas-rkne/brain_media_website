@@ -92,7 +92,7 @@ export interface WorkArchiveCopy {
 export interface WorkCaseCopy {
   back: string;
   indexLabel: string;
-  /** Joins the index and the total, e.g. "12 of 47". */
+  /** Joins the index and the total, e.g. "12 of 48". */
   of: string;
   servicesLabel: string;
   sectorLabel: string;
@@ -107,6 +107,9 @@ export interface WorkCaseCopy {
   related: string;
   allWork: string;
   galleryLabel: string;
+  /** Opens the card that links a paired case (e.g. the TEDx website) under the gallery. */
+  companionLabel: string;
+  companionCta: string;
   image: string;
   close: string;
   notFoundTitle: string;
@@ -339,9 +342,9 @@ export interface Dictionary {
   workArchive: WorkArchiveCopy;
   workCase: WorkCaseCopy;
   /**
-   * The fan: seven loops held like plates on a shallow curve. The one in the
-   * middle is the film; the rest recede and hold their still. The active
-   * client's name sits under the row and names the section in practice.
+   * The rail: four reels held like plates on a shallow curve. Each one rests
+   * on its still and plays once with sound when its play square is pressed;
+   * the one in the middle names the stage.
    */
   production: {
     /** The rule that opens the band, same shape as every other section. */
