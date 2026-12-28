@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { getDictionary } from '@/lib/i18n';
 import { isLocale, localeDirection, locales, type Locale } from '@/lib/i18n/config';
+import { defaultOgImage, siteJsonLd } from '@/lib/seo';
 import { site } from '@/lib/site';
 import '../globals.css';
 
@@ -25,11 +26,20 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
 
   const dict = getDictionary(locale);
   const path = `/${locale}`;
+  const ogImage = defaultOgImage(locale);
+  const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 
   return {
     metadataBase: new URL(site.url),
     title: dict.meta.title,
     description: dict.meta.description,
+    applicationName: site.name,
+    authors: [{ name: site.name, url: site.url }],
+    creator: site.name,
+    publisher: site.name,
+    verification: googleVerification
+      ? { google: googleVerification }
+      : undefined,
     alternates: {
       canonical: path,
       languages: {
@@ -46,11 +56,13 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
       alternateLocale: locale === 'en' ? 'ar_AE' : 'en_US',
       title: dict.meta.title,
       description: dict.meta.description,
+      images: [ogImage],
     },
     twitter: {
       card: 'summary_large_image',
       title: dict.meta.title,
       description: dict.meta.description,
+      images: [ogImage.url],
     },
   };
 }
@@ -103,7 +115,15 @@ export default async function LocaleLayout({
           media="(min-width: 1024px) and (pointer: fine)"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(siteJsonLd()).replace(/</g, '\\u003c'),
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

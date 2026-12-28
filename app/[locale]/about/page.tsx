@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import AboutContent from '@/components/site/legal/AboutContent';
 import { ABOUT_CONTENT } from '@/lib/about-content';
 import { isLocale } from '@/lib/i18n/config';
+import { defaultOgImage } from '@/lib/seo';
 import { site } from '@/lib/site';
 
 type LocaleParams = { params: Promise<{ locale: string }> };
@@ -35,11 +36,13 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
       alternateLocale: otherLocale === 'ar' ? 'ar_AE' : 'en_US',
       title: copy.metaTitle,
       description: copy.metaDescription,
+      images: [defaultOgImage(locale)],
     },
     twitter: {
       card: 'summary_large_image',
       title: copy.metaTitle,
       description: copy.metaDescription,
+      images: [defaultOgImage(locale).url],
     },
   };
 }
