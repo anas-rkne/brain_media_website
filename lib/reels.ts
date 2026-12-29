@@ -8,8 +8,8 @@
  *
  * The array order is the order the library displays: TEDx talks first, then
  * the behind-the-scenes cuts, then the brand reels. Slugs are stable ids — the
- * homepage rail names seven of them (`reel-01`…`reel-07`), the event case takes
- * every TEDx reel, and the copy for each slug lives in the dictionary.
+ * homepage rail picks seven of them in `lib/production.ts`, the event case
+ * takes every TEDx reel, and the copy for each slug lives in the dictionary.
  */
 const CATALOGUE = [
   /* TEDx Al Falah Youth — talks, in the order the speakers took the stage. */

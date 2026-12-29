@@ -285,13 +285,13 @@ const en: Dictionary = {
     close: 'Close',
     allReels: 'All reels',
     items: {
-      'reel-01': { client: 'Reel 01', sector: 'Production' },
-      'reel-02': { client: 'Reel 02', sector: 'Production' },
       'reel-03': { client: 'Reel 03', sector: 'Production' },
       'reel-04': { client: 'Reel 04', sector: 'Production' },
       'reel-05': { client: 'The Team Behind the Coverage', sector: 'TEDx Al Falah Youth' },
       'reel-06': { client: 'Behind the Lens', sector: 'TEDx Al Falah Youth' },
       'reel-07': { client: 'Hareth Saeed', sector: 'TEDx Talk' },
+      'reel-08': { client: 'Paresh Joshi', sector: 'TEDx Talk' },
+      'reel-09': { client: 'Vedant Gupta', sector: 'TEDx Talk' },
     },
   },
   reels: {

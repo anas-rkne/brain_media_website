@@ -284,13 +284,13 @@ const ar: Dictionary = {
     close: 'إغلاق',
     allReels: 'كل الريلز',
     items: {
-      'reel-01': { client: 'ريل 01', sector: 'إنتاج' },
-      'reel-02': { client: 'ريل 02', sector: 'إنتاج' },
       'reel-03': { client: 'ريل 03', sector: 'إنتاج' },
       'reel-04': { client: 'ريل 04', sector: 'إنتاج' },
       'reel-05': { client: 'الفريق خلف التغطية', sector: 'تيدكس الفلاح للشباب' },
       'reel-06': { client: 'خلف العدسة', sector: 'تيدكس الفلاح للشباب' },
       'reel-07': { client: 'Hareth Saeed', sector: 'محادثة TEDx' },
+      'reel-08': { client: 'Paresh Joshi', sector: 'محادثة TEDx' },
+      'reel-09': { client: 'Vedant Gupta', sector: 'محادثة TEDx' },
     },
   },
   reels: {

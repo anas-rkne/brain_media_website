@@ -32,18 +32,18 @@ export interface VektorLabGalleryProps {
 /** The default reel set, exactly as `public/reels/` names it. */
 export const DEFAULT_EXPERIMENTS: ExperimentItem[] = [
   {
-    id: 'reel-01',
-    label: 'Reel 01',
-    description: 'Production · 00:35',
-    poster: '/reels/reel-01/poster.webp',
-    video: '/reels/reel-01/reel.mp4',
+    id: 'reel-08',
+    label: 'Paresh Joshi',
+    description: 'TEDx Talk · 00:26',
+    poster: '/reels/reel-08/poster.webp',
+    video: '/reels/reel-08/reel.mp4',
   },
   {
-    id: 'reel-02',
-    label: 'Reel 02',
-    description: 'Production · 00:35',
-    poster: '/reels/reel-02/poster.webp',
-    video: '/reels/reel-02/reel.mp4',
+    id: 'reel-09',
+    label: 'Vedant Gupta',
+    description: 'TEDx Talk · 00:26',
+    poster: '/reels/reel-09/poster.webp',
+    video: '/reels/reel-09/reel.mp4',
   },
   {
     id: 'reel-03',

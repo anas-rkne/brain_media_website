@@ -12,8 +12,8 @@
 import { REELS } from './reels';
 
 export const PRODUCTION_SLUGS = [
-  'reel-01',
-  'reel-02',
+  'reel-08',
+  'reel-09',
   'reel-03',
   'reel-04',
   'reel-05',
