@@ -11,14 +11,19 @@
  */
 import { REELS } from './reels';
 
+/*
+ * The order is deliberate: a TEDx talk, a brand cut and a behind-the-scenes
+ * cut take turns around the ring, so no two neighbours share the same look
+ * (red stage next to red stage) and any five-card view shows all three kinds.
+ */
 export const PRODUCTION_SLUGS = [
-  'reel-08',
-  'reel-09',
-  'reel-03',
-  'reel-04',
-  'reel-05',
-  'reel-06',
   'reel-07',
+  'reel-03',
+  'reel-08',
+  'reel-05',
+  'reel-09',
+  'reel-04',
+  'reel-06',
 ] as const;
 
 export type ProductionSlug = (typeof PRODUCTION_SLUGS)[number];

@@ -32,18 +32,11 @@ export interface VektorLabGalleryProps {
 /** The default reel set, exactly as `public/reels/` names it. */
 export const DEFAULT_EXPERIMENTS: ExperimentItem[] = [
   {
-    id: 'reel-08',
-    label: 'Paresh Joshi',
-    description: 'TEDx Talk · 00:26',
-    poster: '/reels/reel-08/poster.webp',
-    video: '/reels/reel-08/reel.mp4',
-  },
-  {
-    id: 'reel-09',
-    label: 'Vedant Gupta',
-    description: 'TEDx Talk · 00:26',
-    poster: '/reels/reel-09/poster.webp',
-    video: '/reels/reel-09/reel.mp4',
+    id: 'reel-07',
+    label: 'Hareth Saeed',
+    description: 'TEDx Talk · 00:27',
+    poster: '/reels/reel-07/poster.webp',
+    video: '/reels/reel-07/reel.mp4',
   },
   {
     id: 'reel-03',
@@ -53,11 +46,11 @@ export const DEFAULT_EXPERIMENTS: ExperimentItem[] = [
     video: '/reels/reel-03/reel.mp4',
   },
   {
-    id: 'reel-04',
-    label: 'Reel 04',
-    description: 'Production · 00:08',
-    poster: '/reels/reel-04/poster.webp',
-    video: '/reels/reel-04/reel.mp4',
+    id: 'reel-08',
+    label: 'Paresh Joshi',
+    description: 'TEDx Talk · 00:26',
+    poster: '/reels/reel-08/poster.webp',
+    video: '/reels/reel-08/reel.mp4',
   },
   {
     id: 'reel-05',
@@ -67,18 +60,25 @@ export const DEFAULT_EXPERIMENTS: ExperimentItem[] = [
     video: '/reels/reel-05/reel.mp4',
   },
   {
+    id: 'reel-09',
+    label: 'Vedant Gupta',
+    description: 'TEDx Talk · 00:26',
+    poster: '/reels/reel-09/poster.webp',
+    video: '/reels/reel-09/reel.mp4',
+  },
+  {
+    id: 'reel-04',
+    label: 'Reel 04',
+    description: 'Production · 00:08',
+    poster: '/reels/reel-04/poster.webp',
+    video: '/reels/reel-04/reel.mp4',
+  },
+  {
     id: 'reel-06',
     label: 'Behind the Lens',
     description: 'TEDx Al Falah Youth · 00:17',
     poster: '/reels/reel-06/poster.webp',
     video: '/reels/reel-06/reel.mp4',
-  },
-  {
-    id: 'reel-07',
-    label: 'Hareth Saeed',
-    description: 'TEDx Talk · 00:27',
-    poster: '/reels/reel-07/poster.webp',
-    video: '/reels/reel-07/reel.mp4',
   },
 ];
 
