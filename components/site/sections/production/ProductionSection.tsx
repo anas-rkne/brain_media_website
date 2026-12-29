@@ -1,15 +1,21 @@
-import type { Dictionary } from '@/lib/i18n';
+import type { Dictionary, Locale } from '@/lib/i18n';
 import { PRODUCTION_RAIL } from '@/lib/production';
 import VektorLabGallery, { type ExperimentItem } from '@/components/ui/image-gallery';
 import styles from './production.module.css';
 
 /**
- * §05 — production. The reference gallery, full-bleed: four reels three times
+ * §05 — production. The reference gallery, full-bleed: seven reels three times
  * over on a ring, the centre plate named by the stage title. Each card rests
  * on its still and plays once with sound when its play square is pressed; the
  * studio chrome's top band is reserved and empty.
  */
-export default function ProductionSection({ dict }: { dict: Dictionary }) {
+export default function ProductionSection({
+  dict,
+  locale,
+}: {
+  dict: Dictionary;
+  locale: Locale;
+}) {
   const production = dict.production;
 
   const experiments: ExperimentItem[] = PRODUCTION_RAIL.map((reel) => {
@@ -37,6 +43,8 @@ export default function ProductionSection({ dict }: { dict: Dictionary }) {
         playLabel={production.play}
         pauseLabel={production.pause}
         sectionLabel={production.label}
+        allReelsHref={`/${locale}/reels`}
+        allReelsLabel={production.allReels}
       />
     </section>
   );

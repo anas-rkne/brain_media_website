@@ -1,4 +1,4 @@
-import type { Locale, WorkCaseCopy } from '@/lib/i18n';
+import type { Dictionary, Locale } from '@/lib/i18n';
 import {
   WORK_TOTAL,
   getAdjacentWork,
@@ -12,12 +12,16 @@ import { getWorkStory } from '@/lib/work-stories';
 import { workLocationLabel, workServiceLabel } from '@/lib/work-services';
 import { ArrowIcon } from '@/components/site/icons';
 import SilentVideo from '@/components/site/SilentVideo';
+import EventReels from '@/components/site/reels/EventReels';
 import styles from './case.module.css';
+
+/** Projects that carry the TEDx reel wall under their gallery. */
+const EVENT_REEL_SLUG = 'tedx-alfalah-event';
 
 type WorkCaseProps = {
   project: WorkProject;
   locale: Locale;
-  copy: WorkCaseCopy;
+  dict: Dictionary;
 };
 
 function pad(value: number): string {
@@ -41,7 +45,8 @@ function hostOf(url: string): string {
  * facts sit in a quiet column, and the supporting frames follow in the order
  * they were shot. No generated copy — only the manifest's own metadata.
  */
-export default function WorkCase({ project, locale, copy }: WorkCaseProps) {
+export default function WorkCase({ project, locale, dict }: WorkCaseProps) {
+  const copy = dict.workCase;
   const name = projectName(project, locale);
   const category = getWorkCategory(project.category);
   const categoryName = category ? (locale === 'ar' ? category.ar : category.en) : project.category;
@@ -213,6 +218,8 @@ export default function WorkCase({ project, locale, copy }: WorkCaseProps) {
               </div>
             </section>
           )}
+
+          {project.slug === EVENT_REEL_SLUG && <EventReels locale={locale} dict={dict} />}
 
           {companion && (
             <section className={styles.companion} aria-labelledby="case-companion">

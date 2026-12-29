@@ -224,6 +224,39 @@
   font-variant-numeric: tabular-nums;
 }
 
+.reelsLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--bm-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.reelsLink:hover {
+  color: var(--bm-ink);
+}
+
+.reelsArrow {
+  width: 14px;
+  height: 14px;
+  color: var(--bm-yellow);
+  transform: rotate(-45deg);
+  transition: transform 0.4s var(--bm-ease);
+}
+
+.reelsLink:hover .reelsArrow,
+.reelsLink:focus-visible .reelsArrow {
+  transform: rotate(-45deg) translateX(2px);
+}
+
 .views {
   display: inline-flex;
   border: 1px solid var(--bm-line);
@@ -263,6 +296,7 @@
 
 .chip:focus-visible,
 .viewButton:focus-visible,
+.reelsLink:focus-visible,
 .plateLink:focus-visible,
 .row:focus-visible {
   outline: 2px solid var(--bm-yellow);
@@ -713,9 +747,25 @@
   letter-spacing: 0;
 }
 
+:global(html[lang='ar']) .reelsLink {
+  letter-spacing: 0;
+  text-transform: none;
+  font-family: var(--bm-body);
+  font-size: 12px;
+}
+
 :global(html[dir='rtl']) .plateArrow svg,
 :global(html[dir='rtl']) .rowArrow {
   transform: scaleX(-1);
+}
+
+:global(html[dir='rtl']) .reelsArrow {
+  transform: scaleX(-1) rotate(-45deg);
+}
+
+:global(html[dir='rtl']) .reelsLink:hover .reelsArrow,
+:global(html[dir='rtl']) .reelsLink:focus-visible .reelsArrow {
+  transform: scaleX(-1) rotate(-45deg) translateX(2px);
 }
 
 :global(html[dir='rtl']) .plateLink:hover .plateArrow,

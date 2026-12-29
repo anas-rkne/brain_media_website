@@ -22,5 +22,8 @@ export type {
   WorkProjectCopy,
   WorkArchiveCopy,
   WorkCaseCopy,
+  ReelItemCopy,
+  ReelsWallCopy,
+  ReelsCopy,
 } from './dictionary';
 export type { Locale } from './config';

@@ -385,6 +385,10 @@ export default function WorkArchive({
             <p className={styles.live} aria-live="polite" aria-atomic="true">
               {copy.showing} {visible.length} {copy.of} {projects.length}
             </p>
+            <a className={styles.reelsLink} href={`/${locale}/reels`}>
+              <span>{copy.reelsLink}</span>
+              <ArrowIcon className={styles.reelsArrow} />
+            </a>
             <div className={styles.views} role="group" aria-label={copy.viewLabel}>
               <button
                 type="button"

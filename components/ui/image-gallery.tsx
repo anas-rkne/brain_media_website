@@ -24,9 +24,12 @@ export interface VektorLabGalleryProps {
   pauseLabel?: string;
   /** Footer label for the section itself. */
   sectionLabel?: string;
+  /** Footer link that opens the reel library; drawn only when both are set. */
+  allReelsHref?: string;
+  allReelsLabel?: string;
 }
 
-/** The four reels, exactly as `public/reels/` names them. */
+/** The default reel set, exactly as `public/reels/` names it. */
 export const DEFAULT_EXPERIMENTS: ExperimentItem[] = [
   {
     id: 'reel-01',
@@ -55,6 +58,27 @@ export const DEFAULT_EXPERIMENTS: ExperimentItem[] = [
     description: 'Production · 00:08',
     poster: '/reels/reel-04/poster.webp',
     video: '/reels/reel-04/reel.mp4',
+  },
+  {
+    id: 'reel-05',
+    label: 'The Team Behind the Coverage',
+    description: 'TEDx Al Falah Youth · 00:16',
+    poster: '/reels/reel-05/poster.webp',
+    video: '/reels/reel-05/reel.mp4',
+  },
+  {
+    id: 'reel-06',
+    label: 'Behind the Lens',
+    description: 'TEDx Al Falah Youth · 00:17',
+    poster: '/reels/reel-06/poster.webp',
+    video: '/reels/reel-06/reel.mp4',
+  },
+  {
+    id: 'reel-07',
+    label: 'Hareth Saeed',
+    description: 'TEDx Talk · 00:27',
+    poster: '/reels/reel-07/poster.webp',
+    video: '/reels/reel-07/reel.mp4',
   },
 ];
 
@@ -314,7 +338,7 @@ function hasWebGL2(): boolean {
 }
 
 /**
- * The Vektor lab gallery, ported as-is. Four reels × three copies on a ring;
+ * The Vektor lab gallery, ported as-is. The reels × three copies on a ring;
  * drag or arrow keys to spin; every card dithers in; the centre card names the
  * stage. The cards hold the reels themselves: each one rests on its still and
  * plays once with sound when its play square is pressed.
@@ -327,6 +351,8 @@ export default function VektorLabGallery({
   playLabel = 'Play this reel',
   pauseLabel = 'Pause this reel',
   sectionLabel = 'Production',
+  allReelsHref,
+  allReelsLabel,
 }: VektorLabGalleryProps) {
   const totalCards = experiments.length * COPIES;
 
@@ -1170,6 +1196,31 @@ export default function VektorLabGallery({
             <span>SFX</span>
           </button>
         </div>
+
+        {allReelsHref && allReelsLabel && (
+          <div className="footer-item footer-all ui-small">
+            <a className="ui-link footer-all-link" href={allReelsHref}>
+              <span>{allReelsLabel}</span>
+              <svg
+                className="footer-all-arrow"
+                width="11"
+                height="11"
+                viewBox="0 0 16 16"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4.5 11.5 11.5 4.5M5.8 4.5h5.7v5.7"
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </a>
+          </div>
+        )}
 
         <div className="footer-item footer-hub ui-small">{sectionLabel}</div>
         <div className="footer-item footer-vektor ui-small">{brandName}</div>

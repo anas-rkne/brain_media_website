@@ -1,0 +1,944 @@
+/* ------------------------------------------------------------------ */
+/* Reels — the library page, the embedded wall and the lightbox player. */
+/* A compact masthead over a five-column poster wall: the opening reel  */
+/* takes a 2×2 tile, the rest hold a steady 9:16 rhythm. No shelves, no */
+/* badges, no borders on the cards. Logical properties keep the Arabic  */
+/* mirror free.                                                         */
+/* ------------------------------------------------------------------ */
+
+.library {
+  position: relative;
+  /* Transparent over the fixed copper field so the site backdrop reads
+     through, exactly like the home page sections. */
+  color: var(--bm-ink);
+  font-family: var(--bm-body);
+}
+
+.hero,
+.results {
+  width: min(100% - 2 * var(--bm-gutter), var(--bm-container));
+  margin-inline: auto;
+}
+
+/* Masthead --------------------------------------------------------- */
+
+.hero {
+  padding-block-start: calc(var(--bm-header-h) + clamp(28px, 3.6vw, 52px));
+}
+
+.heroMain {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+  align-items: end;
+  gap: clamp(20px, 4vw, 72px);
+  padding-block-end: clamp(18px, 2.2vw, 30px);
+  border-block-end: 1px solid var(--bm-line);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--bm-display);
+  font-size: clamp(58px, 9.4vw, 144px);
+  font-weight: 600;
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  color: var(--bm-ink);
+}
+
+.titleAccent {
+  color: var(--bm-yellow);
+}
+
+.heroIntro {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--bm-line);
+}
+
+.heroPlay {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-block-start: 1px;
+  border-radius: 50%;
+  background: var(--bm-yellow);
+  color: var(--bm-on-yellow);
+}
+
+.heroPlay svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin-inline-start: 2px;
+}
+
+.lead {
+  margin: 0;
+  max-width: 34ch;
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.55;
+  color: rgba(238, 238, 238, 0.82);
+}
+
+/* Results ---------------------------------------------------------- */
+
+.results {
+  padding-block: clamp(22px, 2.8vw, 40px) var(--bm-section-y);
+}
+
+/* Wall + cards ----------------------------------------------------- */
+
+.wall {
+  min-width: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(14px, 1.3vw, 20px);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* The opening talk anchors the wall as a 2×2 tile. Its frame fills the
+   four cells exactly, so its bottom edge meets the second row of
+   standard posters. */
+.cardFeature {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.cardButton {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.cardFeature .cardButton {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.cardFrame {
+  position: relative;
+  display: block;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #0a0b0e;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  transition: box-shadow 0.5s var(--bm-ease);
+}
+
+.cardFeature .cardFrame {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+
+.cardImage {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    transform 0.9s var(--bm-ease),
+    filter 0.45s ease;
+}
+
+.cardButton:hover .cardImage,
+.cardButton:focus-visible .cardImage {
+  transform: scale(1.04);
+  filter: brightness(1.05);
+}
+
+.cardButton:hover .cardFrame,
+.cardButton:focus-visible .cardFrame {
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.44);
+}
+
+.cardPlay {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-block: 1px solid rgba(238, 238, 238, 0.24);
+  border-inline: 1px solid rgba(238, 238, 238, 0.24);
+  border-radius: 50%;
+  background: rgba(5, 6, 8, 0.5);
+  color: var(--bm-yellow);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.45s var(--bm-ease);
+}
+
+.cardPlay svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin-inline-start: 2px;
+}
+
+.cardFeature .cardPlay {
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+}
+
+.cardFeature .cardPlay svg {
+  width: 22px;
+  height: 22px;
+  margin-inline-start: 3px;
+}
+
+.cardButton:hover .cardPlay,
+.cardButton:focus-visible .cardPlay {
+  border-color: var(--bm-yellow);
+  background: var(--bm-yellow);
+  color: var(--bm-on-yellow);
+  transform: scale(1.06);
+}
+
+.cardCase,
+.dialogCase {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bm-muted);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.cardCase {
+  margin-block-start: 9px;
+}
+
+.dialogCase {
+  margin-block-start: 10px;
+}
+
+.cardCase:hover,
+.dialogCase:hover {
+  color: var(--bm-ink);
+}
+
+.caseArrow {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  color: var(--bm-yellow);
+  transform: rotate(-45deg);
+  transition: transform 0.4s var(--bm-ease);
+}
+
+.dialogCase:hover .caseArrow,
+.dialogCase:focus-visible .caseArrow {
+  transform: rotate(-45deg) translateX(2px);
+}
+
+.cardButton:focus-visible,
+.cardCase:focus-visible,
+.dialogCase:focus-visible {
+  outline: 2px solid var(--bm-yellow);
+  outline-offset: 4px;
+}
+
+/* Embedded wall (event case page) ---------------------------------- */
+
+.eventSection {
+  margin-block-start: clamp(40px, 5vw, 64px);
+}
+
+.eventRule {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin: 0 0 clamp(20px, 2.6vw, 32px);
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--bm-line);
+}
+
+.eventHead {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+}
+
+.eventLabel {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bm-muted);
+}
+
+.eventCount {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  color: var(--bm-muted-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.eventAll {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bm-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.eventAll:hover {
+  color: var(--bm-ink);
+}
+
+.eventAllArrow {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  color: var(--bm-yellow);
+  transform: rotate(-45deg);
+  transition: transform 0.4s var(--bm-ease);
+}
+
+.eventAll:hover .eventAllArrow,
+.eventAll:focus-visible .eventAllArrow {
+  transform: rotate(-45deg) translateX(2px);
+}
+
+.eventAll:focus-visible {
+  outline: 2px solid var(--bm-yellow);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.wallEmbedded .grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 18px);
+}
+
+.wallEmbedded .cardFrame {
+  box-shadow: none;
+}
+
+.wallEmbedded .cardButton:hover .cardFrame,
+.wallEmbedded .cardButton:focus-visible .cardFrame {
+  box-shadow: none;
+}
+
+.wallEmbedded .cardPlay {
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+}
+
+.wallEmbedded .cardPlay svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Lightbox player -------------------------------------------------- */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: clamp(10px, 2.2vw, 28px);
+  color: var(--bm-ink);
+  font-family: var(--bm-body);
+}
+
+.lightboxBackdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 4, 6, 0.88);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  backdrop-filter: blur(14px) saturate(120%);
+  animation: fadeIn 0.3s ease both;
+}
+
+.dialog {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 780px);
+  max-height: calc(100dvh - 2 * clamp(10px, 2.2vw, 28px));
+  outline: none;
+  animation: riseIn 0.45s var(--bm-ease) both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+}
+
+.dialogTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-block-end: clamp(8px, 1.2vw, 14px);
+}
+
+.dialogCounter {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  color: var(--bm-ink);
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+}
+
+.dialogCounter span {
+  color: var(--bm-muted-2);
+}
+
+.dialogClose {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--bm-line);
+  border-radius: 50%;
+  background: rgba(10, 11, 14, 0.55);
+  color: var(--bm-ink);
+  cursor: pointer;
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.dialogClose svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.dialogClose:hover {
+  border-color: var(--bm-yellow);
+  color: var(--bm-yellow);
+}
+
+.dialogStage {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  justify-items: center;
+  gap: clamp(8px, 2vw, 24px);
+  min-height: 0;
+}
+
+.playerFrame {
+  position: relative;
+  height: min(64dvh, 700px);
+  max-width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #050608;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+}
+
+.playerVideo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+  cursor: pointer;
+}
+
+.playerOverlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: rgba(3, 4, 6, 0.28);
+  color: var(--bm-yellow);
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.playerOverlay:hover {
+  background: rgba(3, 4, 6, 0.2);
+}
+
+.playerOverlayIcon {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(5, 6, 8, 0.62);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.4s var(--bm-ease);
+}
+
+.playerOverlayIcon svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin-left: 3px;
+}
+
+.playerOverlay:hover .playerOverlayIcon,
+.playerOverlay:focus-visible .playerOverlayIcon {
+  background: var(--bm-yellow);
+  color: var(--bm-on-yellow);
+  transform: scale(1.06);
+}
+
+.navButton {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--bm-line);
+  border-radius: 50%;
+  background: rgba(10, 11, 14, 0.6);
+  color: var(--bm-ink);
+  cursor: pointer;
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.navButton:hover:not(:disabled) {
+  border-color: var(--bm-yellow);
+  color: var(--bm-yellow);
+}
+
+.navButton:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.navIcon {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.navPrev .navIcon {
+  transform: rotate(180deg);
+}
+
+.dialogFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 28px;
+  margin-block-start: clamp(10px, 1.4vw, 16px);
+  padding-block-start: clamp(10px, 1.4vw, 16px);
+  border-block-start: 1px solid var(--bm-line);
+}
+
+.dialogTitleWrap {
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+.dialogTitle {
+  margin: 0;
+  font-family: var(--bm-display);
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--bm-ink);
+  overflow-wrap: anywhere;
+}
+
+.dialogSub {
+  margin: 5px 0 0;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--bm-muted-2);
+}
+
+.dialogControls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 1 260px;
+  min-width: 180px;
+}
+
+.playerToggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--bm-line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--bm-ink);
+  cursor: pointer;
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.playerToggle svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.playerToggle:hover {
+  border-color: var(--bm-yellow);
+  background: var(--bm-yellow);
+  color: var(--bm-on-yellow);
+}
+
+.timeWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.timeTrack {
+  position: relative;
+  display: block;
+  block-size: 2px;
+  background: rgba(238, 238, 238, 0.18);
+  overflow: hidden;
+}
+
+.timeFill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  display: block;
+  background: var(--bm-yellow);
+}
+
+.timeText {
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  color: var(--bm-muted-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dialogClose:focus-visible,
+.navButton:focus-visible,
+.playerToggle:focus-visible,
+.playerOverlay:focus-visible,
+.playerVideo:focus-visible {
+  outline: 2px solid var(--bm-yellow);
+  outline-offset: 3px;
+}
+
+/* Arabic type + mirror --------------------------------------------- */
+
+:global(html[lang='ar']) .cardCase,
+:global(html[lang='ar']) .dialogCase,
+:global(html[lang='ar']) .dialogSub,
+:global(html[lang='ar']) .eventLabel,
+:global(html[lang='ar']) .eventAll {
+  letter-spacing: 0;
+  text-transform: none;
+  font-family: var(--bm-body);
+  font-size: 12px;
+}
+
+:global(html[lang='ar']) .title {
+  letter-spacing: 0;
+  line-height: 1.02;
+  font-size: clamp(54px, 8.6vw, 132px);
+}
+
+:global(html[lang='ar']) .lead {
+  font-size: clamp(15px, 1.15vw, 17px);
+}
+
+:global(html[lang='ar']) .dialogTitle {
+  letter-spacing: 0;
+}
+
+:global(html[dir='rtl']) .caseArrow {
+  transform: scaleX(-1) rotate(-45deg);
+}
+
+:global(html[dir='rtl']) .dialogCase:hover .caseArrow,
+:global(html[dir='rtl']) .dialogCase:focus-visible .caseArrow {
+  transform: scaleX(-1) rotate(-45deg) translateX(2px);
+}
+
+:global(html[dir='rtl']) .eventAllArrow {
+  transform: scaleX(-1) rotate(-45deg);
+}
+
+:global(html[dir='rtl']) .eventAll:hover .eventAllArrow,
+:global(html[dir='rtl']) .eventAll:focus-visible .eventAllArrow {
+  transform: scaleX(-1) rotate(-45deg) translateX(2px);
+}
+
+:global(html[dir='rtl']) .navPrev .navIcon {
+  transform: none;
+}
+
+:global(html[dir='rtl']) .navNext .navIcon {
+  transform: scaleX(-1);
+}
+
+/* Responsive ------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 899px) {
+  .heroMain {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 18px;
+  }
+
+  .title {
+    font-size: clamp(56px, 12.4vw, 104px);
+  }
+
+  :global(html[lang='ar']) .title {
+    font-size: clamp(52px, 11.4vw, 98px);
+  }
+
+  .heroIntro {
+    max-width: 46ch;
+    padding-block-start: 14px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cardFeature {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .cardFeature .cardButton {
+    display: block;
+    flex: none;
+  }
+
+  .cardFeature .cardFrame {
+    flex: none;
+    height: auto;
+    aspect-ratio: 9 / 16;
+  }
+
+  .cardFeature .cardPlay {
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
+  }
+
+  .cardFeature .cardPlay svg {
+    width: 16px;
+    height: 16px;
+    margin-inline-start: 2px;
+  }
+
+  .wallEmbedded .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .hero {
+    padding-block-start: calc(var(--bm-header-h) + 22px);
+  }
+
+  .heroMain {
+    gap: 16px;
+  }
+
+  .grid,
+  .wallEmbedded .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .cardPlay,
+  .cardFeature .cardPlay {
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+  }
+
+  .cardPlay svg,
+  .cardFeature .cardPlay svg {
+    width: 15px;
+    height: 15px;
+    margin-inline-start: 2px;
+  }
+
+  .wallEmbedded .cardPlay {
+    width: 36px;
+    height: 36px;
+    margin: -18px 0 0 -18px;
+  }
+
+  .eventRule {
+    flex-wrap: wrap;
+    gap: 10px 16px;
+  }
+
+  .dialogStage {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .playerFrame {
+    height: min(58dvh, 620px);
+  }
+
+  .navButton {
+    position: absolute;
+    top: 50%;
+    z-index: 3;
+    margin-block-start: -22px;
+    background: rgba(5, 6, 8, 0.72);
+  }
+
+  .navPrev {
+    inset-inline-start: max(8px, calc(50% - 190px));
+  }
+
+  .navNext {
+    inset-inline-end: max(8px, calc(50% - 190px));
+  }
+
+  .dialogFoot {
+    gap: 10px;
+    margin-block-start: 10px;
+    padding-block-start: 10px;
+  }
+
+  .dialogControls {
+    flex: 1 1 100%;
+  }
+
+  .dialogTitle {
+    font-size: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardFrame,
+  .cardImage,
+  .cardPlay,
+  .dialogCase,
+  .caseArrow,
+  .eventAll,
+  .eventAllArrow,
+  .dialogClose,
+  .navButton,
+  .playerOverlay,
+  .playerOverlayIcon,
+  .playerToggle {
+    transition: none;
+  }
+
+  .cardButton:hover .cardImage,
+  .cardButton:focus-visible .cardImage {
+    transform: none;
+  }
+
+  .cardButton:hover .cardPlay,
+  .cardButton:focus-visible .cardPlay,
+  .playerOverlay:hover .playerOverlayIcon {
+    transform: none;
+  }
+
+  .lightboxBackdrop,
+  .dialog {
+    animation: none;
+  }
+}

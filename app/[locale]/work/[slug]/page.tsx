@@ -125,7 +125,7 @@ export default async function WorkCasePage({ params }: CaseParams) {
     ],
     ...(project.video
       ? {
-          video: {
+          associatedMedia: {
             '@type': 'VideoObject',
             name: `${name} — recap`,
             description,
@@ -153,7 +153,7 @@ export default async function WorkCasePage({ params }: CaseParams) {
 
   return (
     <>
-      <WorkCase project={project} locale={locale} copy={dict.workCase} />
+      <WorkCase project={project} locale={locale} dict={dict} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

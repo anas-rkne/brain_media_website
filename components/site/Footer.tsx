@@ -39,6 +39,9 @@ export default function Footer({
         <div className={styles.bas}>
           <div className={styles.basLeft}>
             <span className={styles.rights}>{footer.rights}</span>
+            <a className={styles.legalLink} href={`/${locale}/reels`}>
+              {footer.reels}
+            </a>
             <a className={styles.legalLink} href={`/${locale}/privacy`}>
               {footer.privacy}
             </a>

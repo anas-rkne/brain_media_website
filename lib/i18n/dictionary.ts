@@ -1,4 +1,5 @@
 import type { ProductionSlug } from '../production';
+import type { ReelSlug } from '../reels';
 import type { WorkSlug } from '../work';
 
 /**
@@ -57,6 +58,8 @@ export interface WorkArchiveCopy {
   titleLead: string;
   titleAccent: string;
   lead: string;
+  /** Link in the archive toolbar that opens the reel library (`/[locale]/reels`). */
+  reelsLink: string;
   statsProjects: string;
   statsIdentities: string;
   statsProductions: string;
@@ -110,6 +113,10 @@ export interface WorkCaseCopy {
   /** Opens the card that links a paired case (e.g. the TEDx website) under the gallery. */
   companionLabel: string;
   companionCta: string;
+  /** Rule label above the event reels section (case pages that carry one). */
+  reelsLabel: string;
+  /** Link on that rule pointing at the full reel library. */
+  reelsAll: string;
   image: string;
   close: string;
   notFoundTitle: string;
@@ -179,6 +186,47 @@ export interface ProductionItem {
   client: string;
   /** What the clip is of — two words at most. */
   sector: string;
+}
+
+/** One reel in the library and the lightbox. */
+export interface ReelItemCopy {
+  /** Speaker or reel name; speaker names stay in English in both locales. */
+  title: string;
+  /** One-line context under the title, e.g. "TEDx Al Falah Youth". */
+  meta: string;
+}
+
+/**
+ * The player chrome shared by the reel library wall and the embedded wall on
+ * the TEDx event case page.
+ */
+export interface ReelsWallCopy {
+  /** Accessible name of a card while its reel is stopped. */
+  play: string;
+  /** Accessible name of the player control while the reel is running. */
+  pause: string;
+  /** Accessible name once the reel has reached its last frame. */
+  replay: string;
+  /** Dismisses the player. */
+  close: string;
+  /** Previous / next reel inside the open player. */
+  previous: string;
+  next: string;
+  /** Accessible name of the modal player. */
+  dialogLabel: string;
+  /** Small link under a TEDx reel card that opens the event case page. */
+  caseLink: string;
+}
+
+/** The reel library page (`/[locale]/reels`). */
+export interface ReelsCopy extends ReelsWallCopy {
+  metaTitle: string;
+  metaDescription: string;
+  titleLead: string;
+  titleAccent: string;
+  lead: string;
+  /** Keyed by reel slug; the order itself lives in `lib/reels.ts`. */
+  items: Readonly<Record<ReelSlug, ReelItemCopy>>;
 }
 
 /** One side of the value argument: the broken way and the resolved way. */
@@ -342,7 +390,7 @@ export interface Dictionary {
   workArchive: WorkArchiveCopy;
   workCase: WorkCaseCopy;
   /**
-   * The rail: four reels held like plates on a shallow curve. Each one rests
+   * The rail: seven reels held like plates on a shallow curve. Each one rests
    * on its still and plays once with sound when its play square is pressed;
    * the one in the middle names the stage.
    */
@@ -359,9 +407,13 @@ export interface Dictionary {
     reel: string;
     /** Dismisses the detail overlay. */
     close: string;
+    /** Link in the stage footer that opens the full reel library. */
+    allReels: string;
     /** Keyed by reel slug; the order itself lives in `lib/production.ts`. */
     items: Readonly<Record<ProductionSlug, ProductionItem>>;
   };
+  /** The reel library (`/[locale]/reels`): every vertical film in one place. */
+  reels: ReelsCopy;
   /**
    * §07 — the five-card bento. Five claims, five small machines: a conveyor
    * of disciplines, a gauge, a one-press delivery, coins compounding out of
@@ -520,6 +572,8 @@ export interface Dictionary {
     rights: string;
     colophon: string;
     backToTop: string;
+    /** Bottom-bar link to the reel library. */
+    reels: string;
     /** Bottom-bar links to the legal pages. */
     privacy: string;
     terms: string;

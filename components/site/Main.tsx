@@ -33,7 +33,7 @@ export default function Main({
 
       {/* The curve runs to the screen edges — a plate at the end of the row has
           to be cut by the screen, or the row reads as a carousel in a box. */}
-      <ProductionSection dict={dict} />
+      <ProductionSection dict={dict} locale={locale} />
 
       <PackagesSection dict={dict} />
 

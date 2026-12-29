@@ -1,23 +1,27 @@
 /**
- * The four reels on the production rail, in the order they pass the gate.
+ * The seven reels on the production rail, in the order they pass the gate.
  *
- * The files live in `public/reels/` and are built by `scripts/prepare-reels.mjs`
- * from the vertical 9:16 masters in `../videos_raw/`. Every reel is 720×1280,
- * 30 fps, H.264 with AAC stereo and loudness normalised to −14 LUFS. Reels
- * stay unloaded until the visitor presses a card's play control, then play
- * once with sound.
+ * Every reel comes from the shared catalogue in `lib/reels.ts`: the files live
+ * in `public/reels/`, built by `scripts/prepare-reels.mjs` from the vertical
+ * 9:16 masters in `../videos_raw/`. Reels stay unloaded until the visitor
+ * presses a card's play control, then play once with sound.
  *
  * Only the paths and the real reel length live here. The words live in the
  * dictionary, keyed by these slugs, so the rail stays a pure data render.
  */
-export const PRODUCTION_REELS = [
-  { slug: 'reel-01', duration: 35 },
-  { slug: 'reel-02', duration: 35 },
-  { slug: 'reel-03', duration: 33 },
-  { slug: 'reel-04', duration: 8 },
+import { REELS } from './reels';
+
+export const PRODUCTION_SLUGS = [
+  'reel-01',
+  'reel-02',
+  'reel-03',
+  'reel-04',
+  'reel-05',
+  'reel-06',
+  'reel-07',
 ] as const;
 
-export type ProductionSlug = (typeof PRODUCTION_REELS)[number]['slug'];
+export type ProductionSlug = (typeof PRODUCTION_SLUGS)[number];
 
 export interface ProductionReel {
   slug: ProductionSlug;
@@ -29,13 +33,17 @@ export interface ProductionReel {
   duration: number;
 }
 
-export const PRODUCTION_RAIL: readonly ProductionReel[] = PRODUCTION_REELS.map(
-  (reel) => ({
-    ...reel,
-    video: `/reels/${reel.slug}/reel.mp4`,
-    poster: `/reels/${reel.slug}/poster.webp`,
-  }),
-);
+export const PRODUCTION_RAIL: readonly ProductionReel[] = PRODUCTION_SLUGS.map((slug) => {
+  const reel = REELS.find((item) => item.slug === slug);
+  if (!reel) throw new Error(`Unknown production reel: ${slug}`);
+
+  return {
+    slug,
+    video: reel.video,
+    poster: reel.poster,
+    duration: reel.duration,
+  };
+});
 
 /** Every reel is cut to the same frame, so one ratio describes the whole rail. */
 export const REEL_WIDTH = 720;
