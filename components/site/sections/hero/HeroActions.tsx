@@ -3,8 +3,8 @@ import { whatsappHref } from '@/lib/site';
 import { ArrowIcon, WhatsAppIcon } from '@/components/site/icons';
 import styles from './hero.module.css';
 
-/** The hero's bottom chrome: WhatsApp on the start edge and the work link
-    with its yellow rule on the end edge. */
+/** The hero's closing pair: a solid yellow WhatsApp button and a quiet
+    outlined work button beside it. */
 export default function HeroActions({
   hero,
   locale,
@@ -31,7 +31,6 @@ export default function HeroActions({
         href={`/${locale}/work`}
         data-cursor-skip="true"
       >
-        <span className={styles.ctaRule} aria-hidden="true" />
         <span>{hero.workCta}</span>
         <ArrowIcon className={styles.ctaArrow} />
       </a>

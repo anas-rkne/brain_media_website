@@ -1604,7 +1604,6 @@ export async function createNeuralWireBrain(
   let baseX = 0;
   let baseY = 0;
   let baseScale = 1;
-  let mirror = false;
 
   const pointer = { x: 0, y: 0 };
   let smoothPX = 0;
@@ -1643,26 +1642,60 @@ export async function createNeuralWireBrain(
     aspect = width / height;
 
     const stacked = window.matchMedia('(max-width: 1023px)').matches;
-    const isRtl = getComputedStyle(document.documentElement).direction === 'rtl';
-    mirror = isRtl;
+    const phone = window.matchMedia('(max-width: 767px)').matches;
+    const canvasRect = canvas.getBoundingClientRect();
+    const anchorRect = document.getElementById('hero-visual')?.getBoundingClientRect();
 
-    let centerX = width * (isRtl ? 0.485 : 0.515);
+    /* Between 1024 and 1439px the layout is CSS-zoomed (.page zoom: var(--z)),
+       so DOM rects come back in screen px while the canvas draws in its own
+       layout px. Convert rects into canvas space, otherwise the anchor column
+       lands in the wrong place on those desktop widths. */
+    const rectScaleX = width / Math.max(1, canvasRect.width);
+    const rectScaleY = height / Math.max(1, canvasRect.height);
+    const toLocalX = (x: number) => (x - canvasRect.left) * rectScaleX;
+    const toLocalY = (y: number) => (y - canvasRect.top) * rectScaleY;
+
+    /* The brain keeps the same orientation in both languages; only its anchor
+       column changes (text start, specimen end in LTR; the reverse in RTL).
+       Its visible bounds sit ~0.355×target above and ~0.442×target below the
+       root (stem + bloom included), so the root is lifted to centre that
+       footprint on the copy block and it always stays whole inside the canvas. */
+    let centerX = width * 0.515;
     let centerY = height * 0.5;
-    let targetWidthPx = Math.min(width * 0.54, height * 0.96);
+    let targetWidthPx = Math.min(width * 0.54, height * 0.96, 1080);
+    const deskCheck = !stacked;
 
     if (stacked) {
-      const anchorRect = document.getElementById('hero-visual')?.getBoundingClientRect();
       if (anchorRect && anchorRect.width > 4 && anchorRect.height > 4) {
-        centerX = anchorRect.left + anchorRect.width / 2;
-        centerY = anchorRect.top + anchorRect.height / 2;
-        targetWidthPx = Math.min(anchorRect.width * 1.06, width * 0.94, anchorRect.height * 1.5);
+        const anchorW = anchorRect.width * rectScaleX;
+        const anchorH = anchorRect.height * rectScaleY;
+        centerX = toLocalX(anchorRect.left + anchorRect.width / 2);
+        centerY = toLocalY(anchorRect.top + anchorRect.height / 2);
+        if (phone) {
+          targetWidthPx = Math.min(anchorW * 1.06, width * 0.94, anchorH * 1.5);
+        } else {
+          /* Stacked tablet: fit the whole brain inside its block with a
+             small margin so it never touches the headline or the buttons. */
+          targetWidthPx = Math.min(anchorW * 1.06, width * 0.94, (anchorH / 0.797) * 0.96);
+          centerY -= targetWidthPx * 0.0435;
+        }
       } else {
         centerX = width * 0.5;
         centerY = height * 0.45;
         targetWidthPx = Math.min(width * 0.86, height * 0.5);
       }
-    } else {
-      targetWidthPx = Math.min(width * 0.54, height * 0.96, 1080);
+    } else if (anchorRect && anchorRect.width > 4) {
+      centerX = toLocalX(anchorRect.left + anchorRect.width / 2);
+    }
+
+    if (deskCheck) {
+      const halfUp = targetWidthPx * 0.355;
+      const halfDown = targetWidthPx * 0.442;
+      centerY = clamp(
+        centerY - targetWidthPx * 0.0435,
+        halfUp + 8,
+        height - halfDown - 8,
+      );
     }
 
     const worldSpan = 2.16;
@@ -1699,19 +1732,18 @@ export async function createNeuralWireBrain(
     bloomStrength = (light ? 0.7 : 0.84) * clamp(targetWidthPx / 800, 0.85, 1.1);
 
     /* spark launch path, kept inside the visible canvas on every layout */
-    const dirSign = isRtl ? -1 : 1;
-    const halfWorldX = width / (2 * pxPerWorld);
-    const halfWorldY = height / (2 * pxPerWorld);
-    const sparkScaleX = clamp((halfWorldX - 1.0) / 0.8, 0.3, 1);
-    const sparkScaleY = clamp((halfWorldY - 0.62) / 0.66, 0.4, 1);
-    sparkBaseP0.set(0.72 * dirSign, 0.36, 0);
+    const worldRight = (width - centerX) / pxPerWorld;
+    const worldTop = centerY / pxPerWorld;
+    const sparkScaleX = clamp((worldRight - 0.72 - 0.14) / 0.8, 0.18, 1);
+    const sparkScaleY = clamp((worldTop - 0.36 - 0.14) / 0.66, 0.18, 1);
+    sparkBaseP0.set(0.72, 0.36, 0);
     sparkBaseP1.set(
-      sparkBaseP0.x + 0.28 * sparkScaleX * dirSign,
+      sparkBaseP0.x + 0.28 * sparkScaleX,
       sparkBaseP0.y + 0.48 * sparkScaleY,
       0,
     );
     sparkBaseP2.set(
-      sparkBaseP0.x + 0.8 * sparkScaleX * dirSign,
+      sparkBaseP0.x + 0.8 * sparkScaleX,
       sparkBaseP0.y + 0.66 * sparkScaleY,
       0,
     );
@@ -1741,7 +1773,7 @@ export async function createNeuralWireBrain(
   }
 
   function updateScene(time: number, alpha: number, immediate: boolean) {
-    const dir = mirror ? -1 : 1;
+    const dir = 1;
     const motion = reduced ? 0 : 1;
 
     if (reduced) {

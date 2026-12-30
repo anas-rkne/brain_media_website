@@ -1,8 +1,10 @@
 /* Hero — glowing connectome specimen poster over the shared copper field.
-   One full-viewport stage: a monumental headline opens on the start edge, a
-   luminous wire brain sits behind it in the centre, one editorial note sits
-   on the end edge, the description anchors the start column, and the bottom
-   chrome carries the two actions. Logical grid columns mirror for Arabic. */
+   Desktop is a balanced split stage: a vertically centred copy column carries
+   the four-line headline and its two action buttons, while the luminous wire
+   brain keeps its full original scale in the other column (right in English,
+   left in Arabic) and the same orientation in both languages. Tablets stack
+   the stages; phones get a centred two-line headline, the same brain and
+   side-by-side buttons. */
 
 .hero {
   position: relative;
@@ -10,15 +12,14 @@
   flex-direction: column;
   min-block-size: 100svh;
   overflow: clip;
-  padding-block: calc(var(--bm-header-h) + clamp(14px, 3vh, 30px))
-    clamp(16px, 2.8vh, 28px);
+  padding-block: calc(var(--bm-header-h) + clamp(14px, 3vh, 30px));
   color: var(--bm-ink);
   background: transparent;
   font-family: var(--bm-body);
 }
 
-/* Canvas resolves against .hero so the brain can sit dead centre behind the
-   copy and bleed without being clipped by any grid cell. Screen blending
+/* Canvas resolves against .hero so the brain can sit on its own side of the
+   stage and bleed without being clipped by any grid cell. Screen blending
    lets the black field drop out so the copper plate shows behind the glow. */
 .canvas {
   position: absolute;
@@ -47,12 +48,26 @@
   z-index: 3;
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.75fr) minmax(0, 0.55fr);
-  grid-template-rows: auto 1fr auto;
-  column-gap: clamp(16px, 2.4vw, 40px);
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  grid-template-rows: 1fr;
+  column-gap: clamp(20px, 1.6vw, 32px);
   inline-size: calc(100% - 2 * var(--bm-gutter));
   max-inline-size: 1760px;
   margin-inline: auto;
+}
+
+/* Copy column: headline + buttons as one block, vertically centred on the
+   brain's horizontal axis. */
+.copy {
+  position: relative;
+  z-index: 3;
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-inline-size: 0;
 }
 
 /* ---------------- headline ---------------- */
@@ -60,26 +75,35 @@
 .headline {
   position: relative;
   z-index: 3;
-  grid-column: 1 / -1;
-  grid-row: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  inline-size: fit-content;
-  max-inline-size: min(100%, 78rem);
+  inline-size: 100%;
+  max-inline-size: 100%;
   margin: 0;
   color: #dedbd4;
   font-family: var(--bm-display);
-  font-size: clamp(54px, 7vw, 116px);
+  font-size: clamp(46px, 5.9vw, 108px);
   font-weight: 700;
-  line-height: 0.87;
-  letter-spacing: -0.04em;
+  line-height: 0.84;
+  letter-spacing: -0.055em;
   text-transform: uppercase;
   text-wrap: balance;
   text-shadow:
     0 0 28px rgba(5, 6, 8, 0.94),
     0 2px 24px rgba(5, 6, 8, 0.82);
   pointer-events: none;
+}
+
+.headlineWide,
+.headlineNarrow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.headlineNarrow {
+  display: none;
 }
 
 .headlineLine,
@@ -89,24 +113,22 @@
   animation: bm-mask-up 1.05s var(--bm-ease) both;
 }
 
-.headline > :nth-child(1) {
+.headlineWide > :nth-child(1),
+.headlineNarrow > :nth-child(1) {
   animation-delay: 0.1s;
 }
 
-.headline > :nth-child(2) {
+.headlineWide > :nth-child(2),
+.headlineNarrow > :nth-child(2) {
   animation-delay: 0.17s;
 }
 
-.headline > :nth-child(3) {
+.headlineWide > :nth-child(3) {
   animation-delay: 0.24s;
 }
 
-.headline > :nth-child(4) {
+.headlineWide > :nth-child(n + 4) {
   animation-delay: 0.31s;
-}
-
-.headline > :nth-child(n + 5) {
-  animation-delay: 0.38s;
 }
 
 /* Closing line is set solid in brand yellow so the statement lands hard. */
@@ -116,151 +138,100 @@
 }
 
 html[lang='ar'] .headline {
-  font-size: clamp(46px, 5.75vw, 92px);
-  line-height: 1.14;
+  font-size: clamp(48px, 6.6vw, 112px);
+  line-height: 1.12;
   letter-spacing: 0;
 }
 
-/* ---------------- visual anchor (stacked layout only) ---------------- */
+/* ---------------- brain column anchor ---------------- */
 
 .visual {
-  display: none;
+  display: block;
+  grid-column: 2;
+  grid-row: 1;
+  min-inline-size: 0;
+  min-block-size: 0;
+  pointer-events: none;
 }
 
-/* ---------------- left description ---------------- */
-
-.meta {
-  position: relative;
-  z-index: 4;
-  grid-column: 1 / 2;
-  grid-row: 2 / 3;
-  align-self: center;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  max-inline-size: 23rem;
-  font-size: clamp(12.5px, 0.96vw, 14.5px);
-  line-height: 1.7;
-  letter-spacing: 0.085em;
-  text-transform: uppercase;
-  color: rgba(238, 238, 238, 0.82);
-  animation: bm-fade-up 0.9s var(--bm-ease) 0.5s both;
-}
-
-.description {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  margin: 0;
-  max-inline-size: 31ch;
-  color: rgba(238, 238, 238, 0.84);
-  text-wrap: pretty;
-}
-
-.dash {
-  flex: none;
-  display: inline-block;
-  inline-size: 16px;
-  block-size: 1px;
-  margin-block-start: 0.8em;
-  background: var(--bm-yellow);
-}
-
-/* ---------------- right editorial note ---------------- */
-
-.aside {
-  position: relative;
-  z-index: 4;
-  grid-column: 3 / 4;
-  grid-row: 1 / 3;
-  align-self: center;
-  justify-self: end;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(10px, 1.5vh, 16px);
-  max-inline-size: 17.5rem;
-  font-size: clamp(12.5px, 0.96vw, 14.5px);
-  line-height: 1.6;
-  letter-spacing: 0.085em;
-  text-transform: uppercase;
-  color: rgba(238, 238, 238, 0.9);
-  animation: bm-fade-up 0.9s var(--bm-ease) 0.62s both;
-}
-
-.aside p {
-  margin: 0;
-}
-
-.asideLead {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-
-.asideStatement {
-  color: rgba(238, 238, 238, 0.66);
-}
-
-html[lang='ar'] .meta,
-html[lang='ar'] .aside,
-html[lang='ar'] .bottom {
-  letter-spacing: 0;
-  line-height: 1.85;
-}
-
-html[lang='ar'] .description {
-  max-inline-size: 35ch;
-}
-
-/* ---------------- bottom chrome ---------------- */
+/* ---------------- bottom actions ---------------- */
 
 .bottom {
   position: relative;
   z-index: 4;
-  grid-column: 1 / -1;
-  grid-row: 3 / 4;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
-  margin-block-start: clamp(24px, 5vh, 52px);
-  font-size: clamp(11px, 0.82vw, 12.5px);
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  animation: bm-fade-up 0.9s var(--bm-ease) 0.72s both;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-block-start: clamp(28px, 3.6vh, 44px);
+  animation: bm-fade-up 0.9s var(--bm-ease) 0.62s both;
 }
 
 .ctaPrimary,
 .ctaWork {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 9px;
+  min-block-size: 50px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--bm-body);
+  font-size: clamp(11px, 0.84vw, 12.5px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
   text-decoration: none;
-  color: inherit;
   white-space: nowrap;
-  transition: color 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.35s var(--bm-ease),
+    box-shadow 0.35s var(--bm-ease);
 }
 
 .ctaPrimary:focus-visible,
 .ctaWork:focus-visible {
   outline: 2px solid var(--bm-yellow);
-  outline-offset: 5px;
-  border-radius: 2px;
+  outline-offset: 4px;
 }
 
 .ctaPrimary {
-  justify-self: start;
-  color: var(--bm-yellow);
-  font-weight: 600;
+  background: var(--bm-yellow);
+  border-color: var(--bm-yellow);
+  color: var(--bm-on-yellow);
+  box-shadow: 0 12px 34px rgba(240, 197, 25, 0.18);
 }
 
 .ctaPrimary:hover {
-  color: var(--bm-yellow-soft);
+  background: var(--bm-yellow-soft);
+  border-color: var(--bm-yellow-soft);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px rgba(240, 197, 25, 0.24);
+}
+
+.ctaWork {
+  background: rgba(238, 238, 238, 0.045);
+  border-color: var(--bm-line);
+  color: var(--bm-ink);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.ctaWork:hover {
+  background: rgba(238, 238, 238, 0.08);
+  border-color: rgba(240, 197, 25, 0.65);
+  color: var(--bm-yellow);
+  transform: translateY(-2px);
 }
 
 .ctaIcon {
-  inline-size: 14px;
-  block-size: 14px;
+  inline-size: 16px;
+  block-size: 16px;
   flex: none;
 }
 
@@ -269,6 +240,10 @@ html[lang='ar'] .description {
   block-size: 14px;
   flex: none;
   transition: transform 0.35s var(--bm-ease);
+}
+
+.ctaPrimary .ctaArrow {
+  color: currentColor;
 }
 
 .ctaWork .ctaArrow {
@@ -280,25 +255,10 @@ html[lang='ar'] .description {
   transform: translateX(3px);
 }
 
-.ctaWork {
-  justify-self: end;
-  color: var(--bm-ink);
-}
-
-.ctaWork:hover {
-  color: var(--bm-yellow);
-}
-
-.ctaRule {
-  display: inline-block;
-  inline-size: clamp(46px, 6.8vw, 96px);
-  block-size: 1px;
-  background: rgba(240, 197, 25, 0.72);
-  transition: background-color 0.3s ease;
-}
-
-.ctaWork:hover .ctaRule {
-  background: var(--bm-yellow);
+html[lang='ar'] .ctaPrimary,
+html[lang='ar'] .ctaWork {
+  letter-spacing: 0;
+  font-size: clamp(12px, 0.95vw, 14px);
 }
 
 html[lang='ar'] .ctaArrow,
@@ -328,114 +288,139 @@ html[lang='ar'] .ctaWork:hover .ctaArrow,
     align-items: stretch;
   }
 
+  /* Unwrap the copy column so the brain can sit between headline and actions. */
+  .copy {
+    display: contents;
+  }
+
   .headline {
     order: 1;
-    font-size: clamp(46px, 8.4vw, 80px);
     inline-size: auto;
     max-inline-size: 100%;
+    font-size: clamp(46px, 8.4vw, 80px);
+    letter-spacing: -0.04em;
+    line-height: 0.87;
   }
 
   html[lang='ar'] .headline {
     font-size: clamp(38px, 6.5vw, 62px);
+    line-height: 1.14;
+    letter-spacing: 0;
   }
 
   .visual {
-    display: block;
     order: 2;
     inline-size: calc(100% + 2 * var(--bm-gutter));
     margin-inline: calc(-1 * var(--bm-gutter));
     block-size: clamp(230px, 60vw, 400px);
   }
 
-  .meta {
-    order: 3;
-    align-self: flex-start;
-    max-inline-size: 30rem;
-    margin-block-start: clamp(8px, 2vw, 18px);
-  }
-
-  .aside {
-    order: 4;
-    align-self: flex-start;
-    justify-self: start;
-    max-inline-size: 30rem;
-    margin-block-start: clamp(20px, 4vw, 30px);
-    gap: 8px;
-  }
-
-  .asideStatement {
-    padding-inline-start: 28px;
-  }
-
   .bottom {
-    order: 5;
-    margin-block-start: clamp(24px, 4vw, 36px);
+    order: 3;
+    margin-block-start: clamp(8px, 2vw, 18px);
   }
 }
 
-@media (max-width: 639px) {
+/* Tablets: give the brain a taller block so it stays a dominant specimen
+   without ever colliding with the headline or the action buttons. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .visual {
+    block-size: clamp(300px, 52vw, 520px);
+  }
+}
+
+/* ---------------- phones: two centred lines, side-by-side buttons ------- */
+
+@media (max-width: 767px) {
   .headline {
-    font-size: clamp(40px, 12vw, 57px);
+    align-items: center;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    text-align: center;
+    font-size: clamp(22px, 6.9vw, 42px);
+    line-height: 0.94;
   }
 
   html[lang='ar'] .headline {
-    font-size: clamp(34px, 9.8vw, 47px);
+    font-size: clamp(22px, 6.9vw, 40px);
+    line-height: 1.28;
+  }
+
+  .headlineWide {
+    display: none;
+  }
+
+  .headlineNarrow {
+    display: flex;
+    inline-size: 100%;
+    align-items: center;
+  }
+
+  .headlineNarrow .headlineLine,
+  .headlineNarrow .headlineAccent {
+    white-space: nowrap;
   }
 
   .visual {
-    block-size: clamp(220px, 60vw, 320px);
-  }
-
-  .meta {
-    font-size: 12px;
-  }
-
-  .description {
-    max-inline-size: none;
+    block-size: clamp(230px, 62vw, 330px);
+    margin-block-start: 4px;
   }
 
   .bottom {
-    gap: 8px;
-    font-size: 9.5px;
-    letter-spacing: 0.06em;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    inline-size: 100%;
+    margin-block-start: 16px;
   }
 
   .ctaPrimary,
   .ctaWork {
+    inline-size: 100%;
+    min-block-size: 46px;
+    padding: 0 8px;
     gap: 6px;
+    font-size: clamp(9.5px, 2.65vw, 12px);
+    letter-spacing: 0.04em;
   }
 
-  .ctaIcon,
+  html[lang='ar'] .ctaPrimary,
+  html[lang='ar'] .ctaWork {
+    font-size: clamp(11px, 3vw, 13px);
+  }
+
+  .ctaIcon {
+    inline-size: 14px;
+    block-size: 14px;
+  }
+
   .ctaArrow {
     inline-size: 12px;
     block-size: 12px;
-  }
-
-  .ctaRule {
-    inline-size: 14px;
   }
 }
 
 /* Extremely short desktop windows only: compress the rhythm. */
 @media (max-height: 640px) and (min-width: 1024px) {
   .hero {
-    padding-block: calc(var(--bm-header-h) + 6px) 12px;
+    padding-block: calc(var(--bm-header-h) + 6px);
   }
 
   .headline {
-    font-size: clamp(42px, 5.2vw, 78px);
+    font-size: clamp(40px, 4.8vw, 72px);
   }
 
   html[lang='ar'] .headline {
     font-size: clamp(36px, 4.5vw, 64px);
   }
 
-  .aside {
-    gap: 18px;
+  .bottom {
+    margin-block-start: clamp(18px, 2.6vh, 28px);
   }
 
-  .bottom {
-    margin-block-start: 14px;
+  .ctaPrimary,
+  .ctaWork {
+    min-block-size: 44px;
   }
 }
 
@@ -468,8 +453,6 @@ html[lang='ar'] .ctaWork:hover .ctaArrow,
 @media (prefers-reduced-motion: reduce) {
   .headlineLine,
   .headlineAccent,
-  .meta,
-  .aside,
   .bottom,
   .canvas {
     animation: none;
@@ -477,7 +460,6 @@ html[lang='ar'] .ctaWork:hover .ctaArrow,
   }
 
   .ctaArrow,
-  .ctaRule,
   .ctaPrimary,
   .ctaWork {
     transition: none;

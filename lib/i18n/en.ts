@@ -39,11 +39,8 @@ const en: Dictionary = {
     wordmark: 'Brain Media',
     titleLines: ['One Partner', 'One Vision', 'A Complete', 'Brand Journey'],
     accentLine: 3,
-    description:
-      'We build brands, content, and digital experiences that move people — from the first idea to the final frame.',
-    asideLead: 'A brand is a network of connected ideas.',
-    asideStatement:
-      'We link strategy, story, design and digital experience into one living identity.',
+    titleLinesMobile: ['One Partner, One Vision', 'A Complete Brand Journey'],
+    accentLineMobile: 1,
     primaryCta: 'Start on WhatsApp',
     secondaryCta: 'Instagram',
     workCta: 'Explore the work',
