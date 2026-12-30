@@ -104,6 +104,12 @@ html[lang='ar'] .title {
   display: block;
   inline-size: 100%;
   block-size: 100%;
+}
+
+.videoPosterImg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
   object-fit: cover;
   object-position: center;
   transition: transform 0.9s var(--bm-ease);
@@ -162,7 +168,7 @@ html[lang='ar'] .badge {
 
 @media (hover: hover) and (pointer: fine) {
   .card:hover .image,
-  .card:hover .videoPoster,
+  .card:hover .videoPosterImg,
   .card:hover .video {
     transform: scale(1.035);
   }
@@ -312,12 +318,27 @@ html[lang='ar'] .all span {
   .videoPoster {
     position: relative;
     z-index: 1;
+  }
+
+  .videoPosterImg {
     object-fit: contain;
   }
 
   .video {
     z-index: 2;
     object-fit: contain;
+  }
+}
+
+/* Phones whose film has its own square cut fill the card edge to edge. */
+@media (max-width: 767px) {
+  .media[data-mobile-video='true'] .videoBackdrop {
+    display: none;
+  }
+
+  .media[data-mobile-video='true'] .videoPosterImg,
+  .media[data-mobile-video='true'] .video {
+    object-fit: cover;
   }
 }
 
@@ -398,7 +419,7 @@ html[lang='ar'] .all span {
 
 @media (prefers-reduced-motion: reduce) {
   .image,
-  .videoPoster,
+  .videoPosterImg,
   .video,
   .badge,
   .all,
@@ -407,7 +428,7 @@ html[lang='ar'] .all span {
   }
 
   .card:hover .image,
-  .card:hover .videoPoster,
+  .card:hover .videoPosterImg,
   .card:hover .video {
     transform: none;
   }

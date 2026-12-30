@@ -219,6 +219,10 @@
   font-variant-numeric: tabular-nums;
 }
 
+.formatNarrow {
+  display: none;
+}
+
 /* Film hero: a project with a silent loop keeps the 16:9 frame, with the
    poster still underneath for the first paint and reduced motion. */
 .videoFrame {
@@ -817,6 +821,21 @@
   .spec:first-child {
     grid-column: 1 / -1;
     padding-block-start: 0;
+  }
+}
+
+/* Phones: a film with its own square cut swaps the frame to 1:1. */
+@media (max-width: 767px) {
+  .videoFrame[data-mobile-video='true'] {
+    aspect-ratio: 1 / 1;
+  }
+
+  .formatWide {
+    display: none;
+  }
+
+  .formatNarrow {
+    display: inline;
   }
 }
 

@@ -55,6 +55,7 @@ export default function WorkSection({
                   <figure
                     className={styles.media}
                     data-media={project.video ? 'video' : 'image'}
+                    data-mobile-video={project.video?.mobile ? 'true' : undefined}
                   >
                     {project.video ? (
                       <>
@@ -63,21 +64,30 @@ export default function WorkSection({
                           style={{ backgroundImage: `url("${project.video.poster}")` }}
                           aria-hidden="true"
                         />
-                        <img
-                          className={styles.videoPoster}
-                          src={project.video.poster}
-                          alt=""
-                          width={project.video.width}
-                          height={project.video.height}
-                          loading="lazy"
-                          decoding="async"
-                        />
+                        <picture className={styles.videoPoster}>
+                          {project.video.mobile && (
+                            <source
+                              media="(max-width: 767px)"
+                              srcSet={project.video.mobile.poster}
+                            />
+                          )}
+                          <img
+                            className={styles.videoPosterImg}
+                            src={project.video.poster}
+                            alt=""
+                            width={project.video.width}
+                            height={project.video.height}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </picture>
                         <SilentVideo
                           className={styles.video}
                           src={project.video.src}
                           poster={project.video.poster}
                           width={project.video.width}
                           height={project.video.height}
+                          mobile={project.video.mobile}
                         />
                       </>
                     ) : (

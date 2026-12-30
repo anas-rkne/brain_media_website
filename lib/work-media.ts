@@ -4,24 +4,31 @@
  * The manifest stays the source of truth for images and facts; nothing here
  * touches it.
  *
- *   - WORK_VIDEOS gives a project a silent, looping 16:9 film. The homepage
- *     card and the case-page hero both play it without sound (`recap.mp4` is
+ *   - WORK_VIDEOS gives a project a silent, looping film. The homepage card
+ *     and the case-page hero both play it without sound (every file is
  *     encoded with no audio track at all), resting on its first-frame poster
  *     for reduced-motion visitors. Files live under `public/work/<slug>/`.
+ *     A project can carry an optional `mobile` cut (selected at ≤767px) when
+ *     the phone film has its own shape, like TEDx's square mobile recap.
  *   - WORK_COMPANIONS pairs two case pages that belong to the same client or
  *     event, so each renders a card pointing at the other under its gallery.
  */
-export interface WorkVideo {
-  /** Web encode: 1280×720, 30 fps, H.264 High, yuv420p, no audio, +faststart. */
+export interface WorkVideoSource {
+  /** Web encode: H.264 High, yuv420p, 30 fps, no audio, +faststart. */
   src: string;
-  /** 1280×720 WebP still of the opening frame. */
+  /** WebP still of the opening frame, same aspect as the film. */
   poster: string;
   width: number;
   height: number;
+}
+
+export interface WorkVideo extends WorkVideoSource {
   /** Length in whole seconds, for structured data. */
   duration: number;
-  /** ISO date the film was published (event day, 19 Dec 2026). */
+  /** ISO date the film was published. */
   date: string;
+  /** Optional phone cut shown in place of the desktop film at ≤767px. */
+  mobile?: WorkVideoSource;
 }
 
 export const WORK_VIDEOS: Readonly<Record<string, WorkVideo>> = {
@@ -32,6 +39,20 @@ export const WORK_VIDEOS: Readonly<Record<string, WorkVideo>> = {
     height: 720,
     duration: 31,
     date: '2026-12-19',
+    mobile: {
+      src: '/work/tedx-alfalah-event/recap-mobile.mp4',
+      poster: '/work/tedx-alfalah-event/recap-mobile-poster.webp',
+      width: 720,
+      height: 720,
+    },
+  },
+  shahe: {
+    src: '/work/shahe/recap.mp4',
+    poster: '/work/shahe/recap-poster.webp',
+    width: 1280,
+    height: 720,
+    duration: 30,
+    date: '2026-12-30',
   },
 };
 

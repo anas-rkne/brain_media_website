@@ -112,23 +112,34 @@ export default function WorkCase({ project, locale, dict }: WorkCaseProps) {
           </div>
 
           <figure className={styles.cover}>
-            <div className={`${styles.coverFrame} ${project.video ? styles.videoFrame : ''}`}>
-              <img
-                className={styles.coverImage}
-                src={project.video ? project.video.poster : project.cover.srcLarge}
-                srcSet={
-                  project.video
-                    ? undefined
-                    : `${project.cover.src} ${project.cover.width}w, ${project.cover.srcLarge} ${project.cover.widthLarge}w`
-                }
-                sizes="(max-width: 899px) calc(100vw - 2 * var(--bm-gutter)), 58vw"
-                alt={project.cover.alt[locale]}
-                width={project.video ? project.video.width : project.cover.widthLarge}
-                height={project.video ? project.video.height : project.cover.heightLarge}
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-              />
+            <div
+              className={`${styles.coverFrame} ${project.video ? styles.videoFrame : ''}`}
+              data-mobile-video={project.video?.mobile ? 'true' : undefined}
+            >
+              <picture>
+                {project.video?.mobile && (
+                  <source
+                    media="(max-width: 767px)"
+                    srcSet={project.video.mobile.poster}
+                  />
+                )}
+                <img
+                  className={styles.coverImage}
+                  src={project.video ? project.video.poster : project.cover.srcLarge}
+                  srcSet={
+                    project.video
+                      ? undefined
+                      : `${project.cover.src} ${project.cover.width}w, ${project.cover.srcLarge} ${project.cover.widthLarge}w`
+                  }
+                  sizes="(max-width: 899px) calc(100vw - 2 * var(--bm-gutter)), 58vw"
+                  alt={project.cover.alt[locale]}
+                  width={project.video ? project.video.width : project.cover.widthLarge}
+                  height={project.video ? project.video.height : project.cover.heightLarge}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                />
+              </picture>
               {project.video && (
                 <SilentVideo
                   className={styles.coverVideo}
@@ -136,12 +147,26 @@ export default function WorkCase({ project, locale, dict }: WorkCaseProps) {
                   poster={project.video.poster}
                   width={project.video.width}
                   height={project.video.height}
+                  mobile={project.video.mobile}
                 />
               )}
               <span className={styles.formatTag}>
-                {project.video
-                  ? workFormat(project.video.width, project.video.height)
-                  : project.format}
+                {project.video ? (
+                  project.video.mobile ? (
+                    <>
+                      <span className={styles.formatWide}>
+                        {workFormat(project.video.width, project.video.height)}
+                      </span>
+                      <span className={styles.formatNarrow}>
+                        {workFormat(project.video.mobile.width, project.video.mobile.height)}
+                      </span>
+                    </>
+                  ) : (
+                    workFormat(project.video.width, project.video.height)
+                  )
+                ) : (
+                  project.format
+                )}
               </span>
             </div>
           </figure>
