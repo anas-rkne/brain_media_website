@@ -3635,39 +3635,147 @@
       },
       "gallery": [
         {
-          "src": "/work/3weeq-web/01-1400.webp",
+          "src": "/work/3weeq-web/ar-home-hero-1400.webp",
           "width": 1400,
-          "height": 972,
+          "height": 875,
           "alt": {
-            "ar": "عويق — صورة 1",
-            "en": "3WEEQ — image 1"
+            "ar": "عويق — الصفحة الرئيسية بالعربية: قسم البطل «حضارات تُروى بالعطر» مع صورة الفهد",
+            "en": "3WEEQ — Arabic homepage: the “Civilizations Told in Scent” hero with the cheetah artwork"
           }
         },
         {
-          "src": "/work/3weeq-web/02-1400.webp",
+          "src": "/work/3weeq-web/ar-home-babylon-1400.webp",
           "width": 1400,
-          "height": 972,
+          "height": 875,
           "alt": {
-            "ar": "عويق — صورة 2",
-            "en": "3WEEQ — image 2"
+            "ar": "عويق — الصفحة الرئيسية بالعربية: مشهد «بابل — مهد الحضارات» أثناء التمرير مع قلعة بابل في الضباب",
+            "en": "3WEEQ — Arabic homepage: the “Babylon — Cradle of Civilizations” scroll scene with the castle in the mist"
           }
         },
         {
-          "src": "/work/3weeq-web/03-1400.webp",
+          "src": "/work/3weeq-web/ar-home-rafid-1400.webp",
           "width": 1400,
-          "height": 972,
+          "height": 875,
           "alt": {
-            "ar": "عويق — صورة 3",
-            "en": "3WEEQ — image 3"
+            "ar": "عويق — الصفحة الرئيسية بالعربية: قسم عطر رافد مع قارورة العطر المنقوشة والفهد",
+            "en": "3WEEQ — Arabic homepage: the RAFID fragrance section with the engraved bottle and the cheetah"
           }
         },
         {
-          "src": "/work/3weeq-web/04-1400.webp",
+          "src": "/work/3weeq-web/ar-home-gulf-1400.webp",
           "width": 1400,
-          "height": 972,
+          "height": 875,
           "alt": {
-            "ar": "عويق — صورة 4",
-            "en": "3WEEQ — image 4"
+            "ar": "عويق — الصفحة الرئيسية بالعربية: مشهد «الخليج — الساحل الذهبي» ضمن رحلة الحضارات مع أبراج الساحل وقوارب الداو",
+            "en": "3WEEQ — Arabic homepage: the “The Gulf — The Golden Coast” scene from the civilizations journey, with coastal towers and dhow boats"
+          }
+        },
+        {
+          "src": "/work/3weeq-web/ar-store-1400.webp",
+          "width": 1400,
+          "height": 875,
+          "alt": {
+            "ar": "عويق — صفحة المتجر بالعربية: عنوان المتجر وتصنيفات الأنواع وبطاقات المنتجات (رافد، البخور، المخمرية)",
+            "en": "3WEEQ — Arabic shop page: the store heading, type filters and product cards (RAFID, Bakhoor, Mikhmaria)"
+          }
+        },
+        {
+          "src": "/work/3weeq-web/ar-product-rafid-1400.webp",
+          "width": 1400,
+          "height": 875,
+          "alt": {
+            "ar": "عويق — صفحة منتج عطر رافد بالعربية: صورة القارورة وبطاقة السعر 400 د.إ وزر الإضافة إلى السلة",
+            "en": "3WEEQ — Arabic RAFID product page: bottle photo, AED 400 price card and add-to-cart button"
+          }
+        },
+        {
+          "src": "/work/3weeq-web/ar-product-bakhoor-1400.webp",
+          "width": 1400,
+          "height": 875,
+          "alt": {
+            "ar": "عويق — صفحة منتج البخور بالعربية: صورة عبوة البخور وبطاقة السعر 180 د.إ وزر الإضافة إلى السلة",
+            "en": "3WEEQ — Arabic Bakhoor product page: jar photo, AED 180 price card and add-to-cart button"
+          }
+        },
+        {
+          "src": "/work/3weeq-web/ar-collections-1400.webp",
+          "width": 1400,
+          "height": 875,
+          "alt": {
+            "ar": "عويق — صفحة المجموعات بالعربية: عنوان المجموعات وبطاقة مجموعة رافد ببابل مع صورة الفهد",
+            "en": "3WEEQ — Arabic collections page: the Collections heading and the RAFID Babylon collection card with the cheetah artwork"
+          }
+        },
+        {
+          "src": "/work/3weeq-web/en-home-hero-1400.webp",
+          "width": 1400,
+          "height": 875,
+          "alt": {
+            "ar": "عويق — الصفحة الرئيسية بالإنجليزية: قسم البطل «Civilizations Told in Scent» مع صورة الفهد",
+            "en": "3WEEQ — English homepage: the “Civilizations Told in Scent” hero with the cheetah artwork"
+          }
+        },
+        {
+          "src": "/work/3weeq-web/en-store-1400.webp",
+          "width": 1400,
+          "height": 875,
+          "alt": {
+            "ar": "عويق — صفحة المتجر بالإنجليزية: عنوان Shop وتصنيفات الأنواع وبطاقات المنتجات",
+            "en": "3WEEQ — English shop page: the Shop heading, browse-by-type filters and product cards"
+          }
+        },
+        {
+          "src": "/work/3weeq-web/en-product-rafid-1400.webp",
+          "width": 1400,
+          "height": 875,
+          "alt": {
+            "ar": "عويق — صفحة منتج RAFID بالإنجليزية: صورة القارورة وبطاقة السعر AED 400 وزر الإضافة إلى السلة",
+            "en": "3WEEQ — English RAFID product page: bottle photo, AED 400 price card and add-to-cart button"
+          }
+        },
+        {
+          "src": "/work/3weeq-web/en-collections-1400.webp",
+          "width": 1400,
+          "height": 875,
+          "alt": {
+            "ar": "عويق — صفحة المجموعات بالإنجليزية: عنوان Collections وبطاقة مجموعة RAFID مع صورة بابل",
+            "en": "3WEEQ — English collections page: the Collections heading and the RAFID collection card with the Babylon artwork"
+          }
+        },
+        {
+          "src": "/work/3weeq-web/mobile-home-hero-780.webp",
+          "width": 780,
+          "height": 1680,
+          "alt": {
+            "ar": "عويق — الصفحة الرئيسية بالعربية على الجوال: قسم البطل «حضارات تُروى بالعطر» وتخطيط الشاشة الصغيرة",
+            "en": "3WEEQ — Arabic homepage on mobile: the “Civilizations Told in Scent” hero and small-screen layout"
+          }
+        },
+        {
+          "src": "/work/3weeq-web/mobile-store-780.webp",
+          "width": 780,
+          "height": 1680,
+          "alt": {
+            "ar": "عويق — صفحة المتجر بالعربية على الجوال: عنوان المتجر والفلاتر وبطاقات المنتجات",
+            "en": "3WEEQ — Arabic shop page on mobile: store heading, filters and product cards"
+          }
+        },
+        {
+          "src": "/work/3weeq-web/mobile-product-rafid-780.webp",
+          "width": 780,
+          "height": 1680,
+          "alt": {
+            "ar": "عويق — صفحة منتج رافد بالعربية على الجوال: بطاقة السعر 400 د.إ وزر الإضافة إلى السلة والمكوّنات",
+            "en": "3WEEQ — Arabic RAFID product page on mobile: AED 400 price card, add-to-cart button and ingredients"
+          }
+        },
+        {
+          "src": "/work/3weeq-web/mobile-collections-780.webp",
+          "width": 780,
+          "height": 1680,
+          "alt": {
+            "ar": "عويق — صفحة المجموعات بالعربية على الجوال: عنوان المجموعات وبطاقة مجموعة رافد",
+            "en": "3WEEQ — Arabic collections page on mobile: the Collections heading and the RAFID collection card"
           }
         }
       ],
