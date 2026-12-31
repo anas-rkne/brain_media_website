@@ -76,6 +76,18 @@ export const WORK_STORIES: Partial<Record<string, Record<Locale, string>>> = {
     en:
       'For TEDx Al Falah Youth we took the event from the first idea to the last light on stage: full event management, and photo and video coverage that captured every speaker, the musical performances and the moments in between. From registration and the opening to the final group photo, one team carried it all — and the result is a short recap film and a photo gallery that keep the night of ideas exactly as it felt.',
   },
+  'tedx-alfalah': {
+    ar:
+      'TEDxAlFalah Youth — منصة رقمية متكاملة لإدارة حدث: بنينا الموقع الرسمي للحدث كمنظومة تشغيل متكاملة لا صفحة تعريفية فقط: موقع ثنائي اللغة (عربي/إنجليزي) بهوية بصرية وحركية مميزة، مدعوم بـ Sanity CMS لإدارة المحتوى، ونظام تقديم متحدثين بمسارين مع تحقق ذكي وإشعارات بريدية ومزامنة Google Sheets ولوحة إدارة تحليلية. وعلى رأس المنظومة جدار أسئلة وأجوبة حي بخمس واجهات متزامنة لحظياً (هاتف الحاضر، شاشة المسرح، شاشة المتحدث، لوحة المشرف، الاستبيان) مع استفتاءات حية وسحابة كلمات وتحليلات وتصدير — كله محمي بـ JWT وTurnstile وRate Limiting، ومغطى بمنظومة اختبار آلية متعددة الطبقات وخطة تشغيل ليوم الفعالية.',
+    en:
+      'TEDxAlFalah Youth — a full digital event platform: We built the official event website as a complete operating system rather than a static brochure: a fully bilingual (AR/EN with full RTL) marketing site with distinctive visual and motion design, powered by Sanity CMS for effortless content management, plus a two-track speaker application system with smart validation, transactional email, Google Sheets sync, and an analytics-rich admin dashboard. At its core is a real-time Live Q&A Wall with five synchronized surfaces (attendee mobile, stage projector screen, speaker view, moderation panel, post-event survey), live polls, word cloud, analytics and exports — secured with JWT roles, Turnstile, and rate limiting, and backed by a multi-layer automated test suite and a full event-day runbook.',
+  },
+  '3weeq-web': {
+    ar:
+      '3WEEQ — منصة تجارة إلكترونية فاخرة تحكي رحلة عبر الحضارات: واجهة متجر سينمائية ثنائية اللغة (عربي/إنجليزي)، ومتجر كامل بسلة ودفع Stripe وشحن توبكس تلقائي، واستوديو إدارة عربي مخصص (3WEEQ Studio) للتحكم بالمنتجات والحضارات والأرقام التسلسلية، ولوحة مؤشرات وتحليلات لحظية تكشف المبيعات والطلبات والعملاء والمخزون — من الفكرة إلى الطلب إلى باب العميل.',
+    en:
+      '3WEEQ — a luxury e-commerce platform that tells a journey across civilizations: a bilingual cinematic storefront (Arabic/English), a complete shop with cart, embedded Stripe checkout and automatic Topex shipping, a custom Arabic admin studio (3WEEQ Studio) for products, civilizations and serial numbers, and a real-time analytics dashboard covering sales, orders, customers and inventory — from the first idea to the order at the customer’s door.',
+  },
 };
 
 export function getWorkStory(slug: string, locale: Locale): string | undefined {

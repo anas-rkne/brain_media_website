@@ -9,10 +9,12 @@ import {
   type WorkProject,
 } from '@/lib/work-archive';
 import { getWorkStory } from '@/lib/work-stories';
+import { getWorkCaseStudy } from '@/lib/case-studies';
 import { workLocationLabel, workServiceLabel } from '@/lib/work-services';
 import { ArrowIcon } from '@/components/site/icons';
 import SilentVideo from '@/components/site/SilentVideo';
 import EventReels from '@/components/site/reels/EventReels';
+import CaseStudy from './CaseStudy';
 import styles from './case.module.css';
 
 /** Projects that carry the TEDx reel wall under their gallery. */
@@ -51,6 +53,7 @@ export default function WorkCase({ project, locale, dict }: WorkCaseProps) {
   const category = getWorkCategory(project.category);
   const categoryName = category ? (locale === 'ar' ? category.ar : category.en) : project.category;
   const story = getWorkStory(project.slug, locale);
+  const caseStudy = getWorkCaseStudy(project.slug, locale);
   const adjacent = getAdjacentWork(project.slug);
   const related = getRelatedWork(project, 3);
   const companion = getCompanionWork(project);
@@ -289,6 +292,8 @@ export default function WorkCase({ project, locale, dict }: WorkCaseProps) {
           )}
         </div>
       </div>
+
+      {caseStudy && <CaseStudy study={caseStudy} />}
 
       {adjacent && (
         <nav className={styles.pager} aria-label={copy.pagerLabel}>
