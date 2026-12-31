@@ -54,6 +54,14 @@ export const WORK_VIDEOS: Readonly<Record<string, WorkVideo>> = {
     duration: 30,
     date: '2026-12-30',
   },
+  '3weeq-web': {
+    src: '/work/3weeq-web/recap.mp4',
+    poster: '/work/3weeq-web/recap-poster.webp',
+    width: 1600,
+    height: 900,
+    duration: 37,
+    date: '2026-12-31',
+  },
 };
 
 /** Symmetric partner links: each slug points at the case card shown on its page. */
